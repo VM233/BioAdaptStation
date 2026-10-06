@@ -1,0 +1,17 @@
+{
+  "name": "com.kamgam.component-drag-helper",
+  "displayName": "Component Drag Helper",
+  "version": "1.0.4",
+  "description": "A tool that allows you to drag ANY component (not just MonoBehaviours) from one object to another.",
+  "author":
+  {
+     "name": "KAMGAM e.U.",
+     "email": "office@kamgam.com",
+     "url": "https://kamgam.com/unity-assets/component-drag-helper-359380"
+  },
+  "unity": "2022.3",
+  "type": "tool",
+  "documentationUrl": "https://kamgam.com/unity/ComponentDragHelperManual.pdf",
+   "dependencies": {
+  }
+}

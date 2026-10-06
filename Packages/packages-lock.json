@@ -145,7 +145,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ext.nunit": {
-      "version": "1.0.6",
+      "version": "2.0.3",
       "depth": 1,
       "source": "registry",
       "dependencies": {},
@@ -184,6 +184,15 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.unity.inputsystem": {
+      "version": "1.17.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.localization": {
       "version": "1.5.13",
       "depth": 0,
@@ -201,12 +210,33 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.unity.nuget.mono-cecil": {
+      "version": "1.11.6",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.nuget.newtonsoft-json": {
       "version": "3.2.1",
       "depth": 1,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
+    },
+    "com.unity.pipeline": {
+      "version": "file:com.unity.pipeline",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.test-framework": "1.1.33",
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.0.2",
+        "com.unity.nuget.mono-cecil": "1.11.6",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.screencapture": "1.0.0",
+        "com.unity.inputsystem": "1.17.0"
+      }
     },
     "com.unity.postprocessing": {
       "version": "3.4.0",
@@ -275,11 +305,11 @@
       }
     },
     "com.unity.test-framework": {
-      "version": "1.1.33",
+      "version": "1.4.6",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.ext.nunit": "1.0.6",
+        "com.unity.ext.nunit": "2.0.3",
         "com.unity.modules.imgui": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0"
       },
@@ -324,6 +354,30 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "com.vm233.unity-automation": {
+      "version": "https://github.com/VM233/VMUnityAutomation.git#529083b53848af595d1e28c51d35eff78d7919c9",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.2d.sprite": "1.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.0.2",
+        "com.unity.test-framework": "1.4.6",
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "529083b53848af595d1e28c51d35eff78d7919c9"
+    },
+    "com.vm233.unity-pipeline": {
+      "version": "https://github.com/VM233/VMUnityPipeline.git#041cf829ff69b06506ba279765b90b069cb5632a",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.vm233.unity-automation": "0.6.136",
+        "com.unity.pipeline": "0.8.0-exp.1",
+        "com.unity.nuget.newtonsoft-json": "3.0.2",
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "041cf829ff69b06506ba279765b90b069cb5632a"
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",

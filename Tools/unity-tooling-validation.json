@@ -1,0 +1,55 @@
+{
+  "validatedAt": "2026-10-06T22:51:05+08:00",
+  "editorVersion": "2022.3.62f3",
+  "editorRevision": "96770f904ca7",
+  "cliVersion": "1.0.0-beta.12",
+  "upstreamPipeline": {
+    "version": "0.8.0-exp.1",
+    "url": "https://download.packages.unity.com/com.unity.pipeline/-/com.unity.pipeline-0.8.0-exp.1.tgz",
+    "sha1": "62c08c808737255821f3449466689a527a2eea50",
+    "sha256": "29fbb6689963fd37b19b7bcafae55ca4d36f87af251c63be39428c668437e74a"
+  },
+  "dependencyPins": {
+    "com.unity.pipeline": "0.8.0-exp.1",
+    "com.unity.inputsystem": "1.17.0",
+    "com.unity.test-framework": "1.4.6",
+    "com.vm233.unity-automation": "https://github.com/VM233/VMUnityAutomation.git#529083b53848af595d1e28c51d35eff78d7919c9",
+    "com.vm233.unity-pipeline": "https://github.com/VM233/VMUnityPipeline.git#041cf829ff69b06506ba279765b90b069cb5632a"
+  },
+  "mainProject": {
+    "state": "ready",
+    "isIdle": true,
+    "sceneDirty": false,
+    "commandCount": 399,
+    "invalidProjectTools": [],
+    "compileErrors": 0,
+    "compileWarnings": 0,
+    "nativeConsoleErrors": 0,
+    "nativeConsoleWarnings": 0
+  },
+  "isolatedUnity2022Tests": {
+    "total": 31,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 2,
+    "skipReason": "Build Profiles are unavailable in Unity 2022",
+    "report": "Logs/ToolingInstall/unity-2022-focused-tests.xml"
+  },
+  "evalAndMaterialQueueSmoke": {
+    "inherited": -1,
+    "explicitQueue": 2700,
+    "unityVersion": "2022.3.62f3"
+  },
+  "upstreamIdentityChecks": {
+    "preservedGuids": 251,
+    "unchangedDlls": 6
+  },
+  "adaptedCSharpSha256": {
+    "Editor/PipelineAnalytics.cs": "be6fbe3e3a6d8a885090793fc6e4893a025c2c3590416c7d1578090980389898",
+    "Editor/Console/EditorConsoleGroundTruth.cs": "1401e75fc3e58bf2c04898c400e0aa494ac45149f14783f34895f01ba56480bd",
+    "Editor/Commands/Assets/AssetCommands.cs": "ecd779fb9622206d1d25b84dca05154249da578e4b4fa95c8adc9ce5525ba82a",
+    "Editor/Commands/Materials/MaterialCommands.cs": "0ef2d3406b0b3d9a71482e4e716ac64323d1ce5b0f02245beebbdf882c5c884c"
+  },
+  "activeInputHandling": "Both",
+  "gamePlayModeAndPlayerBuildRun": false
+}

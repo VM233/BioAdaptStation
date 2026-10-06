@@ -7,7 +7,7 @@
     "com.unity.localization": "1.5.13",
     "com.unity.postprocessing": "3.4.0",
     "com.unity.render-pipelines.universal": "14.0.12",
-    "com.unity.test-framework": "1.1.33",
+    "com.unity.test-framework": "1.4.6",
     "com.unity.textmeshpro": "3.0.7",
     "com.unity.timeline": "1.7.7",
     "com.unity.ugui": "1.0.0",
@@ -42,6 +42,10 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.pipeline": "0.8.0-exp.1",
+    "com.unity.inputsystem": "1.17.0",
+    "com.vm233.unity-automation": "https://github.com/VM233/VMUnityAutomation.git#529083b53848af595d1e28c51d35eff78d7919c9",
+    "com.vm233.unity-pipeline": "https://github.com/VM233/VMUnityPipeline.git#041cf829ff69b06506ba279765b90b069cb5632a"
   }
 }

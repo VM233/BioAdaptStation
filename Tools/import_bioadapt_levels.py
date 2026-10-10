@@ -9,7 +9,7 @@ import zipfile
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("archive", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("Assets/Game/BioAdaptStation/Content/Levels.json"))
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "Assets/GameResources/Configurations/Levels/Levels.json")
     args = parser.parse_args()
     with zipfile.ZipFile(args.archive) as archive:
         html = archive.read("index.html").decode("utf-8-sig")

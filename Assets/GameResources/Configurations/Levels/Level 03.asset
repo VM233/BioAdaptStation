@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0d75b73246a1d47b00da4663a8fea9, type: 3}
+  m_Name: Level 03
+  m_EditorClassIdentifier: 
+  number: 3
+  title: "LEVEL 3 \xB7 \u5BB6\u957F\u4E0E\u5C0F\u5B69"
+  intro: "\u5355\u72EC\u6559\u5B66\u3010\u5BB6\u957F\u548C\u5C0F\u5B69\u3011\u3002\u672C\u5173\u9ED8\u8BA4
+    3 \u7EC4\u5BB6\u5EAD\uFF0C\u6CA1\u6709\u9C7F\u9C7C\u5E72\u6270\u3002\u5B69\u5B50\u79BB\u5F00\u81EA\u5DF1\u7684\u5BB6\u957F\u540E\u5F00\u59CB\u54ED\u95F9\uFF0C\u8FDE\u7EED\u8D85\u8FC7
+    3 \u4E2A\u6709\u6548\u884C\u52A8\u4ECD\u672A\u91CD\u9022\u5219\u8D70\u5931\u5224\u8D1F\uFF1B\u5BB6\u957F\u5B8C\u6210\u9002\u914D\u65F6\uFF0C\u81EA\u5DF1\u7684\u5B69\u5B50\u540C\u6B65\u5B8C\u6210\u9002\u914D\u3002"
+  mask:
+  - 0000000
+  - 0111110
+  - 1111111
+  - 1111111
+  - 1111111
+  - 0111110
+  - 0000000
+  board:
+  - V V V V V V V
+  - V F T S S S V
+  - F T F F T S S
+  - S P C T S T T
+  - S F T C C S T
+  - V T T P P F V
+  - V V V V V V V
+  influx: 0

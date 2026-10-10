@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "verifiedUtc": "2026-10-10T05:15:46.538598+00:00",
+  "baselineCommit": "236628a07efe1c0d88392049b716f0cd47b82ba2",
+  "referenceProject": "MarbleBattlers",
+  "migration": {
+    "success": true,
+    "assetCount": 50,
+    "sceneDependencyCount": 41,
+    "guidsPreserved": true,
+    "localObjectIdsPreserved": true,
+    "errors": []
+  },
+  "assets": [
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 01.asset",
+      "guid": "8855b1d9cf50af0418b54cb797b34fa2",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 02.asset",
+      "guid": "48e2aecbb893fb547a1481e64818dfa2",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 03.asset",
+      "guid": "e6e86a8b9cd449b4f8614b13b5378561",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 04.asset",
+      "guid": "3a72526e410e73f409d8d11d52cfc249",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 05.asset",
+      "guid": "9e817c8b1f723754e9b61f34fcffdc46",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 06.asset",
+      "guid": "37a37faf18c8cd74da88bd95e5ce86b1",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 07.asset",
+      "guid": "6d1f6394f27ea8542a0cff42faa244ef",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 08.asset",
+      "guid": "6fefa9901ea8b6f4886073a8acd4ffaf",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level 09.asset",
+      "guid": "88b4b2117841ce84a961408ae7e7a090",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Level Catalog.asset",
+      "guid": "23d08dcae13cde745be70ac69b2428e6",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Configurations/Levels/Levels.json",
+      "guid": "31de32d93aef61848bd890b69d247e5c",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Materials/Board/Chalk Surface.mat",
+      "guid": "d7d50c2cc263e064886bc7796d37a2cf",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Materials/Board/Organism.mat",
+      "guid": "f96b271105c05e24d9d8d2cc69d82671",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab",
+      "guid": "e1e91f01060291c4b9487264a656f334",
+      "localObjectCount": 57
+    },
+    {
+      "path": "Assets/GameResources/Prefabs/UI/Board/Organism.prefab",
+      "guid": "02b0eb755e2ad9c49b71c3698fbcc5b4",
+      "localObjectCount": 23
+    },
+    {
+      "path": "Assets/Scripts/Animations/Board/BoardAmbientMotion.cs",
+      "guid": "7956b5d46b0b6994281e5b28e1d725a3",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Animations/Board/BoardFrameMotion.cs",
+      "guid": "8fbefbfb28ab223449315de36cd0a25e",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/BioAdaptStation.Gameplay.asmdef",
+      "guid": "657b42c4c32bbc34a9658c3c891bbe09",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Editor/Board/BioAdaptStation.Editor.asmdef",
+      "guid": "9c72c18f24cd61247b03aa26bceb3359",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Editor/Board/BoardAuthoring.cs",
+      "guid": "c7e1bec76b442aa41ba669da85359a99",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Effects/Board/BoardAudioFeedback.cs",
+      "guid": "d12ea4373582afa4bad05733c1f3e2c0",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Effects/Board/BoardEffects.cs",
+      "guid": "cdf35444bef48c741a8f034443ab30ac",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/AdaptationRules.cs",
+      "guid": "1e9e8e0b2519d4540b06d198a755149f",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/AdaptationSession.cs",
+      "guid": "3e00ac749c241114992457d91251b9db",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/BioAdaptStation.Domain.asmdef",
+      "guid": "77da70a16b59ec1459b4aa7e8658e291",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/BoardState.cs",
+      "guid": "4c7af7022a946464f83821aaf5ddffbc",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/FamilyRules.cs",
+      "guid": "8a545f2de9751904b983b74db541ea4f",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/GameTypes.cs",
+      "guid": "a3c07718b02607a45b3c3c94415c8c4e",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/InfluxRules.cs",
+      "guid": "7a2dfd61f2eb3aa41b80a244863effdf",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/LevelDefinition.cs",
+      "guid": "06723263295003d47b8db7a43487320a",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/SessionSnapshot.cs",
+      "guid": "26850e3685af94147aacca559ee81fb3",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Adaptation/SpecialPassengerRules.cs",
+      "guid": "a227cae78e3eab34a970a25ba4569c6e",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Configurations/LevelAsset.cs",
+      "guid": "4d0d75b73246a1d47b00da4663a8fea9",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Configurations/LevelCatalog.cs",
+      "guid": "ea87d31af42e9ab4da4f73ba1cc00740",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Session/GameController.cs",
+      "guid": "cae0d53ffecad374986fe14d6677e3b8",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/GameCore/Session/IBioAdaptGame.cs",
+      "guid": "574623cfc2471a6448d890deea8e769d",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/AdaptationRulesTests.cs",
+      "guid": "f9fc1c835c4930e48b65bd05341bbc02",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/BioAdaptStation.EditMode.Tests.asmdef",
+      "guid": "8d9d0bec705dec84e92db72a25c0b8f0",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/BioAdaptStation.PlayMode.Tests.asmdef",
+      "guid": "f8dba5667266ea948bd3ab4dfa7d81df",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/BoardFrameMotionTests.cs",
+      "guid": "61ca76e089da671438305809155ce4db",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/BoardIntegrationTests.cs",
+      "guid": "6b8e4b4dd9e48e94991f0b7e16164ad6",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/ResultFlowTests.cs",
+      "guid": "3eb458f209b6a274495134b1e901f007",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/VisualFeedbackTests.cs",
+      "guid": "29c59897211de45439141e6bd506a445",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/UI/Board/BoardInput.cs",
+      "guid": "8ebab467f2ab5994f99c1d9142a4e357",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/UI/Board/BoardView.cs",
+      "guid": "794a0d6318fd09a40848331cac84d680",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/UI/Board/OrganicGraphic.cs",
+      "guid": "1623a57569598ae46ad5f1c9e752cb77",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/UI/Board/PieceView.cs",
+      "guid": "c3e2c0679f2088a4e89bf4e36161fd69",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Scripts/UI/Results/TemporaryResultPanel.cs",
+      "guid": "45a5436bdc1713e40942636016a1c818",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Shaders/Board/Chalk Surface.shader",
+      "guid": "6a4f03f95c1a59f41a149ad30997f5e1",
+      "localObjectCount": 1
+    },
+    {
+      "path": "Assets/Shaders/Board/Organism.shader",
+      "guid": "5b1e08af550416f4cbf4be0522ca766f",
+      "localObjectCount": 1
+    }
+  ],
+  "unityInspection": {
+    "catalogCount": 9,
+    "levelNames": [
+      "Level 01",
+      "Level 02",
+      "Level 03",
+      "Level 04",
+      "Level 05",
+      "Level 06",
+      "Level 07",
+      "Level 08",
+      "Level 09"
+    ],
+    "levelNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "catalogBindingPreserved": true,
+    "moduleMissingScripts": 0,
+    "organismMissingScripts": 0,
+    "frameMotion": true,
+    "ambientMotion": true,
+    "resultPanel": true,
+    "assemblies": [
+      {
+        "path": "Assets/Scripts/GameCore/Adaptation/AdaptationRules.cs",
+        "assembly": "BioAdaptStation.Domain.dll"
+      },
+      {
+        "path": "Assets/Scripts/GameCore/Session/GameController.cs",
+        "assembly": "BioAdaptStation.Gameplay.dll"
+      },
+      {
+        "path": "Assets/Scripts/Editor/Board/BoardAuthoring.cs",
+        "assembly": "BioAdaptStation.Editor.dll"
+      },
+      {
+        "path": "Assets/Scripts/Tests/EditMode/AdaptationRulesTests.cs",
+        "assembly": "BioAdaptStation.EditMode.Tests.dll"
+      },
+      {
+        "path": "Assets/Scripts/Tests/PlayMode/BoardIntegrationTests.cs",
+        "assembly": "BioAdaptStation.PlayMode.Tests.dll"
+      }
+    ],
+    "shaders": [
+      {
+        "path": "Assets/Shaders/Board/Chalk Surface.shader",
+        "loaded": true,
+        "messages": []
+      },
+      {
+        "path": "Assets/Shaders/Board/Organism.shader",
+        "loaded": true,
+        "messages": []
+      }
+    ],
+    "sceneDirty": false
+  },
+  "editMode": {
+    "summary": {
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "duration": 0.67
+  },
+  "playMode": {
+    "summary": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "duration": 55.16
+  },
+  "nativeInput": {
+    "success": true,
+    "editor_ready_retries": 1,
+    "initial": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "rotated": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_enter": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_w": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 1,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "pointer_fixture": "Native Input System events on an isolated test mouse",
+    "after_native_drag": {
+      "level": 1,
+      "moves": 2,
+      "adapted": 3,
+      "row": 0,
+      "column": 0,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    }
+  },
+  "toolAndDocumentationChecks": {
+    "sourceImportMatchesNineLevels": true,
+    "sourceArchiveAvailable": true,
+    "documentationLinksValid": true,
+    "toolCount": 5,
+    "pluginFilesUnchanged": true
+  },
+  "editorState": {
+    "isIdle": true,
+    "isPlaying": false,
+    "isPaused": false,
+    "isCompiling": false,
+    "isUpdating": false,
+    "isChangingPlayMode": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "activeScene": "Main",
+    "activeScenePath": "Assets/Scenes/Main.unity",
+    "sceneDirty": false,
+    "unityVersion": "2022.3.62f3",
+    "platform": "StandaloneWindows64",
+    "projectPath": "D:\\UnityProjects\\BioAdaptStation",
+    "ok": true
+  },
+  "console": {
+    "sampledUtc": "2026-10-10T05:14:55.2240711Z",
+    "ageMs": 267,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "consoleLogs": 0,
+    "seeded": true
+  },
+  "compile": {
+    "status": "completed",
+    "failed": false,
+    "errors": [],
+    "compilationFailed": false
+  },
+  "screenshot": "cli-gameview.png",
+  "cleanup": {
+    "status": "blocked",
+    "targets": [
+      {
+        "path": "Logs/BioAdaptAcceptance",
+        "files": 175,
+        "bytes": 55028986
+      },
+      {
+        "path": "Logs/ToolingInstall",
+        "files": 8766,
+        "bytes": 190041595
+      },
+      {
+        "path": "Temp/BioAdaptSource",
+        "files": 4,
+        "bytes": 91315
+      },
+      {
+        "path": "Tools/__pycache__",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "path": "Logs/ProjectOrganization",
+        "files": 17,
+        "bytes": 158251
+      }
+    ],
+    "files": 8962,
+    "bytes": 245320147,
+    "generatedSceneTemplateSettingsRemoved": false,
+    "removedFiles": 0,
+    "freedBytes": 0,
+    "reviewReason": "blocked by policy",
+    "rejectedActions": [
+      "Recursive removal of verified temporary directories",
+      "Literal-path removal of a one-off migration script"
+    ],
+    "generatedSceneTemplateSettingsArchived": "Logs/ProjectOrganization/SceneTemplateSettings.generated.json"
+  }
+}

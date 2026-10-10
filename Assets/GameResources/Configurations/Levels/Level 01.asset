@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0d75b73246a1d47b00da4663a8fea9, type: 3}
+  m_Name: Level 01
+  m_EditorClassIdentifier: 
+  number: 1
+  title: "LEVEL 1 \xB7 \u57FA\u7840\u64CD\u4F5C\u4E0E\u9002\u914D"
+  intro: "\u5B66\u4E60\u57FA\u7840\u79FB\u52A8\u3001SPACE \u5207\u6362\u3001ENTER
+    \u786E\u8BA4\uFF0C\u4EE5\u53CA\u6700\u6838\u5FC3\u7684\u201C\u4E09\u8FDE\u9002\u914D\u6CE2\u201D\u3002\u672C\u5173\u6CA1\u6709\u7279\u6B8A\u4E58\u5BA2\u3002"
+  mask:
+  - 111111
+  - 111111
+  - 111111
+  - 111111
+  - 111111
+  - 111111
+  board:
+  - S S T T S S
+  - T S F T T F
+  - S F S F S S
+  - T S F F T S
+  - T S S T S T
+  - S T S T S T
+  influx: 0

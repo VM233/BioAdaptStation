@@ -25,7 +25,7 @@
 
 ## 职责
 
-代码按职责放在 `Assets/Scripts`：`GameCore/Adaptation` 保存无 Unity 依赖的规则与快照，`GameCore/Session` 管理会话生命周期与对外事件，`GameCore/Configurations` 定义关卡配置，`UI/Board` 处理棋盘显示与输入，`UI/Results` 承担临时结算，`Animations/Board` 与 `Effects/Board` 分别负责运动、视觉及音效反馈。`Editor/Board` 提供资产构建，`Tests` 保留规则与运行测试。命名空间与程序集名称不变。资源按类型放在 `Assets/GameResources`，shader 放在 `Assets/Shaders`。完整目录约定见 [Structure.md](Structure.md)。
+代码按职责放在 `Assets/Scripts`：`GameCore/Adaptation` 保存无 Unity 依赖的规则与快照，`GameCore/Session` 管理会话生命周期与对外事件，`GameCore/Configurations` 定义关卡配置，`UI/Board` 处理棋盘显示与输入，`UI/Results` 承担临时结算，`Animations/Board` 与 `Effects/Board` 分别负责运动、视觉及音效反馈。`Editor/Board` 提供资产构建，`Tests` 保留规则与运行测试。命名空间与程序集名称不变。资源按类型放在 `Assets/GameResources`，shader 与材质共同放在 `Assets/GameResources/Materials`。完整目录约定见 [Structure.md](Structure.md)。
 
 所有玩法先产生有序且不可变的表现帧，再由棋盘播放。关闭或替换表现层不改变游戏结果。随机源由种子驱动，重开可复现。
 

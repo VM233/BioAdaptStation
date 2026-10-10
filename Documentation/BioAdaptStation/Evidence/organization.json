@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "verifiedUtc": "2026-10-10T05:15:46.538598+00:00",
+  "verifiedUtc": "2026-10-10T05:52:33.907561+00:00",
   "baselineCommit": "236628a07efe1c0d88392049b716f0cd47b82ba2",
   "referenceProject": "MarbleBattlers",
   "migration": {
@@ -253,12 +253,12 @@
       "localObjectCount": 1
     },
     {
-      "path": "Assets/Shaders/Board/Chalk Surface.shader",
+      "path": "Assets/GameResources/Materials/Board/Chalk Surface.shader",
       "guid": "6a4f03f95c1a59f41a149ad30997f5e1",
       "localObjectCount": 1
     },
     {
-      "path": "Assets/Shaders/Board/Organism.shader",
+      "path": "Assets/GameResources/Materials/Board/Organism.shader",
       "guid": "5b1e08af550416f4cbf4be0522ca766f",
       "localObjectCount": 1
     }
@@ -317,12 +317,12 @@
     ],
     "shaders": [
       {
-        "path": "Assets/Shaders/Board/Chalk Surface.shader",
+        "path": "Assets/GameResources/Materials/Board/Chalk Surface.shader",
         "loaded": true,
         "messages": []
       },
       {
-        "path": "Assets/Shaders/Board/Organism.shader",
+        "path": "Assets/GameResources/Materials/Board/Organism.shader",
         "loaded": true,
         "messages": []
       }
@@ -352,6 +352,7 @@
   "nativeInput": {
     "success": true,
     "editor_ready_retries": 1,
+    "keyboard_fixture": "Native Input System events on an isolated test keyboard",
     "initial": {
       "level": 1,
       "moves": 0,
@@ -428,14 +429,27 @@
     "ok": true
   },
   "console": {
-    "sampledUtc": "2026-10-10T05:14:55.2240711Z",
-    "ageMs": 267,
-    "compilationFailed": false,
-    "compiling": false,
-    "consoleErrors": 0,
-    "consoleWarnings": 0,
-    "consoleLogs": 0,
-    "seeded": true
+    "entries": [],
+    "cursor": 1304,
+    "session": "0151b891915f49f1be8de22ac8d5a057",
+    "returned": 0,
+    "dropped": false,
+    "reset": false,
+    "counts": {
+      "error": 2,
+      "warn": 1,
+      "log": 6
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-10-10T05:49:12.2648949Z",
+      "ageMs": 125,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    }
   },
   "compile": {
     "status": "completed",
@@ -483,6 +497,230 @@
       "Recursive removal of verified temporary directories",
       "Literal-path removal of a one-off migration script"
     ],
-    "generatedSceneTemplateSettingsArchived": "Logs/ProjectOrganization/SceneTemplateSettings.generated.json"
+    "generatedSceneTemplateSettingsArchived": "Logs/ProjectOrganization/SceneTemplateSettings.generated.json",
+    "generatedSceneTemplateSettingsRetained": "ProjectSettings/SceneTemplateSettings.json"
+  },
+  "resourceConsolidation": {
+    "status": "passed",
+    "moved": [
+      {
+        "oldPath": "Assets/Settings/UniversalRP.asset",
+        "path": "Assets/GameResources/Configurations/URP/Universal RP.asset",
+        "metaIdentical": true,
+        "guid": "681886c5eb7344803b6206f758bf0b1c"
+      },
+      {
+        "oldPath": "Assets/Settings/Renderer2D.asset",
+        "path": "Assets/GameResources/Configurations/URP/Renderer 2D.asset",
+        "metaIdentical": true,
+        "guid": "424799608f7334c24bf367e4bbfa7f9a"
+      },
+      {
+        "oldPath": "Assets/UniversalRenderPipelineGlobalSettings.asset",
+        "path": "Assets/GameResources/Configurations/URP/Universal RP Global Settings.asset",
+        "metaIdentical": true,
+        "guid": "93b439a37f63240aca3dd4e01d978a9f"
+      },
+      {
+        "oldPath": "Assets/Shaders/Board/Chalk Surface.shader",
+        "path": "Assets/GameResources/Materials/Board/Chalk Surface.shader",
+        "metaIdentical": true,
+        "guid": "6a4f03f95c1a59f41a149ad30997f5e1"
+      },
+      {
+        "oldPath": "Assets/Shaders/Board/Organism.shader",
+        "path": "Assets/GameResources/Materials/Board/Organism.shader",
+        "metaIdentical": true,
+        "guid": "5b1e08af550416f4cbf4be0522ca766f"
+      }
+    ],
+    "serialization": [
+      {
+        "path": "Assets/GameResources/Configurations/URP/Universal RP.asset",
+        "existingSerializedValuesPreserved": true,
+        "addedDefaultLines": [
+          "  m_ShEvalMode: 0",
+          "  m_AnyShadowsSupported: 1",
+          "  m_SoftShadowQuality: 2",
+          "  m_SupportDataDrivenLensFlare: 1",
+          "  m_PrefilteringModeMainLightShadows: 4",
+          "  m_PrefilteringModeAdditionalLight: 4",
+          "  m_PrefilteringModeAdditionalLightShadows: 0",
+          "  m_PrefilterXRKeywords: 1",
+          "  m_PrefilteringModeForwardPlus: 0",
+          "  m_PrefilteringModeDeferredRendering: 0",
+          "  m_PrefilteringModeScreenSpaceOcclusion: 0",
+          "  m_PrefilterDebugKeywords: 1",
+          "  m_PrefilterWriteRenderingLayers: 1",
+          "  m_PrefilterHDROutput: 1",
+          "  m_PrefilterSSAODepthNormals: 1",
+          "  m_PrefilterSSAOSourceDepthLow: 1",
+          "  m_PrefilterSSAOSourceDepthMedium: 1",
+          "  m_PrefilterSSAOSourceDepthHigh: 1",
+          "  m_PrefilterSSAOInterleaved: 1",
+          "  m_PrefilterSSAOBlueNoise: 1",
+          "  m_PrefilterSSAOSampleCountLow: 1",
+          "  m_PrefilterSSAOSampleCountMedium: 1",
+          "  m_PrefilterSSAOSampleCountHigh: 1",
+          "  m_PrefilterDBufferMRT1: 1",
+          "  m_PrefilterDBufferMRT2: 1",
+          "  m_PrefilterDBufferMRT3: 1",
+          "  m_PrefilterSoftShadowsQualityLow: 1",
+          "  m_PrefilterSoftShadowsQualityMedium: 1",
+          "  m_PrefilterSoftShadowsQualityHigh: 1",
+          "  m_PrefilterSoftShadows: 0",
+          "  m_PrefilterScreenCoord: 1",
+          "  m_PrefilterNativeRenderPass: 1"
+        ]
+      },
+      {
+        "path": "Assets/GameResources/Configurations/URP/Renderer 2D.asset",
+        "existingSerializedValuesPreserved": true,
+        "addedDefaultLines": [
+          "    hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}",
+          "  m_LayerMask:",
+          "    serializedVersion: 2",
+          "    m_Bits: 4294967295",
+          "  m_BlitHDROverlay: {fileID: 4800000, guid: a89bee29cffa951418fc1e2da94d1959, type: 3}",
+          "  m_CoreBlitColorAndDepthPS: {fileID: 4800000, guid: d104b2fc1ca6445babb8e90b0758136b, type: 3}"
+        ]
+      },
+      {
+        "path": "Assets/GameResources/Configurations/URP/Universal RP Global Settings.asset",
+        "existingSerializedValuesPreserved": true,
+        "addedDefaultLines": [
+          "  m_RenderingLayerNames:",
+          "  - Default",
+          "  m_ValidRenderingLayers: 0",
+          "  m_StripUnusedLODCrossFadeVariants: 1",
+          "  m_StripScreenCoordOverrideVariants: 1",
+          "  m_ShaderVariantLogLevel: 0",
+          "  m_ExportShaderVariants: 1"
+        ]
+      },
+      {
+        "path": "Assets/GameResources/Materials/Board/Chalk Surface.shader",
+        "existingSerializedValuesPreserved": true,
+        "addedDefaultLines": []
+      },
+      {
+        "path": "Assets/GameResources/Materials/Board/Organism.shader",
+        "existingSerializedValuesPreserved": true,
+        "addedDefaultLines": []
+      }
+    ],
+    "mainSceneDependencyCount": 41,
+    "mainSceneDependenciesUnchanged": true,
+    "pipelineDependenciesPreserved": true,
+    "pipelineDependencyCountBefore": 86,
+    "pipelineDependencyCountAfter": 89,
+    "automaticallyPopulatedUrpShaders": {
+      "573620ae32aec764abd4d728906d2587": "Packages/com.unity.render-pipelines.universal/Shaders/Debug/HDRDebugView.shader",
+      "a89bee29cffa951418fc1e2da94d1959": "Packages/com.unity.render-pipelines.universal/Shaders/Utils/BlitHDROverlay.shader",
+      "d104b2fc1ca6445babb8e90b0758136b": "Packages/com.unity.render-pipelines.universal/Shaders/Utils/CoreBlitColorAndDepth.shader"
+    },
+    "shaderLookupAndImportPassed": true,
+    "graphicsBindingsPreserved": true,
+    "rootFoldersRemoved": [
+      "Assets/Settings",
+      "Assets/Shaders"
+    ],
+    "unusedAssetsDeleted": [
+      "Assets/Settings/Lit2DSceneTemplate.scenetemplate",
+      "Assets/Settings/Scenes/URP2DSceneTemplate.unity"
+    ],
+    "baselineCommit": "db4f44817e317e359ef950f809a6625e982ce63d",
+    "finalReadback": {
+      "assets": [
+        {
+          "path": "Assets/GameResources/Configurations/URP/Universal RP.asset",
+          "loaded": true,
+          "identified": true,
+          "guid": "681886c5eb7344803b6206f758bf0b1c",
+          "localId": 11400000,
+          "type": "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset"
+        },
+        {
+          "path": "Assets/GameResources/Configurations/URP/Renderer 2D.asset",
+          "loaded": true,
+          "identified": true,
+          "guid": "424799608f7334c24bf367e4bbfa7f9a",
+          "localId": 11400000,
+          "type": "UnityEngine.Rendering.Universal.Renderer2DData"
+        },
+        {
+          "path": "Assets/GameResources/Configurations/URP/Universal RP Global Settings.asset",
+          "loaded": true,
+          "identified": true,
+          "guid": "93b439a37f63240aca3dd4e01d978a9f",
+          "localId": 11400000,
+          "type": "UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings"
+        },
+        {
+          "path": "Assets/GameResources/Materials/Board/Chalk Surface.shader",
+          "loaded": true,
+          "identified": true,
+          "guid": "6a4f03f95c1a59f41a149ad30997f5e1",
+          "localId": 4800000,
+          "type": "UnityEngine.Shader"
+        },
+        {
+          "path": "Assets/GameResources/Materials/Board/Organism.shader",
+          "loaded": true,
+          "identified": true,
+          "guid": "5b1e08af550416f4cbf4be0522ca766f",
+          "localId": 4800000,
+          "type": "UnityEngine.Shader"
+        }
+      ],
+      "syntheticDevicesRemaining": [],
+      "keyboardCurrent": "Keyboard",
+      "originalKeyboardEnabled": true,
+      "runInBackground": false,
+      "pipelinePath": "Assets/GameResources/Configurations/URP/Universal RP.asset",
+      "defaultPipelinePath": "Assets/GameResources/Configurations/URP/Universal RP.asset"
+    },
+    "unusedReferencesAfterDeletion": 0,
+    "assetsRootFolders": [
+      "GameResources",
+      "Plugins",
+      "Resources",
+      "Scenes",
+      "Scripts"
+    ],
+    "retainedGeneratedProjectSettings": "ProjectSettings/SceneTemplateSettings.json",
+    "sirenixImporters": [
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/Sirenix.Serialization.dll",
+        "editorCompatible": true,
+        "windowsCompatible": false
+      },
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/NoEditor/Sirenix.Serialization.dll",
+        "editorCompatible": false,
+        "windowsCompatible": false
+      },
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/NoEmitAndNoEditor/Sirenix.Serialization.dll",
+        "editorCompatible": false,
+        "windowsCompatible": true
+      },
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/Sirenix.Utilities.dll",
+        "editorCompatible": true,
+        "windowsCompatible": false
+      },
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/NoEditor/Sirenix.Utilities.dll",
+        "editorCompatible": false,
+        "windowsCompatible": false
+      },
+      {
+        "path": "Assets/Plugins/Sirenix/Assemblies/NoEmitAndNoEditor/Sirenix.Utilities.dll",
+        "editorCompatible": false,
+        "windowsCompatible": true
+      }
+    ],
+    "sirenixDllBytesAndGuidsPreserved": true
   }
 }

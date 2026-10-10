@@ -24,7 +24,7 @@ def call(tool_name, allow_failure=False, **parameters):
 
 
 def evaluate(code):
-    response = call("eval", code=code)
+    response = call("eval", code=code, timeout=15000)
     if not response.get("success"):
         raise RuntimeError(response)
     return response["result"]
@@ -100,9 +100,12 @@ def main():
         return
     evidence = {"success": False}
     pointer_fixture = None
+    keyboard_fixture = None
     try:
         call("editor_play")
         wait_for_play(evidence)
+        keyboard_fixture = evaluate('var currentId = UnityEngine.InputSystem.Keyboard.current == null ? -1 : UnityEngine.InputSystem.Keyboard.current.deviceId; var enabled = UnityEngine.InputSystem.InputSystem.devices.OfType<UnityEngine.InputSystem.Keyboard>().Where(d => d.enabled).ToArray(); var ids = enabled.Select(d => d.deviceId).ToArray(); var runInBackground = UnityEngine.Application.runInBackground; UnityEngine.Application.runInBackground = true; foreach (var device in enabled) UnityEngine.InputSystem.InputSystem.DisableDevice(device); var synthetic = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("BioAdaptCliSmokeKeyboard"); synthetic.MakeCurrent(); return new { originalIds = ids, originalCurrentId = currentId, syntheticId = synthetic.deviceId, originalRunInBackground = runInBackground };')
+        evidence["keyboard_fixture"] = "Native Input System events on an isolated test keyboard"
         evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>().StartLevel(1); return true;')
         evidence["initial"] = game_state()
         call("simulate_key", key="Space", action="press")
@@ -135,8 +138,14 @@ def main():
                 ids = ",".join(str(value) for value in pointer_fixture["originalIds"])
                 evaluate('var synthetic = UnityEngine.InputSystem.InputSystem.GetDeviceById(' + str(pointer_fixture["syntheticId"]) + '); if (synthetic != null) UnityEngine.InputSystem.InputSystem.RemoveDevice(synthetic); foreach (var id in new int[] {' + ids + '}) { var device = UnityEngine.InputSystem.InputSystem.GetDeviceById(id); if (device != null) UnityEngine.InputSystem.InputSystem.EnableDevice(device); } return true;')
         finally:
-            (output / "native-input-results.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
-            stop_editor()
+            try:
+                if keyboard_fixture:
+                    ids = ",".join(str(value) for value in keyboard_fixture["originalIds"])
+                    previous_background = str(keyboard_fixture["originalRunInBackground"]).lower()
+                    evaluate('var synthetic = UnityEngine.InputSystem.InputSystem.GetDeviceById(' + str(keyboard_fixture["syntheticId"]) + '); if (synthetic != null) UnityEngine.InputSystem.InputSystem.RemoveDevice(synthetic); foreach (var id in new int[] {' + ids + '}) { var device = UnityEngine.InputSystem.InputSystem.GetDeviceById(id); if (device != null) UnityEngine.InputSystem.InputSystem.EnableDevice(device); } var original = UnityEngine.InputSystem.InputSystem.GetDeviceById(' + str(keyboard_fixture["originalCurrentId"]) + ') as UnityEngine.InputSystem.Keyboard; if (original != null) original.MakeCurrent(); UnityEngine.Application.runInBackground = ' + previous_background + '; return true;')
+            finally:
+                (output / "native-input-results.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+                stop_editor()
     print(json.dumps(evidence, ensure_ascii=False, indent=2))
 
 

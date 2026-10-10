@@ -25,12 +25,13 @@
 | --- | --- |
 | `Assets/GameResources/Configurations/Levels` | `Levels.json`、`Level Catalog.asset` 与 `Level 01.asset` 至 `Level 09.asset` |
 | `Assets/GameResources/Prefabs/UI/Board` | `Board Module.prefab` 与 `Organism.prefab` |
-| `Assets/GameResources/Materials/Board` | `Chalk Surface.mat` 与 `Organism.mat` |
-| `Assets/Shaders/Board` | `Chalk Surface.shader` 与 `Organism.shader` |
+| `Assets/GameResources/Materials/Board` | `Chalk Surface.mat`、`Organism.mat` 及对应的两个 shader |
 | `Assets/Scenes` | `Main.unity` 与场景的 `.meta` |
-| `Assets/Settings` | URP 与场景模板设置 |
+| `Assets/GameResources/Configurations/URP` | `Universal RP.asset`、`Renderer 2D.asset` 与 `Universal RP Global Settings.asset` |
 | `Assets/Resources` | 需要按 Resources 路径加载的插件设置 |
 | `Assets/Plugins` | 第三方插件原有目录、源码与元数据 |
+
+未使用的旧 2D 场景模板及示例场景已删除，`Assets/Settings` 和 `Assets/Shaders` 根目录已移除。Unity 工程自身的设置位于根目录 `ProjectSettings`。
 
 资源文件使用英文词组、单词间单个空格，例如 `Board Module.prefab`。C# 文件保持类名；程序集、插件、Unity 固定文件名和 shader 查找名称保持现有约定。新类别在需要时建立，避免空目录。
 

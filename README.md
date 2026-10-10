@@ -9,10 +9,8 @@ Unity 2022.3.62f3，使用 URP 2D 与 Input System。打开 `Assets/Scenes/Main.
 | 目录 | 内容 |
 | --- | --- |
 | `Assets/Scripts` | 玩法、配置类型、UI、动画、反馈、Editor 工具与测试 |
-| `Assets/GameResources` | 关卡配置、材质与 prefab |
-| `Assets/Shaders` | 手绘棋盘与生物 shader |
+| `Assets/GameResources` | 关卡配置、URP 渲染配置、材质、shader 与 prefab |
 | `Assets/Scenes` | 试玩场景 |
-| `Assets/Settings` | 渲染与工程设置 |
 | `Assets/Plugins` | 第三方插件 |
 | `Documentation/BioAdaptStation` | 设计约定、接入文档、验收与正式影像证据 |
 | `Tools` | 可复用的关卡导入、Unity CLI 安装与烟测工具 |

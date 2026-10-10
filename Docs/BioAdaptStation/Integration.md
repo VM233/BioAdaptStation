@@ -1,0 +1,57 @@
+# 棋盘接入
+
+## 直接试玩
+
+打开 `Assets/Scenes/Main.unity`，进入 Play Mode。WASD 或方向键移动选择框，Space 旋转，Enter 交换。鼠标单击检查并选择乘客；相邻格拖动交换；双击选择格确认交换；右键旋转。
+
+Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些是开发快捷键，正式发行 UI 通过接口操作。
+
+## 给 UI 组员
+
+`Assets/Game/BioAdaptStation/Prefabs/BoardModule.prefab` 是可复用棋盘模块。根节点的 `GameController` 实现 `IBioAdaptGame`，包含关卡目录、规则会话与棋盘引用。左右 UI 放在同级 Canvas 或自己的面板中。
+
+模块 Canvas 使用 Screen Space Camera。放入其他场景后给它指定该场景的 UI Camera，并保证场景中有 EventSystem 与 InputSystemUIInputModule。在已有 Canvas 下接入时，可将 Board Panel 作为表现面板移入目标 Canvas，保持 controller、input 与 view 的序列化引用；给 Canvas 启用 TexCoord1 与 TexCoord2 附加通道，以传递生物形态和状态。
+
+模块不创建全局单例，不接管 Time.timeScale，不创建左右栏、结算弹窗或故事窗口。
+
+| 需要的数据或动作 | 接口 |
+| --- | --- |
+| 当前关卡、次数、适配率、结果 | `Snapshot.LevelNumber / Moves / AdaptationRate / Status` |
+| 关卡标题和新版玩法说明 | `Snapshot.LevelTitle / LevelIntro` |
+| 特殊乘客倒计时、家庭、哭闹与横纵适配 | `Snapshot.GetPiece(position)` 的 `Timer / FamilyId / AwaySteps / IsCrying / Horizontal / Vertical` |
+| 家庭宽限与等待家长状态 | `Snapshot.ChildGraceSteps`、乘客的 `IsAwaitingParent` |
+| 第 7–9 关预告 | `Snapshot.WaitingRows`，第 0 行为下一批，空位 `Id == 0` |
+| 距下一次涌入 | `Snapshot.StepsToInflux` |
+| 开始、重开、下一关 | `StartLevel(number) / RestartLevel() / NextLevel()` |
+| 暂停及恢复 | `SetPaused(true / false)`，暂停含棋盘动画和输入 |
+| 外部教程控制选择 | `SetSelection / MoveSelection / RotateSelection / ConfirmSwap` |
+| 点击乘客的说明面板 | `PieceInspected` |
+| 数据刷新 | `SnapshotChanged`，每个表现阶段携带独立只读快照 |
+| 一次行动播放完毕 | `TurnResolved` |
+| 结算面板 | `LevelEnded`，只在行动结束后触发 |
+| 禁止外部按钮重复操作 | `IsBusy` |
+| 区分重开和切关前后的输入 | `SessionRevision`，新会话和禁用时递增 |
+| 外部输入框、菜单占用键盘 | `BoardInput.KeyboardInputEnabled = false` |
+| 锁定反馈或错误提示 | `SwapRejected` |
+
+`NextLevel()` 仅在胜利且动画结束后前进，第九关返回 false。`StartLevel()` 可由关卡选择页直接指定关卡。启动新关或重开会取消旧动画；重开使用同种子恢复初始布局与预告。
+
+数据与选择事件中可以重开或切关。旧行动和旧指针手势会被取消，不会继续修改新会话或发出旧结算。订阅组件应在启用时读取一次 `Snapshot` 并订阅事件，在禁用时取消订阅。
+
+行动中或完成回调内隐藏棋盘后，重新启用会恢复权威终局并补发尚未送达的完成、结算事件；已经发出的事件不重复。
+
+动画完成后先通知 `TurnResolved`，再通知空闲选择状态，最后通知 `LevelEnded`。组员可在完成或空闲选择回调中发起下一次行动；完成快照与恢复通知期间仍处于忙碌状态。
+
+按 Enter 的有效交换才计步。失败、锁定、空洞、非相邻、暂停或忙碌请求均不会增加次数。适配者不消除、不掉落补充。普通乘客适配后保留原来轮廓，发光并锁定；家庭中提前适配的孩子暂时保留家庭身份，直到家长适配。
+
+## 数据与美术调参
+
+九个关卡是独立 `LevelAsset`，`mask` 为 0/1 方阵，`board` 为 V/F/S/T/A/Q/P/C/R。关卡目录 `LevelCatalog.asset` 集中保存鱿鱼、孢子、涌入周期、孩子宽限与预告概率。数据不散落在表现代码中。
+
+`Organism.prefab` 定义生物、状态标签和横纵适配标记。`BoardModule.prefab` 内的 Board Panel 是棋盘样式和布局编辑入口。`BoardView.animationSpeed` 调整动作播放速度，弹簧与形变由 `PieceView` 执行。共用 shader 材质经顶点数据区分每只生物，不实例化每格材质。`BoardAudioFeedback.volume` 可调或设为 0。
+
+`Bio Adapt Station/Build Board Module` 根据导入的九关 JSON 重建资产和 prefab，适用于首次生成或明确需要重建时；美术在 prefab 上手工调整后不要再运行重建菜单。
+
+## 验证入口
+
+规则测试程序集：`BioAdaptStation.EditMode.Tests`。真实棋盘运行测试程序集：`BioAdaptStation.PlayMode.Tests`。使用 Unity Test Runner 或当前官方 Unity CLI 执行，始终指定本工程绝对路径。实际 Game View 截图保存至 `Logs/BioAdaptAcceptance`。

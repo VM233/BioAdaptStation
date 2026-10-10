@@ -47,25 +47,15 @@ namespace Unity.Pipeline.Runtime.Commands
 
             var control = keyboard[parsedKey];
             var act = Normalize(action);
-            switch (act)
+            if (act != "down" && act != "up" && act != "press")
+                return InputSimulationResponse.Fail("simulate_key", $"Unknown action '{action}'. Use down | up | press.");
+            bool queued = DispatchInput(() =>
             {
-                case "down":
-                    QueueButton(control, true);
-                    break;
-                case "up":
-                    QueueButton(control, false);
-                    break;
-                case "press":
-                    QueueButton(control, true);
-                    QueueButton(control, false);
-                    break;
-                default:
-                    return InputSimulationResponse.Fail("simulate_key", $"Unknown action '{action}'. Use down | up | press.");
-            }
-
-            // Flush queued events so the effect is observable synchronously to the caller.
-            InputSystem.Update();
-            return InputSimulationResponse.Ok("simulate_key", $"key={parsedKey} action={act}");
+                if (!control.device.added || !control.device.enabled) return;
+                if (act == "down" || act == "press") QueueButton(control, true);
+                if (act == "up" || act == "press") QueueButton(control, false);
+            });
+            return InputSimulationResponse.Ok("simulate_key", $"key={parsedKey} action={act}", queued);
 #else
             return InputSimulationResponse.Unavailable("simulate_key");
 #endif
@@ -98,33 +88,44 @@ namespace Unity.Pipeline.Runtime.Commands
                     return InputSimulationResponse.Fail("simulate_pointer", $"Unknown button '{button}'. Use left | right | middle.");
             }
 
-            switch (act)
+            if (act != "move" && act != "down" && act != "up" && act != "click")
+                return InputSimulationResponse.Fail("simulate_pointer", $"Unknown action '{action}'. Use move | down | up | click.");
+            bool queued = DispatchInput(() =>
             {
-                case "move":
-                    QueuePointer(mouse, position, null, false);
-                    break;
-                case "down":
-                    QueuePointer(mouse, position, btn, true);
-                    break;
-                case "up":
-                    QueuePointer(mouse, position, btn, false);
-                    break;
-                case "click":
-                    QueuePointer(mouse, position, btn, true);
-                    QueuePointer(mouse, position, btn, false);
-                    break;
-                default:
-                    return InputSimulationResponse.Fail("simulate_pointer", $"Unknown action '{action}'. Use move | down | up | click.");
-            }
-
-            InputSystem.Update();
-            return InputSimulationResponse.Ok("simulate_pointer", $"pos=({x},{y}) action={act} button={Normalize(button)}");
+                if (!mouse.added || !mouse.enabled) return;
+                if (act == "move") QueuePointer(mouse, position, null, false);
+                if (act == "down" || act == "click") QueuePointer(mouse, position, btn, true);
+                if (act == "up" || act == "click") QueuePointer(mouse, position, btn, false);
+            });
+            return InputSimulationResponse.Ok("simulate_pointer", $"pos=({x},{y}) action={act} button={Normalize(button)}", queued);
 #else
             return InputSimulationResponse.Unavailable("simulate_pointer");
 #endif
         }
 
 #if ENABLE_INPUT_SYSTEM
+        private static bool DispatchInput(Action inject)
+        {
+#if UNITY_EDITOR
+            if (Application.isPlaying)
+            {
+                Action beforeUpdate = null;
+                beforeUpdate = () =>
+                {
+                    if (!Application.isPlaying) { InputSystem.onBeforeUpdate -= beforeUpdate; return; }
+                    var type = InputState.currentUpdateType;
+                    if (type != InputUpdateType.Dynamic && type != InputUpdateType.Fixed && type != InputUpdateType.Manual) return;
+                    InputSystem.onBeforeUpdate -= beforeUpdate;
+                    inject();
+                };
+                InputSystem.onBeforeUpdate += beforeUpdate;
+                return true;
+            }
+#endif
+            inject();
+            InputSystem.Update();
+            return false;
+        }
         // Capture the device's current state into a state event, override a single control, then queue it.
         // Capturing current state (rather than sending a zeroed full state) preserves any other controls
         // that are already held — so chained down/up calls compose correctly.
@@ -163,9 +164,10 @@ namespace Unity.Pipeline.Runtime.Commands
         public string Command { get; set; }
         public string Detail { get; set; }
         public string Error { get; set; }
+        public bool Queued { get; set; }
 
-        public static InputSimulationResponse Ok(string command, string detail) =>
-            new InputSimulationResponse { Success = true, Command = command, Detail = detail };
+        public static InputSimulationResponse Ok(string command, string detail, bool queued = false) =>
+            new InputSimulationResponse { Success = true, Command = command, Detail = detail, Queued = queued };
 
         public static InputSimulationResponse Fail(string command, string error) =>
             new InputSimulationResponse { Success = false, Command = command, Error = error };

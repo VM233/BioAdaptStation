@@ -1,0 +1,5 @@
+{
+  "name": "BioAdaptStation.PlayMode.Tests",
+  "references": ["BioAdaptStation.Domain", "BioAdaptStation.Gameplay", "Unity.ugui", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

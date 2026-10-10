@@ -1,0 +1,265 @@
+{
+  "sourceSha256": "c7be65965d9d74ce0ad901e52fc5e9e12b20a8ad8e05cdad87dc2c22b6829eab",
+  "levels": [
+    {
+      "number": 1,
+      "size": 6,
+      "title": "LEVEL 1 · 基础操作与适配",
+      "intro": "学习基础移动、SPACE 切换、ENTER 确认，以及最核心的“三连适配波”。本关没有特殊乘客。",
+      "squid": false,
+      "family": false,
+      "spore": false,
+      "influx": false,
+      "mask": [
+        "111111",
+        "111111",
+        "111111",
+        "111111",
+        "111111",
+        "111111"
+      ],
+      "board": [
+        "S S T T S S",
+        "T S F T T F",
+        "S F S F S S",
+        "T S F F T S",
+        "T S S T S T",
+        "S T S T S T"
+      ]
+    },
+    {
+      "number": 2,
+      "size": 6,
+      "title": "LEVEL 2 · 鱿鱼星人",
+      "intro": "第一次加入【鱿鱼星人】。它每 2 步会在周围 3×3 范围内随机与一个可移动乘客换位。只有 1 只，重点是学会应对“棋盘自己会动”。",
+      "squid": true,
+      "family": false,
+      "spore": false,
+      "influx": false,
+      "mask": [
+        "000000",
+        "111111",
+        "111111",
+        "111111",
+        "011110",
+        "000000"
+      ],
+      "board": [
+        "V V V V V V",
+        "S T S S T F",
+        "T S S F T T",
+        "S T T Q F T",
+        "V S T S F V",
+        "V V V V V V"
+      ]
+    },
+    {
+      "number": 3,
+      "size": 7,
+      "title": "LEVEL 3 · 家长与小孩",
+      "intro": "单独教学【家长和小孩】。本关默认 3 组家庭，没有鱿鱼干扰。孩子离开自己的家长后开始哭闹，连续超过 3 个有效行动仍未重逢则走失判负；家长完成适配时，自己的孩子同步完成适配。",
+      "squid": false,
+      "family": true,
+      "spore": false,
+      "influx": false,
+      "mask": [
+        "0000000",
+        "0111110",
+        "1111111",
+        "1111111",
+        "1111111",
+        "0111110",
+        "0000000"
+      ],
+      "board": [
+        "V V V V V V V",
+        "V F T S S S V",
+        "F T F F T S S",
+        "S P C T S T T",
+        "S F T C C S T",
+        "V T T P P F V",
+        "V V V V V V V"
+      ]
+    },
+    {
+      "number": 4,
+      "size": 8,
+      "title": "LEVEL 4 · 鱿鱼星人 + 家庭",
+      "intro": "第一次组合两个已经学过的机制：多组家庭 + 1 只鱿鱼星人。玩家没有主动拆散家庭，鱿鱼也可能偷偷把家长或孩子挪走。",
+      "squid": true,
+      "family": true,
+      "spore": false,
+      "influx": false,
+      "mask": [
+        "01111110",
+        "01111110",
+        "00111110",
+        "00111110",
+        "00111110",
+        "00111110",
+        "01111110",
+        "01111110"
+      ],
+      "board": [
+        "V C S F S T S V",
+        "V P S S T F T V",
+        "V V F P C T F V",
+        "V V S F S F S V",
+        "V V T S T T T V",
+        "V V T F C P S V",
+        "V P T Q T F C V",
+        "V C S T T S P V"
+      ]
+    },
+    {
+      "number": 5,
+      "size": 8,
+      "title": "LEVEL 5 · 孢子星乘客",
+      "intro": "单独教学【孢子星乘客】。必须分别获得一次横向适配与一次纵向适配；倒计时归零时，会同化周围 3×3 内的普通乘客。本关没有鱿鱼、家庭和乘客涌入。",
+      "squid": false,
+      "family": false,
+      "spore": true,
+      "influx": false,
+      "mask": [
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "00111100",
+        "11111111",
+        "11111111",
+        "11111111"
+      ],
+      "board": [
+        "T T F S S F T S",
+        "R S T S T F S F",
+        "S F R S T T S S",
+        "S T F S T S T F",
+        "V V S F T S V V",
+        "F F S S T S F T",
+        "S T T S T F T T",
+        "S S T S T T T T"
+      ]
+    },
+    {
+      "number": 6,
+      "size": 8,
+      "title": "LEVEL 6 · 孢子星乘客 + 鱿鱼星人",
+      "intro": "孢子双向适配开始遇到动态干扰。鱿鱼星人每 2 步随机换位，可能把你刚准备好的横向 / 纵向适配路线搅乱。",
+      "squid": true,
+      "family": false,
+      "spore": true,
+      "influx": false,
+      "mask": [
+        "00000000",
+        "11011111",
+        "11011111",
+        "11111111",
+        "11111111",
+        "11011111",
+        "11011111",
+        "00000000"
+      ],
+      "board": [
+        "V V V V V V V V",
+        "T S V F T Q T F",
+        "S F V S F T S T",
+        "F T T S F F S S",
+        "S F R T S T S F",
+        "T F V T S T S T",
+        "F T V F F S F R",
+        "V V V V V V V V"
+      ]
+    },
+    {
+      "number": 7,
+      "size": 8,
+      "title": "LEVEL 7 · 孢子星乘客 + 乘客涌入",
+      "intro": "第一次加入【乘客涌入】。右侧固定预告未来 5 行；玩家每行动 4 步，主区最下行离开，预告区最前一行进入顶部并补充一行新预告。LEVEL7 初始只有 8 个绿色适配因子，并避免开局出现三个适配因子横向或纵向直接相连。预告可能出现普通乘客、适配因子、鱿鱿星人或家庭组，但不会新增孢子星乘客。当前地图内所有游客完成适配即可通关。",
+      "squid": false,
+      "family": false,
+      "spore": true,
+      "influx": true,
+      "mask": [
+        "00111100",
+        "00111100",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111"
+      ],
+      "board": [
+        "V V T S F T V V",
+        "V V S T S F V V",
+        "S F T S T S F T",
+        "T S S F T S T S",
+        "S T F S R T S F",
+        "T S T S F T S R",
+        "S T S T S T S T",
+        "T S T S T S T S"
+      ]
+    },
+    {
+      "number": 8,
+      "size": 8,
+      "title": "LEVEL 8 · 孢子星 + 鱿鱼星 + 乘客涌入",
+      "intro": "三个系统同时工作：孢子需要双向适配、鱿鱿星人每 2 步扰动位置、每 4 步固定发生一次乘客涌入。右侧永远显示未来 5 行预告；只要当前地图内所有游客全部适配即可通关。",
+      "squid": true,
+      "family": false,
+      "spore": true,
+      "influx": true,
+      "mask": [
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111"
+      ],
+      "board": [
+        "T F S S S S S F",
+        "F S F S S T T R",
+        "S S S Q S T S T",
+        "F T F T S T F F",
+        "T T T F S T S S",
+        "S S T T T T F S",
+        "F S T R T T T S",
+        "F T F T S F Q T"
+      ]
+    },
+    {
+      "number": 9,
+      "size": 8,
+      "title": "LEVEL 9 · 全系统涌现",
+      "intro": "最终综合关：孢子星乘客 + 鱿鱿星人 + 家长和小孩 + 乘客涌入同时存在。涌入固定为每 4 步一次，右侧预告未来 5 行；只要当前地图内所有游客全部完成适配即可通关。",
+      "squid": true,
+      "family": true,
+      "spore": true,
+      "influx": true,
+      "mask": [
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111",
+        "11111111"
+      ],
+      "board": [
+        "T F R S S T S F",
+        "S P C S T T T T",
+        "T F T T T F S S",
+        "S F T F F T S T",
+        "S T F T Q S S R",
+        "F T S S F P C S",
+        "S F S T T F T F",
+        "T S S F Q S T S"
+      ]
+    }
+  ]
+}

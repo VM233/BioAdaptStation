@@ -1,0 +1,6 @@
+{
+  "name": "BioAdaptStation.EditMode.Tests",
+  "references": ["BioAdaptStation.Domain", "BioAdaptStation.Gameplay"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

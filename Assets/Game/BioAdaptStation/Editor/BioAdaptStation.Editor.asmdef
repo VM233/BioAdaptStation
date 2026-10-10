@@ -1,0 +1,5 @@
+{
+  "name": "BioAdaptStation.Editor",
+  "references": ["BioAdaptStation.Domain", "BioAdaptStation.Gameplay", "Unity.ugui", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"]
+}

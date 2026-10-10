@@ -1,0 +1,6 @@
+{
+  "name": "BioAdaptStation.Gameplay",
+  "rootNamespace": "BioAdaptStation",
+  "references": ["BioAdaptStation.Domain", "Unity.ugui", "Unity.InputSystem"],
+  "autoReferenced": true
+}

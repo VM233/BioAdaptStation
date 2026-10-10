@@ -1,0 +1,137 @@
+{
+  "date": "2026-10-10",
+  "unityVersion": "2022.3.62f3",
+  "levels": 9,
+  "editMode": {
+    "status": "completed",
+    "summary": {
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "duration": 0.38
+  },
+  "playMode": {
+    "status": "completed",
+    "summary": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "duration": 30.59
+  },
+  "nativeInput": {
+    "success": true,
+    "editor_ready_retries": 0,
+    "initial": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "rotated": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_enter": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_w": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 1,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "pointer_fixture": "Native Input System events on an isolated test mouse",
+    "after_native_drag": {
+      "level": 1,
+      "moves": 2,
+      "adapted": 3,
+      "row": 0,
+      "column": 0,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    }
+  },
+  "windowsBuild": {
+    "result": "Succeeded",
+    "totalErrors": 0,
+    "totalWarnings": 1,
+    "totalTime": 17.3261052,
+    "totalSize": 124794616,
+    "platform": "StandaloneWindows64"
+  },
+  "playerRun": {
+    "success": true,
+    "runSeconds": 30,
+    "sampleElapsedSeconds": 30.0158901,
+    "terminatedAfter": true,
+    "exitCode": "-1"
+  },
+  "buildWarning": "Pipeline has no RuntimePipelineConfig; CLI disabled in Player",
+  "limitations": [
+    "No complete playthrough of all nine levels",
+    "Player sampled for startup and rendering; interaction regressions executed in Editor Play Mode"
+  ],
+  "sceneInspection": {
+    "scene": "Assets/Scenes/Main.unity",
+    "dirty": false,
+    "levels": 9,
+    "board": true,
+    "camera": true,
+    "renderMode": "ScreenSpaceCamera",
+    "shaderChannels": 3,
+    "inputModule": true
+  },
+  "visualFeedback": {
+    "status": "passed",
+    "evidence": [
+      "feedback-adapted.png",
+      "feedback-spores.png",
+      "feedback-infection-flash.png",
+      "feedback-spread.png"
+    ],
+    "regressions": "Persistent adaptation contrast and marker; infection flash, paused render and motion, persistent infection ring",
+    "actualLevelFive": {
+      "success": true,
+      "editor_ready_retries": 1,
+      "state": {
+        "level": 5,
+        "moves": 3,
+        "adapted": 0,
+        "row": 7,
+        "column": 0,
+        "direction": 0,
+        "busy": false,
+        "status": "Playing"
+      },
+      "spores": 11
+    }
+  }
+}

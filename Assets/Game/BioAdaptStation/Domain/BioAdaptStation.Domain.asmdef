@@ -1,0 +1,6 @@
+{
+  "name": "BioAdaptStation.Domain",
+  "rootNamespace": "BioAdaptStation",
+  "references": [],
+  "noEngineReferences": true
+}

@@ -68,6 +68,50 @@ namespace BioAdaptStation.Editor
             if (input == null) { input = eventSystem.gameObject.AddComponent<InputSystemUIInputModule>(); input.AssignDefaultActions(); }
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); Debug.Log("BIOADAPT_MAIN_SCENE_READY");
         }
+        [MenuItem("Bio Adapt Station/Update Board Presentation")]
+        public static void UpdatePresentation()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Update the board in Edit Mode.");
+            var surface = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Presentation/Materials/ChalkSurface.mat");
+            var piecePath = Root + "/Prefabs/Organism.prefab";
+            var piece = PrefabUtility.LoadPrefabContents(piecePath);
+            try
+            {
+                RemoveLabels(piece); ConfigureIndicators(piece.GetComponent<PieceView>(), surface);
+                PrefabUtility.SaveAsPrefabAsset(piece, piecePath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(piece); }
+            var modulePath = Root + "/Prefabs/BoardModule.prefab";
+            var module = PrefabUtility.LoadPrefabContents(modulePath);
+            try
+            {
+                RemoveLabels(module);
+                var controller = module.GetComponent<GameController>();
+                var panel = module.GetComponentInChildren<BoardView>().transform;
+                var motion = panel.GetComponent<BoardAmbientMotion>();
+                if (motion == null) motion = panel.gameObject.AddComponent<BoardAmbientMotion>();
+                motion.Configure(controller); ConfigureFrameMotion(module); ConfigureResultPanel(module, surface);
+                PrefabUtility.SaveAsPrefabAsset(module, modulePath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(module); }
+            AssetDatabase.SaveAssets(); Debug.Log("BIOADAPT_PRESENTATION_UPDATED");
+        }
+        [MenuItem("Bio Adapt Station/Update Board Frame Motion")]
+        public static void UpdateFrameMotion()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Update the frame in Edit Mode.");
+            var path = Root + "/Prefabs/BoardModule.prefab"; var module = PrefabUtility.LoadPrefabContents(path);
+            try { ConfigureFrameMotion(module); PrefabUtility.SaveAsPrefabAsset(module, path); }
+            finally { PrefabUtility.UnloadPrefabContents(module); }
+            AssetDatabase.SaveAssets(); Debug.Log("BIOADAPT_FRAME_MOTION_UPDATED");
+        }
+        static void ConfigureFrameMotion(GameObject module)
+        {
+            var frame = module.GetComponentInChildren<BoardView>().transform.Find("Hand Drawn Frame").GetComponent<OrganicGraphic>();
+            var motion = frame.GetComponent<BoardFrameMotion>();
+            if (motion == null) motion = frame.gameObject.AddComponent<BoardFrameMotion>();
+            motion.Configure(module.GetComponent<GameController>(), frame);
+        }
         static T Asset<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path); if (asset != null) return asset;
@@ -86,15 +130,11 @@ namespace BioAdaptStation.Editor
             var root = Rect("Organism", null, Vector2.one * 100); var view = root.gameObject.AddComponent<PieceView>();
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, preview);
             var body = Graphic("Body", root, Vector2.one * 100, organism); Stretch((RectTransform)body.transform);
-            var timer = Label("Countdown", root, new Vector2(32, 22), 13, TextAnchor.MiddleCenter, new Color(.95f, .96f, .95f));
-            timer.rectTransform.anchorMin = timer.rectTransform.anchorMax = new Vector2(.79f, .22f); timer.rectTransform.anchoredPosition = Vector2.zero;
-            var family = Label("Family", root, new Vector2(22, 18), 11, TextAnchor.MiddleCenter, new Color(.83f, .85f, .83f));
-            family.rectTransform.anchorMin = family.rectTransform.anchorMax = new Vector2(.21f, .25f); family.rectTransform.anchoredPosition = Vector2.zero;
             var horizontal = Graphic("Horizontal Adaptation", root, new Vector2(12, 3), plate); horizontal.SetData(new Vector4(5, 1, 4, 0), Vector4.zero);
             ((RectTransform)horizontal.transform).anchorMin = ((RectTransform)horizontal.transform).anchorMax = new Vector2(.39f, .2f);
             var vertical = Graphic("Vertical Adaptation", root, new Vector2(3, 12), plate); vertical.SetData(new Vector4(5, 1, .25f, 0), Vector4.zero);
             ((RectTransform)vertical.transform).anchorMin = ((RectTransform)vertical.transform).anchorMax = new Vector2(.56f, .2f);
-            view.Configure(body, timer, family, horizontal, vertical);
+            ConfigureIndicators(view, plate);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root.gameObject, Root + "/Prefabs/Organism.prefab"); UnityEngine.Object.DestroyImmediate(root.gameObject); return prefab.GetComponent<PieceView>();
         }
         static GameObject CreateModule(LevelCatalog catalog, Material surface, PieceView piece, UnityEngine.SceneManagement.Scene preview)
@@ -109,17 +149,17 @@ namespace BioAdaptStation.Editor
             canvasRect.gameObject.AddComponent<GraphicRaycaster>();
             var panel = Rect("Board Panel", canvasRect, new Vector2(804, 842));
             var frame = Graphic("Hand Drawn Frame", panel, panel.sizeDelta, surface); frame.raycastTarget = true; frame.SetData(new Vector4(0, 13, 804f / 842, 0), Vector4.zero);
+            frame.gameObject.AddComponent<BoardFrameMotion>().Configure(controller, frame);
             var input = panel.gameObject.AddComponent<BoardInput>(); input.Configure(controller);
             var view = panel.gameObject.AddComponent<BoardView>();
-            var serial = Label("Board Serial", panel, new Vector2(500, 26), 13, TextAnchor.MiddleCenter, new Color(.58f, .6f, .57f)); serial.rectTransform.anchoredPosition = new Vector2(0, 372);
+            panel.gameObject.AddComponent<BoardAmbientMotion>().Configure(controller);
             var grid = Rect("Grid", panel, Vector2.one * 684); grid.anchoredPosition = new Vector2(0, 10);
             var cells = Rect("Cell Plates", grid, grid.sizeDelta);
             var cursor = Graphic("Exchange Frame", grid, new Vector2(200, 100), surface); cursor.SetData(new Vector4(2, 1, 2, 0), new Vector4(.8f, 0, 0, 0));
             var organisms = Rect("Organisms", grid, grid.sizeDelta); organisms.gameObject.AddComponent<RectMask2D>();
             var fxRect = Rect("Reactions", grid, grid.sizeDelta); var fx = fxRect.gameObject.AddComponent<BoardEffects>(); fx.Configure(surface);
-            var hint = Label("Board Controls", panel, new Vector2(600, 32), 12, TextAnchor.MiddleCenter, new Color(.57f, .59f, .56f)); hint.rectTransform.anchoredPosition = new Vector2(0, -370);
-            var corner = Label("Origin", panel, new Vector2(25, 20), 11, TextAnchor.MiddleCenter, new Color(.45f, .47f, .44f)); corner.text = "+"; corner.rectTransform.anchoredPosition = new Vector2(-358, 347);
-            view.Configure(grid, cells, organisms, piece, cursor, fx, surface, serial, hint); controller.Configure(catalog, view, audio);
+            view.Configure(grid, cells, organisms, piece, cursor, fx, surface); controller.Configure(catalog, view, audio);
+            ConfigureResultPanel(root, surface);
             root.SetActive(true); return root;
         }
         static RectTransform Rect(string name, Transform parent, Vector2 size)
@@ -131,10 +171,45 @@ namespace BioAdaptStation.Editor
         {
             var rect = Rect(name, parent, size); var graphic = rect.gameObject.AddComponent<OrganicGraphic>(); graphic.material = material; graphic.raycastTarget = false; return graphic;
         }
-        static Text Label(string name, Transform parent, Vector2 size, int fontSize, TextAnchor alignment, Color color)
+        static void ConfigureIndicators(PieceView view, Material surface)
         {
-            var rect = Rect(name, parent, size); rect.gameObject.AddComponent<CanvasRenderer>(); var text = rect.gameObject.AddComponent<Text>(); text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.fontSize = fontSize; text.alignment = alignment; text.color = color; text.raycastTarget = false;
-            text.horizontalOverflow = HorizontalWrapMode.Overflow; text.verticalOverflow = VerticalWrapMode.Overflow; return text;
+            var root = view.transform;
+            var pips = Indicator("Action Pips", root, new Vector2(36, 12), new Vector2(.78f, .18f), surface);
+            pips.SetData(new Vector4(8, 3, 3, 0), new Vector4(3, 0, 0, 0));
+            var family = Indicator("Family Mark", root, new Vector2(22, 18), new Vector2(.22f, .2f), surface);
+            family.SetData(new Vector4(9, 1, 22f / 18, 0), Vector4.zero);
+            view.Configure(root.Find("Body").GetComponent<OrganicGraphic>(), pips, family, root.Find("Horizontal Adaptation").GetComponent<OrganicGraphic>(), root.Find("Vertical Adaptation").GetComponent<OrganicGraphic>());
+        }
+        static OrganicGraphic Indicator(string name, Transform root, Vector2 size, Vector2 anchor, Material surface)
+        {
+            var existing = root.Find(name);
+            var graphic = existing == null ? Graphic(name, root, size, surface) : existing.GetComponent<OrganicGraphic>();
+            var rect = (RectTransform)graphic.transform;
+            rect.anchorMin = rect.anchorMax = anchor; rect.anchoredPosition = Vector2.zero; rect.sizeDelta = size;
+            graphic.material = surface; graphic.raycastTarget = false; graphic.gameObject.SetActive(false); return graphic;
+        }
+        static void RemoveLabels(GameObject root)
+        {
+            foreach (var label in root.GetComponentsInChildren<Text>(true)) UnityEngine.Object.DestroyImmediate(label.gameObject);
+        }
+        static void ConfigureResultPanel(GameObject module, Material material)
+        {
+            var canvas = module.GetComponentInChildren<Canvas>().transform;
+            var previous = canvas.Find("Temporary Results");
+            if (previous != null) UnityEngine.Object.DestroyImmediate(previous.gameObject);
+            var surface = Rect("Temporary Results", canvas, Vector2.zero); Stretch(surface);
+            var fade = surface.gameObject.AddComponent<CanvasGroup>();
+            var shade = Rect("Board Dimmer", surface, new Vector2(820, 850));
+            var dimmer = shade.gameObject.AddComponent<Image>(); dimmer.color = new Color(0, 0, 0, .62f);
+            var card = Rect("Result Card", surface, new Vector2(236, 222));
+            var plate = Graphic("Result Frame", card, card.sizeDelta, material); plate.SetData(new Vector4(0, 7, 236f / 222, 0), Vector4.zero);
+            var badge = Graphic("Result Mark", card, Vector2.one * 100, material); ((RectTransform)badge.transform).anchoredPosition = new Vector2(0, 28);
+            var action = Graphic("Result Action", card, new Vector2(86, 50), material); ((RectTransform)action.transform).anchoredPosition = new Vector2(0, -61); action.raycastTarget = true;
+            var button = action.gameObject.AddComponent<Button>(); button.targetGraphic = action;
+            var colors = button.colors; colors.normalColor = new Color(.82f, .82f, .82f); colors.highlightedColor = Color.white; colors.pressedColor = new Color(.58f, .58f, .58f); button.colors = colors;
+            var result = module.GetComponent<TemporaryResultPanel>();
+            if (result == null) result = module.AddComponent<TemporaryResultPanel>();
+            result.Configure(module.GetComponent<GameController>(), surface.gameObject, card, fade, badge, action, button);
         }
         static void Stretch(RectTransform rect) { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
     }

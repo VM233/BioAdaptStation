@@ -13,6 +13,11 @@ namespace BioAdaptStation.Presentation
             if (shapeData == shape && stateData == state) return;
             shapeData = shape; stateData = state; SetVerticesDirty();
         }
+        public void SetTime(float elapsed)
+        {
+            if (stateData.w == elapsed) return;
+            stateData.w = elapsed; SetVerticesDirty();
+        }
         protected override void OnPopulateMesh(VertexHelper helper)
         {
             helper.Clear(); var rect = GetPixelAdjustedRect(); var vertex = UIVertex.simpleVert; vertex.color = color;

@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using BioAdaptStation.Domain;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace BioAdaptStation.Presentation
 {
@@ -15,8 +14,6 @@ namespace BioAdaptStation.Presentation
         [SerializeField] OrganicGraphic selectionGraphic;
         [SerializeField] BoardEffects effects;
         [SerializeField] Material plateMaterial;
-        [SerializeField] Text boardSerial;
-        [SerializeField] Text controlHint;
         [SerializeField, Range(.1f, 2)] float animationSpeed = 1;
         readonly Dictionary<int, PieceView> pieces = new Dictionary<int, PieceView>();
         readonly List<PieceView> retiringPieces = new List<PieceView>();
@@ -35,17 +32,16 @@ namespace BioAdaptStation.Presentation
         float CellSize => grid.rect.width / Mathf.Max(snapshot == null ? 6 : snapshot.Size, 1);
         public int VisiblePieceCount => pieces.Count;
         public RectTransform Grid => grid;
-        public void Configure(RectTransform gridRect, RectTransform tilesRect, RectTransform organismsRect, PieceView prefab, OrganicGraphic cursor, BoardEffects reactionEffects, Material plate, Text serial, Text hint)
+        public void Configure(RectTransform gridRect, RectTransform tilesRect, RectTransform organismsRect, PieceView prefab, OrganicGraphic cursor, BoardEffects reactionEffects, Material plate)
         {
             grid = gridRect; cellsRoot = tilesRect; piecesRoot = organismsRect; piecePrefab = prefab;
-            selectionGraphic = cursor; effects = reactionEffects; plateMaterial = plate; boardSerial = serial; controlHint = hint;
+            selectionGraphic = cursor; effects = reactionEffects; plateMaterial = plate;
         }
         public void SetPaused(bool value)
         {
             paused = value; effects.SetPaused(value);
             foreach (var view in pieces.Values) if (view != null) view.SetPaused(value);
             foreach (var view in retiringPieces) if (view != null) view.SetPaused(value);
-            if (controlHint != null) controlHint.text = value ? "P A U S E D" : "W A S D    /    SPACE    /    ENTER";
         }
         public void Show(SessionSnapshot next, bool instant)
         {
@@ -70,8 +66,6 @@ namespace BioAdaptStation.Presentation
                 retired.Add(entry.Key);
             }
             foreach (int id in retired) pieces.Remove(id);
-            if (boardSerial != null) boardSerial.text = "Q Q W W    /    " + next.LevelNumber.ToString("00");
-            if (next.Status == SessionStatus.Playing && controlHint != null && !paused) controlHint.text = "W A S D    /    SPACE    /    ENTER";
             SetSelection(selected, direction, resolving);
         }
         void Rebuild()
@@ -147,7 +141,6 @@ namespace BioAdaptStation.Presentation
         public void ClearEffects() { if (effects != null) effects.Clear(); rejectTime = 0; }
         public void ShowResult(SessionStatus status)
         {
-            if (controlHint != null) controlHint.text = status == SessionStatus.Won ? "A D A P T A T I O N    C O M P L E T E" : "S I G N A L    L O S T";
             effects.Result(grid.rect.width, status == SessionStatus.Won);
         }
         void Update()
@@ -155,6 +148,7 @@ namespace BioAdaptStation.Presentation
             if (paused || snapshot == null || selectionGraphic == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, .05f); localTime += dt; rejectTime = Mathf.MoveTowards(rejectTime, 0, dt);
             retiringPieces.RemoveAll(view => view == null);
+            foreach (var tile in tiles) tile.SetTime(localTime);
             var rect = (RectTransform)selectionGraphic.transform;
             rect.anchoredPosition = Vector2.SmoothDamp(rect.anchoredPosition, selectionTarget, ref selectionVelocity, .075f, float.PositiveInfinity, dt);
             rect.sizeDelta = Vector2.SmoothDamp(rect.sizeDelta, selectionSize, ref sizeVelocity, .07f, float.PositiveInfinity, dt);

@@ -10,7 +10,9 @@ namespace BioAdaptStation.Runtime
     {
         [SerializeField] GameController game;
         [SerializeField] bool keyboardInputEnabled = true;
+        #if UNITY_EDITOR || DEVELOPMENT_BUILD
         [SerializeField] bool developmentShortcuts = true;
+        #endif
         CellPosition pressed;
         bool hasPress;
         bool dragged;

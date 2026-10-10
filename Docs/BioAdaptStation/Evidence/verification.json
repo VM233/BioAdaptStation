@@ -11,18 +11,18 @@
       "skipped": 0,
       "inconclusive": 0
     },
-    "duration": 0.38
+    "duration": 0.37
   },
   "playMode": {
     "status": "completed",
     "summary": {
-      "total": 20,
-      "passed": 20,
+      "total": 34,
+      "passed": 34,
       "failed": 0,
       "skipped": 0,
       "inconclusive": 0
     },
-    "duration": 30.59
+    "duration": 62.98
   },
   "nativeInput": {
     "success": true,
@@ -83,16 +83,22 @@
     "result": "Succeeded",
     "totalErrors": 0,
     "totalWarnings": 1,
-    "totalTime": 17.3261052,
-    "totalSize": 124794616,
-    "platform": "StandaloneWindows64"
+    "totalTime": 59.975231799999996,
+    "totalSize": 84216479,
+    "platform": "StandaloneWindows64",
+    "developmentBuild": false
   },
   "playerRun": {
     "success": true,
     "runSeconds": 30,
-    "sampleElapsedSeconds": 30.0158901,
+    "sampleElapsedSeconds": 30.0411194,
     "terminatedAfter": true,
-    "exitCode": "-1"
+    "exitCode": "-1",
+    "screenshot": {
+      "success": true,
+      "width": 1302,
+      "height": 776
+    }
   },
   "buildWarning": "Pipeline has no RuntimePipelineConfig; CLI disabled in Player",
   "limitations": [
@@ -133,5 +139,195 @@
       },
       "spores": 11
     }
+  },
+  "presentationFlow": {
+    "success": true,
+    "editor_ready_retries": 0,
+    "idle_frames": 48,
+    "idle_state": {
+      "level": 5,
+      "moves": 0,
+      "adapted": 0,
+      "row": 3,
+      "column": 3,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "actions": [
+      {
+        "level": 1,
+        "moves": 1,
+        "adapted": 3,
+        "row": 1,
+        "column": 2,
+        "direction": 1,
+        "busy": false,
+        "status": "Playing"
+      },
+      {
+        "level": 1,
+        "moves": 2,
+        "adapted": 10,
+        "row": 2,
+        "column": 1,
+        "direction": 1,
+        "busy": false,
+        "status": "Playing"
+      },
+      {
+        "level": 1,
+        "moves": 3,
+        "adapted": 14,
+        "row": 1,
+        "column": 4,
+        "direction": 0,
+        "busy": false,
+        "status": "Playing"
+      },
+      {
+        "level": 1,
+        "moves": 4,
+        "adapted": 30,
+        "row": 1,
+        "column": 3,
+        "direction": 0,
+        "busy": false,
+        "status": "Won"
+      }
+    ],
+    "won": {
+      "level": 1,
+      "moves": 4,
+      "adapted": 30,
+      "row": 1,
+      "column": 3,
+      "direction": 0,
+      "busy": false,
+      "status": "Won"
+    },
+    "result_button": {
+      "x": 960,
+      "y": 479,
+      "visible": true,
+      "interactable": true,
+      "labels": 0
+    },
+    "after_click": {
+      "level": 2,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "uiTextComponents": 0,
+    "review": "Passed supplementary read-only subagent review; focus handoff regression verified by main agent",
+    "familyLayoutRegression": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "frameMotion": {
+    "frameTests": [
+      {
+        "FullName": "BioAdaptStation.Tests.BoardFrameMotionTests.AllFourEdgesDeformWhileTheBoardTransformStaysFixed",
+        "Status": "Passed",
+        "Duration": 2.1712517,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "BioAdaptStation.Tests.BoardFrameMotionTests.PauseFreezesTheRenderedOutlineAndResumeRestartsIt",
+        "Status": "Passed",
+        "Duration": 7.0527736,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "BioAdaptStation.Tests.BoardFrameMotionTests.SwappingBouncesTheOutlineAndRestartClearsTheOldImpulse",
+        "Status": "Passed",
+        "Duration": 1.5642801,
+        "Message": null,
+        "StackTrace": null
+      },
+      {
+        "FullName": "BioAdaptStation.Tests.BoardFrameMotionTests.SwitchingLevelsFromASnapshotCallbackDoesNotReviveAnOldImpulse",
+        "Status": "Passed",
+        "Duration": 0.8131196,
+        "Message": null,
+        "StackTrace": null
+      }
+    ],
+    "isolatedFrame": {
+      "wholeBoardMotionDisabled": true,
+      "gridHidden": true,
+      "renderSize": [
+        1920,
+        1080
+      ],
+      "samplesPerSide": 41,
+      "sideMetrics": [
+        {
+          "side": "top",
+          "meanDisplacementPixels": 4.366,
+          "maxDisplacementPixels": 10
+        },
+        {
+          "side": "bottom",
+          "meanDisplacementPixels": 4.805,
+          "maxDisplacementPixels": 11
+        },
+        {
+          "side": "left",
+          "meanDisplacementPixels": 4.976,
+          "maxDisplacementPixels": 10
+        },
+        {
+          "side": "right",
+          "meanDisplacementPixels": 5.268,
+          "maxDisplacementPixels": 11
+        }
+      ],
+      "images": [
+        "frame-outline-first.png",
+        "frame-outline-second.png"
+      ]
+    },
+    "preview": {
+      "success": true,
+      "wholeBoardMotionDisabled": true,
+      "editor_ready_retries": 1,
+      "start": "{ position = (0.00, 0.00), scale = (1.00, 1.00, 1.00), rotation = (0.00000, 0.00000, 0.00000, 1.00000) }",
+      "frames": 64,
+      "renderSize": [
+        1280,
+        720
+      ],
+      "crop": [
+        330,
+        40,
+        950,
+        680
+      ],
+      "frameDurationMs": 120,
+      "end": "{ position = (0.00, 0.00), scale = (1.00, 1.00, 1.00), rotation = (0.00000, 0.00000, 0.00000, 1.00000) }",
+      "state": {
+        "level": 1,
+        "moves": 0,
+        "adapted": 0,
+        "row": 2,
+        "column": 2,
+        "direction": 0,
+        "busy": false,
+        "status": "Playing"
+      }
+    },
+    "review": "Passed targeted read-only subagent review; callback reentrancy reproduced before the fix and verified in the full 34-test run"
   }
 }

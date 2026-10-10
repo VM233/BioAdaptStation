@@ -12,7 +12,9 @@ Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些
 
 模块 Canvas 使用 Screen Space Camera。放入其他场景后给它指定该场景的 UI Camera，并保证场景中有 EventSystem 与 InputSystemUIInputModule。在已有 Canvas 下接入时，可将 Board Panel 作为表现面板移入目标 Canvas，保持 controller、input 与 view 的序列化引用；给 Canvas 启用 TexCoord1 与 TexCoord2 附加通道，以传递生物形态和状态。
 
-模块不创建全局单例，不接管 Time.timeScale，不创建左右栏、结算弹窗或故事窗口。
+模块不创建全局单例，不接管 Time.timeScale，不创建左右栏或故事窗口。当前附带 `TemporaryResultPanel`，只承担临时结算显示和按钮接入：胜利后点击箭头调用 `NextLevel()`，失败或最后一关点击回转图标调用 `RestartLevel()`。它等本次行动播放完成才显示，不会自动切关。
+
+正式 UI 替换时禁用或删除根节点上的 `TemporaryResultPanel`，再删除 Canvas 下的 `Temporary Results`；玩法和事件不依赖这个面板。该组件与 `GameController` 分开，隐藏或重新启用模块后会从当前快照恢复，重开和手动切关会清除旧结算。
 
 | 需要的数据或动作 | 接口 |
 | --- | --- |
@@ -48,9 +50,15 @@ Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些
 
 九个关卡是独立 `LevelAsset`，`mask` 为 0/1 方阵，`board` 为 V/F/S/T/A/Q/P/C/R。关卡目录 `LevelCatalog.asset` 集中保存鱿鱼、孢子、涌入周期、孩子宽限与预告概率。数据不散落在表现代码中。
 
-`Organism.prefab` 定义生物、状态标签和横纵适配标记。`BoardModule.prefab` 内的 Board Panel 是棋盘样式和布局编辑入口。`BoardView.animationSpeed` 调整动作播放速度，弹簧与形变由 `PieceView` 执行。共用 shader 材质经顶点数据区分每只生物，不实例化每格材质。`BoardAudioFeedback.volume` 可调或设为 0。
+`Organism.prefab` 定义生物、行动圆点、家庭配对图案和横纵适配标记；棋盘没有编号、操作说明、字母、数字或结算文字。原有标题、说明、倒计时和家庭数值仍通过只读快照提供给外部 UI。
+
+`BoardModule.prefab` 内的 Board Panel 是棋盘样式和布局编辑入口。`BoardView.animationSpeed` 调整动作播放速度，弹簧、呼吸和游动由 `PieceView` 执行，棋盘缓慢起伏由独立的 `BoardAmbientMotion` 执行。Hand Drawn Frame 上的 `BoardFrameMotion` 单独驱动外框轮廓的流动和交换、适配回弹，`rippleAmplitude / rippleSpeed` 可调整幅度与速度；它不移动棋盘或改变格子布局。暂停同时冻结这些动效，待机运动不会改变选中格、布局数据或计步。共用 shader 材质经顶点数据区分每只生物，不实例化每格材质。`BoardAudioFeedback.volume` 可调或设为 0。
 
 `Bio Adapt Station/Build Board Module` 根据导入的九关 JSON 重建资产和 prefab，适用于首次生成或明确需要重建时；美术在 prefab 上手工调整后不要再运行重建菜单。
+
+`Bio Adapt Station/Update Board Presentation` 只迁移现有 prefab 的文字标记、待机动效与临时结算组件，保留棋盘、相机与生物主体引用；使用前保持 Editor 为 Edit Mode。Windows 烟测默认生成 Release Player，画面没有 Development Build 水印。
+
+`Bio Adapt Station/Update Board Frame Motion` 仅安装或更新现有 prefab 的外框动效绑定，保留其他节点与引用。外框通过 `Configure(GameController, OrganicGraphic)` 接入会话，在启用时订阅快照、禁用时取消订阅；切关会清除旧弹簧，并忽略同步切关回调后残留的旧快照。
 
 ## 验证入口
 

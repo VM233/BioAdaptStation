@@ -35,6 +35,7 @@ namespace BioAdaptStation.Tests
                 int count = 0;
                 for (int row = 0; row < game.Snapshot.Size; row++) for (int col = 0; col < game.Snapshot.Size; col++) if (game.Snapshot.IsActive(new CellPosition(row, col))) count++;
                 Assert.That(game.BoardView.VisiblePieceCount, Is.EqualTo(count)); Assert.That(game.Snapshot.Moves, Is.Zero);
+                Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty);
                 if (level == 1 || level == 3 || level == 5 || level == 7 || level == 9) Capture("board-level" + level.ToString("00"));
             }
         }
@@ -225,16 +226,29 @@ namespace BioAdaptStation.Tests
             yield return Settled(); Assert.That(game.Snapshot.Moves, Is.EqualTo(1));
         }
         [UnityTest]
-        public IEnumerator BoardAndExternalUiReadTheConfiguredFamilyGraceAndLevelText()
+        public IEnumerator BoardKeepsFamilyDataAndRendersGraphicalIndicatorsWithoutText()
         {
             var definition = new LevelDefinition(1, "Family", "Keep this family together", new[] { "111", "111", "111" }, new[] { "P S T", "C T S", "S S T" }, false);
             var session = new AdaptationSession(definition, new RuleSettings(childGraceSteps: 5));
             session.Swap(new CellPosition(0, 0), new CellPosition(0, 1)); var snapshot = session.Snapshot;
             game.BoardView.Show(snapshot, true); yield return null;
             Assert.That(snapshot.LevelTitle, Is.EqualTo("Family")); Assert.That(snapshot.LevelIntro, Is.EqualTo("Keep this family together"));
-            Assert.That(snapshot.ChildGraceSteps, Is.EqualTo(5)); bool found = false;
-            foreach (var text in game.BoardView.GetComponentsInChildren<Text>()) if (text.text == "1/5") found = true;
-            Assert.That(found, Is.True);
+            Assert.That(snapshot.ChildGraceSteps, Is.EqualTo(5)); Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty);
+            Canvas.ForceUpdateCanvases(); PieceView child = null, parent = null;
+            foreach (var view in game.BoardView.GetComponentsInChildren<PieceView>())
+            {
+                if (view.PieceId == snapshot.GetPiece(new CellPosition(1, 0)).Id) child = view;
+                if (view.PieceId == snapshot.GetPiece(new CellPosition(0, 1)).Id) parent = view;
+            }
+            var pips = child.transform.Find("Action Pips").GetComponent<OrganicGraphic>(); Assert.That(pips.gameObject.activeSelf, Is.True);
+            var mesh = pips.canvasRenderer.GetMesh();
+            var shape = new List<Vector4>(); var state = new List<Vector4>(); mesh.GetUVs(1, shape); mesh.GetUVs(2, state);
+            Assert.That(shape[0].y, Is.EqualTo(6)); Assert.That(state[0].x, Is.EqualTo(1));
+            var childMark = child.transform.Find("Family Mark").GetComponent<OrganicGraphic>();
+            var parentMark = parent.transform.Find("Family Mark").GetComponent<OrganicGraphic>();
+            var childMesh = childMark.canvasRenderer.GetMesh(); var parentMesh = parentMark.canvasRenderer.GetMesh();
+            var childShape = new List<Vector4>(); var parentShape = new List<Vector4>(); childMesh.GetUVs(1, childShape); parentMesh.GetUVs(1, parentShape);
+            Assert.That(childShape[0].y, Is.EqualTo(parentShape[0].y));
         }
         [UnityTest]
         public IEnumerator WinningReportsOnceAndNextLevelStopsAtTheFinalLevel()

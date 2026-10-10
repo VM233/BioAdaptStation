@@ -93,7 +93,7 @@ def main():
             raise SystemExit(1)
         return
     if args.build:
-        config = {"target": "StandaloneWindows64", "outputPath": str(ROOT / "Builds/BioAdaptStation/BioAdaptStation.exe"), "developmentBuild": True, "scenes": ["Assets/Scenes/Main.unity"], "overwrite": False, "run": True, "playerArguments": ["-screen-fullscreen", "0", "-screen-width", "1280", "-screen-height", "720"], "playerLogPath": str(output / "Player.log"), "runSeconds": 30, "windowWaitMs": 15000, "terminateAfter": True, "captureWindow": True, "screenshotPath": str(output / "player-window.png"), "expectedProjectPath": str(ROOT)}
+        config = {"target": "StandaloneWindows64", "outputPath": str(ROOT / "Builds/BioAdaptStation/BioAdaptStation.exe"), "developmentBuild": False, "scenes": ["Assets/Scenes/Main.unity"], "overwrite": False, "run": True, "playerArguments": ["-screen-fullscreen", "0", "-screen-width", "1280", "-screen-height", "720"], "playerLogPath": str(output / "Player.log"), "runSeconds": 30, "windowWaitMs": 15000, "terminateAfter": True, "captureWindow": True, "screenshotPath": str(output / "player-window.png"), "expectedProjectPath": str(ROOT)}
         result = call("vm_automation_call", command="vm_auto_build_start", arguments_json=config)
         (output / "build-start.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps({"accepted": result.get("ok"), "jobId": result.get("result", {}).get("jobId"), "status": result.get("result", {}).get("status")}, ensure_ascii=False))

@@ -24,6 +24,7 @@ namespace BioAdaptStation.Runtime
         int generation;
         public SessionSnapshot Snapshot { get; private set; }
         public int LevelCount => catalog == null ? 0 : catalog.Count;
+        public RuleSettings Rules => catalog.CreateRules();
         public int SessionRevision => generation;
         public bool IsBusy { get; private set; }
         public bool IsPaused { get; private set; }
@@ -46,7 +47,7 @@ namespace BioAdaptStation.Runtime
             {
                 int version = generation;
                 if (interruptedTurn != null) IsBusy = true;
-                boardView.SetPaused(IsPaused); boardView.Show(Snapshot, true); UpdateSelection();
+                boardView.SetPaused(IsPaused); boardView.Show(Snapshot, true); UpdateSelection(true);
                 if (version != generation) return;
                 if (interruptedTurn != null) { IsBusy = true; playback = StartCoroutine(RestoreCompletion(generation)); }
                 else { SnapshotChanged?.Invoke(Snapshot); if (Snapshot.Status != SessionStatus.Playing) boardView.ShowResult(Snapshot.Status); }
@@ -75,7 +76,7 @@ namespace BioAdaptStation.Runtime
             if (IsPaused) { IsPaused = false; PauseChanged?.Invoke(false); }
             if (version != generation || !isActiveAndEnabled) return;
             Snapshot = session.Snapshot; Selection = FindSelection(); SelectionDirection = Direction.Right; EnsureDirection();
-            boardView.SetPaused(false); boardView.ClearEffects(); boardView.Show(Snapshot, true); UpdateSelection();
+            boardView.SetPaused(false); boardView.ClearEffects(); boardView.Show(Snapshot, true); UpdateSelection(true);
             if (version != generation || !isActiveAndEnabled) return;
             SnapshotChanged?.Invoke(Snapshot);
         }
@@ -119,7 +120,7 @@ namespace BioAdaptStation.Runtime
             }
             return false;
         }
-        public bool ConfirmSwap() => TrySwap(Selection, Selection.Neighbor(SelectionDirection));
+        public bool ConfirmSwap() => !IsBusy && TrySwap(Selection, Selection.Neighbor(SelectionDirection));
         public bool TrySwap(CellPosition from, CellPosition to)
         {
             if (session == null || !isActiveAndEnabled) return false;
@@ -180,7 +181,7 @@ namespace BioAdaptStation.Runtime
             if (reason == SwapRejection.Locked || reason == SwapRejection.OutsideBoard || reason == SwapRejection.NotAdjacent) { boardView.RejectSelection(); audioFeedback?.PlayRejected(); }
             SwapRejected?.Invoke(reason); return false;
         }
-        bool CanSelect => isActiveAndEnabled && Snapshot != null && !IsBusy && !IsPaused && Snapshot.Status == SessionStatus.Playing;
+        bool CanSelect => isActiveAndEnabled && Snapshot != null && !IsPaused && (IsBusy || Snapshot.Status == SessionStatus.Playing);
         bool EnsureDirection()
         {
             for (int offset = 0; offset < 4; offset++)
@@ -203,9 +204,9 @@ namespace BioAdaptStation.Runtime
             }
             return default;
         }
-        void UpdateSelection()
+        void UpdateSelection(bool instant = false)
         {
-            boardView.SetSelection(Selection, SelectionDirection, IsBusy); SelectionChanged?.Invoke(Selection, SelectionDirection);
+            boardView.SetSelection(Selection, SelectionDirection, IsBusy, instant); SelectionChanged?.Invoke(Selection, SelectionDirection);
         }
     }
 }

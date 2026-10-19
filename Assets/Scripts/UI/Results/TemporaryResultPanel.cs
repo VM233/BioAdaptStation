@@ -12,18 +12,17 @@ namespace BioAdaptStation.Presentation
         [SerializeField] GameObject surface;
         [SerializeField] RectTransform card;
         [SerializeField] CanvasGroup opacity;
-        [SerializeField] OrganicGraphic badge;
-        [SerializeField] OrganicGraphic actionGraphic;
+        [SerializeField] ResultArtwork artwork;
         [SerializeField] Button actionButton;
         int displayedRevision = -1;
         float elapsed;
         public bool IsVisible => surface != null && surface.activeSelf;
         public Button ActionButton => actionButton;
 
-        public void Configure(GameController controller, GameObject panel, RectTransform resultCard, CanvasGroup fade, OrganicGraphic resultBadge, OrganicGraphic buttonGraphic, Button button)
+        public void Configure(GameController controller, GameObject panel, RectTransform resultCard, CanvasGroup fade, ResultArtwork art, Button button)
         {
             Unsubscribe(); Hide(); game = controller; surface = panel; card = resultCard; opacity = fade;
-            badge = resultBadge; actionGraphic = buttonGraphic; actionButton = button;
+            artwork = art; actionButton = button;
             Hide();
             if (Application.isPlaying && isActiveAndEnabled) { Subscribe(); Refresh(); }
         }
@@ -58,8 +57,7 @@ namespace BioAdaptStation.Presentation
             bool next = won && game.Snapshot.LevelNumber < game.LevelCount;
             displayedRevision = game.SessionRevision; elapsed = 0;
             opacity.alpha = 0; card.localScale = Vector3.one * .65f; actionButton.interactable = false;
-            badge.SetData(new Vector4(won ? 5 : 12, 1, 1, 0), Vector4.zero);
-            actionGraphic.SetData(new Vector4(next ? 10 : 11, 1, 1.72f, 0), Vector4.zero);
+            artwork.Show(won, next);
             surface.SetActive(true);
         }
 
@@ -90,7 +88,7 @@ namespace BioAdaptStation.Presentation
             card.localScale = Vector3.one * Mathf.LerpUnclamped(.65f, 1, spring);
             card.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(elapsed * 17) * Mathf.Exp(-elapsed * 7) * 5);
             opacity.alpha = Mathf.Clamp01(elapsed * 5);
-            badge.transform.localScale = Vector3.one * (1 + Mathf.Sin(elapsed * 2.6f) * .045f);
+            artwork.Present(elapsed);
         }
     }
 }

@@ -27,6 +27,8 @@ namespace BioAdaptStation.Tests
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
             game = Object.FindObjectOfType<GameController>(); panel = game.GetComponent<TemporaryResultPanel>();
+            game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
+            game.GetComponent<StationScreenFlow>().StartGame();
             Assert.That(panel, Is.Not.Null); Assert.That(panel.IsVisible, Is.False);
         }
 
@@ -44,7 +46,7 @@ namespace BioAdaptStation.Tests
             ConfigureWinningLevels(); int endings = 0; game.LevelEnded += _ => endings++;
             yield return Win(); yield return new WaitForSecondsRealtime(.6f);
             Assert.That(panel.IsVisible, Is.True); Assert.That(game.Snapshot.LevelNumber, Is.EqualTo(1));
-            Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty); Capture("result-victory");
+            Assert.That(game.BoardView.GetComponentsInChildren<Text>(true), Is.Empty); Capture("result-victory");
             ClickResult(); yield return null;
             Assert.That(game.Snapshot.LevelNumber, Is.EqualTo(2)); Assert.That(game.Snapshot.Moves, Is.Zero); Assert.That(panel.IsVisible, Is.False);
             yield return new WaitForSecondsRealtime(.5f); Assert.That(endings, Is.EqualTo(1)); Capture("result-next-level");
@@ -151,7 +153,7 @@ namespace BioAdaptStation.Tests
             yield return new WaitForSecondsRealtime(.3f);
             Assert.That(board.anchoredPosition, Is.EqualTo(frozenBoard)); Assert.That(views[0].transform.localPosition, Is.EqualTo(frozenPosition)); Assert.That(views[0].transform.localScale, Is.EqualTo(frozenScale));
             game.SetPaused(false); yield return new WaitForSecondsRealtime(.25f); Assert.That(board.anchoredPosition, Is.Not.EqualTo(frozenBoard));
-            Assert.That(game.Snapshot.Moves, Is.Zero); Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty);
+            Assert.That(game.Snapshot.Moves, Is.Zero); Assert.That(game.BoardView.GetComponentsInChildren<Text>(true), Is.Empty);
         }
 
         void ConfigureWinningLevels()
@@ -188,6 +190,9 @@ namespace BioAdaptStation.Tests
             {
                 var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(data, hits);
                 Assert.That(button.interactable, Is.True); Assert.That(hits.Count, Is.GreaterThan(0)); Assert.That(hits[0].gameObject, Is.EqualTo(button.gameObject));
+                ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerDownHandler);
+                Assert.That(button.GetComponent<ElasticButtonFeedback>().Visual.localScale.y, Is.LessThan(.8f)); AcceptanceCapture.Save("result-button-pressed");
+                ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerUpHandler);
             }
             ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerClickHandler);
         }

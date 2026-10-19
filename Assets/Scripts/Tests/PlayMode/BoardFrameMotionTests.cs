@@ -21,9 +21,16 @@ namespace BioAdaptStation.Tests
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
             game = Object.FindObjectOfType<GameController>(); motion = game.GetComponentInChildren<BoardFrameMotion>();
+            game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
+            game.GetComponent<StationScreenFlow>().StartGame();
             Assert.That(motion, Is.Not.Null);
             game.GetComponentInChildren<BoardAmbientMotion>().enabled = false;
             board = (RectTransform)game.BoardView.transform; game.BoardView.Grid.gameObject.SetActive(false);
+            game.GetComponentInChildren<BoardFrameMotion>().GetComponent<OrganicGraphic>().color = Color.white;
+            var canvas = game.GetComponentInChildren<Canvas>().transform;
+            canvas.Find("Station Backdrop").gameObject.SetActive(false);
+            canvas.Find("Station Scenery").gameObject.SetActive(false);
+            canvas.Find("Station Interface").gameObject.SetActive(false);
         }
         [UnityTearDown]
         public IEnumerator Cleanup()
@@ -86,12 +93,13 @@ namespace BioAdaptStation.Tests
             }
             finally { game.SnapshotChanged -= switchLevel; }
         }
-        static int[] Contour(Texture2D image)
+        int[] Contour(Texture2D image)
         {
             const int samples = 41; var result = new int[samples * 4];
+            var center = Camera.main.WorldToViewportPoint(board.position);
             for (int i = 0; i < samples; i++)
             {
-                int x = image.width / 2 + (i - 20) * 10, y = image.height / 2 + (i - 20) * 10;
+                int x = Mathf.RoundToInt(image.width * center.x) + (i - 20) * 10, y = Mathf.RoundToInt(image.height * center.y) + (i - 20) * 10;
                 result[i] = FindBoundary(image, x, 0, 0, 1);
                 result[samples + i] = FindBoundary(image, x, image.height - 1, 0, -1);
                 result[samples * 2 + i] = FindBoundary(image, 0, y, 1, 0);

@@ -1,0 +1,1325 @@
+[
+  {
+    "figmaNode": "1:154",
+    "name": "小孩_合",
+    "path": "Assets/GameResources/Images/Passengers/Child Together.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      157,
+      153,
+      171,
+      184
+    ],
+    "alphaBounds": [
+      157,
+      153,
+      328,
+      337
+    ],
+    "sha256": "ecab290af5d665227c1c6e37e7611a8a14e5dd18bf44198921fd16f101991951",
+    "visiblePixelsSha256": "3194390cd728b9972f64e1c732597f5321ecf38c8546d07c4e4a08dfd915585f"
+  },
+  {
+    "figmaNode": "1:156",
+    "name": "小孩_分",
+    "path": "Assets/GameResources/Images/Passengers/Child Separated.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      174,
+      169,
+      171,
+      189
+    ],
+    "alphaBounds": [
+      174,
+      169,
+      345,
+      358
+    ],
+    "sha256": "37e8e3e5d5ad8c087a29addb7d13c26fea952043dbb15d7d6c2a33605303f182",
+    "visiblePixelsSha256": "fe3db73f851c92fc5947284ccc1768025ba59d72c271fafe0c9b1b21dd0b974f"
+  },
+  {
+    "figmaNode": "1:158",
+    "name": "家长_分",
+    "path": "Assets/GameResources/Images/Passengers/Parent Separated.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      142,
+      129,
+      225,
+      272
+    ],
+    "alphaBounds": [
+      142,
+      129,
+      367,
+      401
+    ],
+    "sha256": "faaee53b9edf6d71cce67ea0f96eced511647e35eaba3b59d98776b3fc428fea",
+    "visiblePixelsSha256": "507e8b4d614870bff0eabd7832818780391850990b41eaa520a6a6d8888f8df6"
+  },
+  {
+    "figmaNode": "1:160",
+    "name": "被适配乘客",
+    "path": "Assets/GameResources/Images/Passengers/Adapted Passenger.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      132,
+      144,
+      222,
+      219
+    ],
+    "alphaBounds": [
+      132,
+      144,
+      354,
+      363
+    ],
+    "sha256": "c41ed9fc4282bf1da0793b11fe8442093fe81b9efd19068179e2232fda517a7e",
+    "visiblePixelsSha256": "3446501a1d7e6b9925c5377f8848ff9b35021b758c5cd1cb2d2ed40989246fe9"
+  },
+  {
+    "figmaNode": "1:162",
+    "name": "家长_合",
+    "path": "Assets/GameResources/Images/Passengers/Parent Together.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      136,
+      129,
+      206,
+      272
+    ],
+    "alphaBounds": [
+      136,
+      129,
+      342,
+      401
+    ],
+    "sha256": "7534280a2f172eb313892dbd5b546e996c86ad640c8eddab7e23e0a8212575e5",
+    "visiblePixelsSha256": "5ac4e53c732a029463391b79aaa1afbe77cf09b695b5db1f23acae81fbac4520"
+  },
+  {
+    "figmaNode": "1:164",
+    "name": "适配因子",
+    "path": "Assets/GameResources/Images/Passengers/Adaptation Factor.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      153,
+      162,
+      184,
+      179
+    ],
+    "alphaBounds": [
+      153,
+      162,
+      337,
+      341
+    ],
+    "sha256": "a5385c07b2ddb0b77a05905561a1ae0e7f3533300e70464bc1a790a6645087f1",
+    "visiblePixelsSha256": "fa000974208cf0e9b58c53b4810c51e9424f8b55ca46c504055a962339287ed8"
+  },
+  {
+    "figmaNode": "1:166",
+    "name": "牛身子",
+    "path": "Assets/GameResources/Images/Passengers/Cow Body.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      169,
+      253,
+      155,
+      109
+    ],
+    "alphaBounds": [
+      169,
+      253,
+      324,
+      362
+    ],
+    "sha256": "eabd1c1be71ec11e4d497b360b3f241fba589c008c88d8ef15ba01933a6f17ae",
+    "visiblePixelsSha256": "92700c9232fea6e2c448177c12e110d61d6340a54658afd96bc410099ed9934b"
+  },
+  {
+    "figmaNode": "1:168",
+    "name": "牛头",
+    "path": "Assets/GameResources/Images/Passengers/Cow Head.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      150,
+      148,
+      189,
+      139
+    ],
+    "alphaBounds": [
+      150,
+      148,
+      339,
+      287
+    ],
+    "sha256": "7c6f2078434fbb1bce1e179227f8d34f754ec1f6a6ca3f2bbca38df7866f6efc",
+    "visiblePixelsSha256": "3f18ec1c162961372333ee14dbab2cfdb8bdf3171bae7df218846118bdb0eafc"
+  },
+  {
+    "figmaNode": "1:170",
+    "name": "企鹅身子",
+    "path": "Assets/GameResources/Images/Passengers/Penguin Body.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      174,
+      269,
+      142,
+      111
+    ],
+    "alphaBounds": [
+      174,
+      269,
+      316,
+      380
+    ],
+    "sha256": "1f2b7d131b38cb851ce5bcc1578d428306414a9f2a1ff8645a4e2205a972b566",
+    "visiblePixelsSha256": "ac42fcc7752ea848b81d09e10e1989c768cd4293504012a4bdf721e3fbd9fe6e"
+  },
+  {
+    "figmaNode": "1:172",
+    "name": "企鹅头",
+    "path": "Assets/GameResources/Images/Passengers/Penguin Head.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      158,
+      148,
+      170,
+      183
+    ],
+    "alphaBounds": [
+      158,
+      148,
+      328,
+      331
+    ],
+    "sha256": "bbd9c101d9b274d05452f3d500c69e154e51625faa6d77e6c1cc67c9ca7ae623",
+    "visiblePixelsSha256": "065828266a8742f91d3d7b2ec5b9023017d224a493fa12ac3710a7dfe5f32446"
+  },
+  {
+    "figmaNode": "1:174",
+    "name": "孢子身子",
+    "path": "Assets/GameResources/Images/Passengers/Spore Body.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      196,
+      280,
+      114,
+      109
+    ],
+    "alphaBounds": [
+      196,
+      280,
+      310,
+      389
+    ],
+    "sha256": "e1349c584278c4825454f781a74ce4f2c9ebfccca82a739899d8242a8d658873",
+    "visiblePixelsSha256": "335f1b47c42ddb16d472039021909ab51e2edfb219042efde8f007fc33e34dcd"
+  },
+  {
+    "figmaNode": "1:176",
+    "name": "孢子头",
+    "path": "Assets/GameResources/Images/Passengers/Spore Head.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      162,
+      100,
+      180,
+      207
+    ],
+    "alphaBounds": [
+      162,
+      100,
+      342,
+      307
+    ],
+    "sha256": "b3e5d350866398a97337cb596ab2d3bff5e5bd2e28facbb8606d491e507d4a36",
+    "visiblePixelsSha256": "4e5b206b839060c8ccaa54346bbf0c5162307bd81b3207d74189f92d3f8bf1aa"
+  },
+  {
+    "figmaNode": "1:178",
+    "name": "孢子特效",
+    "path": "Assets/GameResources/Images/Passengers/Spore Infection.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      158,
+      190,
+      183,
+      153
+    ],
+    "alphaBounds": [
+      158,
+      190,
+      341,
+      343
+    ],
+    "sha256": "7ce20a5704d1339270679c76c40763b4d4318582c9abe22c0287a51d32f27e3a",
+    "visiblePixelsSha256": "87acd51766a7fdd7f820f1595be99e8f52b9ecf45a469ffa20c367ab676217a3"
+  },
+  {
+    "figmaNode": "1:180",
+    "name": "鱿鱼身子",
+    "path": "Assets/GameResources/Images/Passengers/Squid Body.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      176,
+      282,
+      157,
+      125
+    ],
+    "alphaBounds": [
+      176,
+      282,
+      333,
+      407
+    ],
+    "sha256": "a0f57cecdf3396356c913bd4dbb3132f0f91e910424a6e7b5bdd5bbcd1da81b1",
+    "visiblePixelsSha256": "3c59d1611bb956bc3284de3cff95e304069a803ef1973e22752126cf8ee77dc0"
+  },
+  {
+    "figmaNode": "1:182",
+    "name": "鱿鱼头",
+    "path": "Assets/GameResources/Images/Passengers/Squid Head.png",
+    "canvas": [
+      512,
+      512
+    ],
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceCropTopLeft": [
+      157,
+      134,
+      192,
+      182
+    ],
+    "alphaBounds": [
+      157,
+      134,
+      349,
+      316
+    ],
+    "sha256": "fab793ed9b46e0042debd5a644934f74bbcb4c9914c611e0684334157474df4e",
+    "visiblePixelsSha256": "0be721c52796e1e466e9269de8bf4a597b2958bba103af52d54babfdfbdd0325"
+  },
+  {
+    "figmaNode": "1:194",
+    "name": "宇宙背景",
+    "path": "Assets/GameResources/Images/Environment/Starfield.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "sha256": "a698408e5d77bf79369c3f57413e6fb7a45675b23db7ef913f4d18b6ba6b64d8",
+    "visiblePixelsSha256": "f1784a3135b7b7fcceefc3b278c56d5e05dc8b6ef663a0b1df5733210316816c"
+  },
+  {
+    "figmaNode": "1:196",
+    "name": "背景-大星球",
+    "path": "Assets/GameResources/Images/Environment/Large Planet.png",
+    "canvas": [
+      2011,
+      1206
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1829,
+      954,
+      2011,
+      1206
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      2011,
+      1206
+    ],
+    "sha256": "4c1089c75021154fb9e2fd83ea7beaad540b6228040839dfd6db0fcb9f762712",
+    "visiblePixelsSha256": "de1032e0deb173b20ccbe98e91d8ec78a1a65f3ba6e5ab4017967e8b6fc995a0"
+  },
+  {
+    "figmaNode": "1:198",
+    "name": "背景-中星球",
+    "path": "Assets/GameResources/Images/Environment/Medium Planet.png",
+    "canvas": [
+      578,
+      594
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      3238,
+      36,
+      578,
+      594
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      578,
+      594
+    ],
+    "sha256": "81791d52e6563ce1a9439a2514f98a96b8c0fd1cb0a948a3467d333789c419e7",
+    "visiblePixelsSha256": "7d1d9e27022538b47809244ca179636210906070b1e58b5d1f31b838c9efffae"
+  },
+  {
+    "figmaNode": "1:202",
+    "name": "最上部分UI",
+    "path": "Assets/GameResources/Images/Environment/Upper Monitor.png",
+    "canvas": [
+      1044,
+      557
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      180,
+      149,
+      1044,
+      557
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1044,
+      557
+    ],
+    "sha256": "f37dea7f4ef36425ba1b349d118bceb5e28740c44828e7e9d081fb0609d8f5d8",
+    "visiblePixelsSha256": "09b66eb440f3eaeb5c27b845f71624d0e0dbedf87fde4bb66bf01ae0179f2672"
+  },
+  {
+    "figmaNode": "1:204",
+    "name": "背景-小星球",
+    "path": "Assets/GameResources/Images/Environment/Small Planet.png",
+    "canvas": [
+      505,
+      462
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1423,
+      951,
+      505,
+      462
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      505,
+      462
+    ],
+    "sha256": "ad2bb1b9fc2752d7711626965196cc455c2038e24905f56b46081d8430a2f802",
+    "visiblePixelsSha256": "d9527cd1ac047abc113b2cad9ef2eac0c0e3ad86a6a36bff4b4bea082272c5ca"
+  },
+  {
+    "figmaNode": "1:206",
+    "name": "绿色曲线",
+    "path": "Assets/GameResources/Images/Environment/Neon Cables.png",
+    "canvas": [
+      1326,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      1326,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1326,
+      2160
+    ],
+    "sha256": "0838d0ec0af1b1409fd1e422ab8ba9918a45bb42b35f58a44f60ee06589b833f",
+    "visiblePixelsSha256": "abd4349c65271713368ca5bff6917efb7748fccf145f9e2071945383bdd2737d"
+  },
+  {
+    "figmaNode": "1:208",
+    "name": "中部UI步数记录框_【文字：已行动步数：】",
+    "path": "Assets/GameResources/Images/Environment/Action Monitor.png",
+    "canvas": [
+      895,
+      366
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      262,
+      733,
+      895,
+      366
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      895,
+      366
+    ],
+    "sha256": "47eadebbd7e49aee90b1a0eafa74c763a90806dfed4b794e241138a31c6c952e",
+    "visiblePixelsSha256": "b6e6af9e63d1d9cf015d64412c9cf14ae83eddc3b1ffc22f366787f78110df1f"
+  },
+  {
+    "figmaNode": "1:210",
+    "name": "最下部电视机",
+    "path": "Assets/GameResources/Images/Environment/Television Frame.png",
+    "canvas": [
+      1371,
+      1011
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      15,
+      1110,
+      1371,
+      1011
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1371,
+      1011
+    ],
+    "sha256": "c83a5bac5181e1ead34ca25b11678cdddafbac11e82b766e8bd9e84a8eb0e2b3",
+    "visiblePixelsSha256": "2d471a2c04a855c4ae4569e586f8458cff385156bae780a0a19698223a68a3a1"
+  },
+  {
+    "figmaNode": "1:212",
+    "name": "电池",
+    "path": "Assets/GameResources/Images/Environment/Battery.png",
+    "canvas": [
+      633,
+      102
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      267,
+      455,
+      633,
+      102
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      633,
+      102
+    ],
+    "sha256": "33fe2cc19d8ef1490a2c7cad550f00f3658adf2d623229d3f4c01cdd64e8f14e",
+    "visiblePixelsSha256": "1d5ffad6bb2535c367d743ec996701ed9674be133d553cc26b3416e8016184c0"
+  },
+  {
+    "figmaNode": "1:214",
+    "name": "单个小方格",
+    "path": "Assets/GameResources/Images/Environment/Cell.png",
+    "canvas": [
+      230,
+      249
+    ],
+    "sourceCanvas": [
+      2752,
+      2064
+    ],
+    "sourceCropTopLeft": [
+      1265,
+      893,
+      230,
+      249
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      230,
+      249
+    ],
+    "sha256": "54f4c98628bbd3d3d81c808f4e9c1a45058fcef1f540eb64c79c2d231f282c37",
+    "visiblePixelsSha256": "cd0586e40af8bbc25c293c082bc3bbcfd130a818b1e82e21a9048c6fe03d6709"
+  },
+  {
+    "figmaNode": "1:244",
+    "name": "下面的黑色功能框",
+    "path": "Assets/GameResources/Images/UI/Results/Result Action Plate.png",
+    "canvas": [
+      1156,
+      205
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1307,
+      1604,
+      1156,
+      205
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1156,
+      205
+    ],
+    "sha256": "a81cfc153dc2742f3666dd1cbaa6ce187d6469615e5772d25d3c18caf2ca3ffe",
+    "visiblePixelsSha256": "3573a27e0fc274981f993fb144cf7242b05d728209e40f5ed607874f3eb6d167"
+  },
+  {
+    "figmaNode": "1:246",
+    "name": "方框底色",
+    "path": "Assets/GameResources/Images/UI/Results/Victory Paper.png",
+    "canvas": [
+      1712,
+      965
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1049,
+      608,
+      1712,
+      965
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1712,
+      965
+    ],
+    "sha256": "5fe29b55ab46b128ae2d25db5d493efdfbebfac3375135c614a0d7dd3c0cd836",
+    "visiblePixelsSha256": "990d74e39f8b0a54a8400f8fb13ccb83f4588c842f46c4e0932f66f42758595d"
+  },
+  {
+    "figmaNode": "1:248",
+    "name": "方框边缘",
+    "path": "Assets/GameResources/Images/UI/Results/Result Border.png",
+    "canvas": [
+      1720,
+      971
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1047,
+      605,
+      1720,
+      971
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1720,
+      971
+    ],
+    "sha256": "8a75d49d3cb16ff0de41a7cacacdfcee2af7a7693e024c566efb8aef8835c656",
+    "visiblePixelsSha256": "e21b76b3005826f40f95b7186b5709abff873aa4ea6c76df3242148dba6d8e75"
+  },
+  {
+    "figmaNode": "1:250",
+    "name": "黄色的高兴特效",
+    "path": "Assets/GameResources/Images/UI/Results/Celebration.png",
+    "canvas": [
+      1702,
+      696
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1130,
+      274,
+      1702,
+      696
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1702,
+      696
+    ],
+    "sha256": "a84ec61ea3d7bfa173ff502e57bf84c46327d8cce52c1acc67ce15178996ae74",
+    "visiblePixelsSha256": "9559ce3120806257ae3a1f19a4bc879b522359f8b7c15f4ad7c0979afe4dc329"
+  },
+  {
+    "figmaNode": "1:252",
+    "name": "主人物",
+    "path": "Assets/GameResources/Images/UI/Results/Victory Characters.png",
+    "canvas": [
+      1317,
+      1119
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1290,
+      443,
+      1317,
+      1119
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1317,
+      1119
+    ],
+    "sha256": "256d394fc039f9444ef646b970334aeb17c774572fe6e5ab8a342d4412db3cea",
+    "visiblePixelsSha256": "5112a7b07139923390af753f7823f7f701c33f7450d4ac6580aeedbe3ca483f6"
+  },
+  {
+    "figmaNode": "1:254",
+    "name": "底色",
+    "path": "Assets/GameResources/Images/UI/Results/Defeat Backdrop.png",
+    "canvas": [
+      1712,
+      965
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1049,
+      608,
+      1712,
+      965
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1712,
+      965
+    ],
+    "sha256": "e4cf926f40adb7fbcb31c5165cefd6ed7c8a14f35f9ae812a414e2c992ead5c1",
+    "visiblePixelsSha256": "5c36198d4dbde53c598caa73f966f841670517abdc82efae8619d1422af4e9cf"
+  },
+  {
+    "figmaNode": "1:256",
+    "name": "主人公",
+    "path": "Assets/GameResources/Images/UI/Results/Defeat Characters.png",
+    "canvas": [
+      1288,
+      1205
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      1298,
+      377,
+      1288,
+      1205
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1288,
+      1205
+    ],
+    "sha256": "390b56d77c0c29139a452d47badaee448d93c7d08909801316ee51f6362dc0af",
+    "visiblePixelsSha256": "507aa6e81af40d35b2b4b3d4f49dab0487d249c76ba409b921e238132fbf3d38"
+  },
+  {
+    "figmaNode": "1:187",
+    "name": "UI_重来",
+    "path": "Assets/GameResources/Images/UI/Icons/Restart.png",
+    "canvas": [
+      628,
+      730
+    ],
+    "sourceCanvas": [
+      900,
+      900
+    ],
+    "sourceCropTopLeft": [
+      136,
+      85,
+      628,
+      730
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      628,
+      730
+    ],
+    "sha256": "e965fd7bdb516e8c6c2677f8ba3543638bac9f8fab9b919c762295270889fdc5",
+    "visiblePixelsSha256": "45a636a3335b647e84e02b91787eca93b08451e0fefd30f2009dbf01e2f36659"
+  },
+  {
+    "figmaNode": "1:189",
+    "name": "UI_下一关",
+    "path": "Assets/GameResources/Images/UI/Icons/Next Level.png",
+    "canvas": [
+      666,
+      323
+    ],
+    "sourceCanvas": [
+      900,
+      900
+    ],
+    "sourceCropTopLeft": [
+      121,
+      286,
+      666,
+      323
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      666,
+      323
+    ],
+    "sha256": "4f2f39bee8f0f9d7e50e33ae144ce78735cd8af97e98794eeafcbba1c3b832e1",
+    "visiblePixelsSha256": "4396aabb6c67dd24ebeff7a5b792bb6260411ae9c2a25f81f9c6f898d4199ebb"
+  },
+  {
+    "figmaNode": "1:219",
+    "name": "动画_0000",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0000.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "a915d01f7d53a08d908d35b0619d439fe765793cf3f3c939375626c52812918e",
+    "visiblePixelsSha256": "89f72a59d7e86d1556653986d2a392cd35841ecd8c0a9cec86c81889108eb5a2"
+  },
+  {
+    "figmaNode": "1:221",
+    "name": "动画_0001",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0001.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "a400dc2982baeae61614fb5ebf706a01bb2f06304fbdded8facb1c9f819f3965",
+    "visiblePixelsSha256": "2cd8fe4f2613bf72fd396696e9577fdc24c48e8c4481a69f013dcebd9a591c32"
+  },
+  {
+    "figmaNode": "1:223",
+    "name": "动画_0002",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0002.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "7ede8e343f0a19ce4e20c6c02738e1f81f2c8c6f03a9f3b339c5a9e900784e23",
+    "visiblePixelsSha256": "a9fc8c079c5e381e213dd3248cf878fe87775f6ccb5502772a1ba5d71236336c"
+  },
+  {
+    "figmaNode": "1:225",
+    "name": "动画_0003",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0003.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "483e1cc281c26782ffe2ceb4052a23d91237760b42276294206d75d6f2ad28a6",
+    "visiblePixelsSha256": "89884e48ec3568eb76591c746ea2d18419bc7fce117275c6c6f5843df6ec1193"
+  },
+  {
+    "figmaNode": "1:227",
+    "name": "动画_0004",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0004.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "84547fa94c6687ceaa1b71ded6c4dba57d73072abaa3f76f3f28282fb0221cac",
+    "visiblePixelsSha256": "4d9611bc9b17a10a63b7f9d38fec0a87d63ad88de161399df50444846f2efc96"
+  },
+  {
+    "figmaNode": "1:231",
+    "name": "动画_0006",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0006.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "b430aae1a69d72d2c71c406cce4ec93b9575eb17a328e50616b07611c8861a59",
+    "visiblePixelsSha256": "9ddadefa9fa3ac5df1b2907b8bf8a07206a52f74898d8261431ce59486a1dbad"
+  },
+  {
+    "figmaNode": "1:233",
+    "name": "动画_0007",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0007.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "3ba77f15046bb875fe8002448bed3865851acc1ee58f0d5e1c37be288be1cc19",
+    "visiblePixelsSha256": "72655aeaa93349b8c0dae8c9f3c56c0ba0fb71737c771e3cbc15f68ad76e408d"
+  },
+  {
+    "figmaNode": "1:235",
+    "name": "动画_0008",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0008.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "04977e40d89904e26aa1c51068f899a772bd2328c7d6dfd13440ba3d79c79800",
+    "visiblePixelsSha256": "4fa22828b2097c55d3302c549cad25653eec9c62cc959fc59ec6ba591e2c8d2e"
+  },
+  {
+    "figmaNode": "1:237",
+    "name": "动画_0009",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0009.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "7095651a06cd551aa43b9d35107d6089ecc40b7dcf9653c620b2dd72217f12c9",
+    "visiblePixelsSha256": "63d0881bc2e832e6897dd448b72cbf81eeb5d18d4f63fe20fddd95bb261d7199"
+  },
+  {
+    "figmaNode": "1:239",
+    "name": "动画_0010",
+    "path": "Assets/GameResources/Images/Animations/Television/Television 0010.png",
+    "canvas": [
+      1226,
+      726
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      80,
+      1164,
+      1226,
+      726
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1226,
+      726
+    ],
+    "sha256": "09f09bb999c15b3694b622cfefdaec38842b693ffa9762e06391fe1cb9a1a9dd",
+    "visiblePixelsSha256": "cb3b39b3e24222def9c9d0a963828d668faea6f097c3c14314f409752a95c530"
+  },
+  {
+    "figmaNode": "1:185",
+    "name": "UI_设置",
+    "path": "Assets/GameResources/Images/UI/Icons/Settings.png",
+    "sourceCanvas": [
+      900,
+      900
+    ],
+    "sourceCropTopLeft": [
+      154,
+      156,
+      592,
+      588
+    ],
+    "canvas": [
+      592,
+      588
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      592,
+      588
+    ],
+    "sha256": "d34617adfe986459b1cbed1152b5e7eea7e80fd42386769368175fcc5dfa92f8",
+    "visiblePixelsSha256": "459cdf4a428abac0c9b32770805233312605886d409284b0232afe39e1a36458"
+  },
+  {
+    "figmaNode": "1:191",
+    "name": "UI_教程",
+    "path": "Assets/GameResources/Images/UI/Icons/Tutorial.png",
+    "sourceCanvas": [
+      900,
+      900
+    ],
+    "sourceCropTopLeft": [
+      221,
+      73,
+      430,
+      700
+    ],
+    "canvas": [
+      430,
+      700
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      430,
+      700
+    ],
+    "sha256": "231b0a077501073b9f562605394b21f050ff7fc095cab2d65a6b7c8a007ddca5",
+    "visiblePixelsSha256": "667aa2a970d0dde5459fdd51b3d80d97567f35ab208bacd86087c6f4bab5c644"
+  },
+  {
+    "figmaNode": "1:259",
+    "name": "首页底图",
+    "path": "Assets/GameResources/Images/UI/Home/Home Background.png",
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "canvas": [
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "sha256": "51ca3b770c81f7fca863b31e283040ae59b3784b0ee335c77930047fdd031fd4",
+    "visiblePixelsSha256": "4b06dec2b95842cb67e651d156147259c09cd24a94e14582c8c7d19125d64470"
+  },
+  {
+    "figmaNode": "1:261",
+    "name": "主界面标题",
+    "path": "Assets/GameResources/Images/UI/Home/Home Title.png",
+    "sourceCanvas": [
+      1600,
+      1600
+    ],
+    "sourceCropTopLeft": [
+      165,
+      570,
+      1270,
+      460
+    ],
+    "canvas": [
+      1270,
+      460
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1270,
+      460
+    ],
+    "sha256": "466135c45f8dd7c6d318d913f1f765ce92cd19f2f15a729b65e48ff582de3066",
+    "visiblePixelsSha256": "5ef814814f4d743f96a2203985baae7f92f09c0377e26c955d08b477ba5a9373"
+  },
+  {
+    "figmaNode": "1:263",
+    "name": "新手教程UI",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Tutorial Panel.png",
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      475,
+      265,
+      2880,
+      1566
+    ],
+    "canvas": [
+      2880,
+      1566
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      2880,
+      1566
+    ],
+    "sha256": "4325e5c425152294c7ded0c35ef652d91df091bbb95827b28ec04d22ca6827ae",
+    "visiblePixelsSha256": "f76d528662e7b7de8bb83d4c4f9e67af6015069af8ec7a9002803df83e307390"
+  }
+]

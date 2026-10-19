@@ -86,7 +86,6 @@ Shader "BioAdaptStation/Chalk Surface"
                     float glow=exp(-abs(distance+.024)*24)*.17;
                     rgb=(.84+corner*.16).xxx;
                     alpha=ring*(.4+progress*.55)+glow;
-                    alpha+=fill*.018;
                     rgb=lerp(rgb,.44.xxx,saturate(i.state.y));
                 }
                 else if(style<3.5)

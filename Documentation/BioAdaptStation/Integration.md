@@ -2,17 +2,19 @@
 
 ## 直接试玩
 
-打开 `Assets/Scenes/Main.unity`，进入 Play Mode。WASD 或方向键移动选择框，Space 旋转，Enter 交换。鼠标单击检查并选择乘客；相邻格拖动交换；双击选择格确认交换；右键旋转。
+打开 `Assets/Scenes/Main.unity`，进入 Play Mode，首页点击或按任意键开始。WASD 或方向键移动选择框，Space 旋转，Enter 交换。鼠标单击检查并选择乘客；相邻格拖动交换；双击选择格确认交换；右键旋转。左上工具栏提供设置、暂停、教程与重开，Escape 关闭当前设置或教程，再次按下切换暂停。
+
+开始后先展示基础引导；第 2、3、5、7 关首次进入时自动展示对应新机制，关闭后继续。同一轮重开不重复弹出，问号可随时查看全部七页。`StationOnboarding` 管理自动触发，`Configurations/UI/Tutorial Guides.asset` 管理关卡与主题映射，`StationScreenFlow.RunStarted` 表示从首页开始新一轮。
 
 Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些是开发快捷键，正式发行 UI 通过接口操作。
 
 ## 给 UI 组员
 
-`Assets/GameResources/Prefabs/UI/Board/Board Module.prefab` 是可复用棋盘模块。根节点的 `GameController` 实现 `IBioAdaptGame`，包含关卡目录、规则会话与棋盘引用。左右 UI 放在同级 Canvas 或自己的面板中。
+`Assets/GameResources/Prefabs/UI/Board/Board Module.prefab` 是组合入口。根节点的 `GameController` 实现 `IBioAdaptGame`，包含关卡目录、规则会话与棋盘引用；棋盘、HUD、各窗口和背景是 11 个嵌套的独立 prefab，主组合保存控制器与连接。编辑入口、锚点和依赖绑定见 [UIComposition.md](UIComposition.md)。
 
 模块 Canvas 使用 Screen Space Camera。放入其他场景后给它指定该场景的 UI Camera，并保证场景中有 EventSystem 与 InputSystemUIInputModule。在已有 Canvas 下接入时，可将 Board Panel 作为表现面板移入目标 Canvas，保持 controller、input 与 view 的序列化引用；给 Canvas 启用 TexCoord1 与 TexCoord2 附加通道，以传递生物形态和状态。
 
-模块不创建全局单例，不接管 Time.timeScale，不创建左右栏或故事窗口。当前附带 `TemporaryResultPanel`，只承担临时结算显示和按钮接入：胜利后点击箭头调用 `NextLevel()`，失败或最后一关点击回转图标调用 `RestartLevel()`。它等本次行动播放完成才显示，不会自动切关。
+模块不创建全局单例，不接管 Time.timeScale。`StationScreenFlow` 负责首页、设置、暂停、教程与重开；`StationHud` 显示行动次数和剩余适配比例；`StationSettings` 将音量绑定真实音效通道并保存偏好；`StationTutorial` 读取当前规则生成七页教程。外围 UI 与棋盘职责分开。`TemporaryResultPanel` 使用新的结算美术：胜利后点击箭头调用 `NextLevel()`，失败或最后一关点击回转图标调用 `RestartLevel()`。它等本次行动播放完成才显示。
 
 正式 UI 替换时禁用或删除根节点上的 `TemporaryResultPanel`，再删除 Canvas 下的 `Temporary Results`；玩法和事件不依赖这个面板。该组件与 `GameController` 分开，隐藏或重新启用模块后会从当前快照恢复，重开和手动切关会清除旧结算。
 
@@ -26,6 +28,8 @@ Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些
 | 距下一次涌入 | `Snapshot.StepsToInflux` |
 | 开始、重开、下一关 | `StartLevel(number) / RestartLevel() / NextLevel()` |
 | 暂停及恢复 | `SetPaused(true / false)`，暂停含棋盘动画和输入 |
+| 外围页面 | `StationScreenFlow.StartGame / ShowHome / OpenSettings / OpenTutorial / CloseModal / TogglePause / Restart` |
+| 当前规则 | `GameController.Rules`，只读规则对象，供教程读取周期与宽限 |
 | 外部教程控制选择 | `SetSelection / MoveSelection / RotateSelection / ConfirmSwap` |
 | 点击乘客的说明面板 | `PieceInspected` |
 | 数据刷新 | `SnapshotChanged`，每个表现阶段携带独立只读快照 |
@@ -44,7 +48,7 @@ Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些
 
 动画完成后先通知 `TurnResolved`，再通知空闲选择状态，最后通知 `LevelEnded`。组员可在完成或空闲选择回调中发起下一次行动；完成快照与恢复通知期间仍处于忙碌状态。
 
-按 Enter 的有效交换才计步。失败、锁定、空洞、非相邻、暂停或忙碌请求均不会增加次数。适配者不消除、不掉落补充。普通乘客适配后保留原来轮廓，发光并锁定；家庭中提前适配的孩子暂时保留家庭身份，直到家长适配。
+按 Enter 或拖动完成的有效交换才计步。失败、锁定、空洞、非相邻、暂停或忙碌请求均不会增加次数。适配者不消除、不掉落补充。适配后使用交付的绿色被适配乘客形象并锁定；家庭中提前适配的孩子在规则中暂时保留家庭身份，直到家长适配。
 
 ## 数据与美术调参
 
@@ -52,7 +56,9 @@ Editor 与 Development Player 中，`[` / `]` 切换关卡，`R` 重开。这些
 
 `Organism.prefab` 定义生物、行动圆点、家庭配对图案和横纵适配标记；棋盘没有编号、操作说明、字母、数字或结算文字。原有标题、说明、倒计时和家庭数值仍通过只读快照提供给外部 UI。
 
-`Board Module.prefab` 内的 Board Panel 是棋盘样式和布局编辑入口。`BoardView.animationSpeed` 调整动作播放速度，弹簧、呼吸和游动由 `PieceView` 执行，棋盘缓慢起伏由独立的 `BoardAmbientMotion` 执行。Hand Drawn Frame 上的 `BoardFrameMotion` 单独驱动外框轮廓的流动和交换、适配回弹，`rippleAmplitude / rippleSpeed` 可调整幅度与速度；它不移动棋盘或改变格子布局。暂停同时冻结这些动效，待机运动不会改变选中格、布局数据或计步。共用 shader 材质经顶点数据区分每只生物，不实例化每格材质。`BoardAudioFeedback.volume` 可调或设为 0。
+美术来源、角色映射、统一画布、动画去重与裁切还原见 [ArtIntegration.md](ArtIntegration.md)。`PassengerArtCatalog` 决定物种与状态图片，`PassengerArtView` 负责分层表现，`PieceView` 负责运动，`SpriteSequencePlayer` 负责电视序列。`Bio Adapt Station/Apply Figma Artwork` 在 Edit Mode 下更新已有资源绑定和外围 UI，不改九关配置。
+
+`UI/Board/Board Surface.prefab` 是棋盘样式和布局编辑入口，组合中显示为 Board Panel。`BoardView.animationSpeed` 调整动作播放速度，弹簧、呼吸和游动由 `PieceView` 执行，棋盘缓慢起伏由独立的 `BoardAmbientMotion` 执行。Hand Drawn Frame 上的 `BoardFrameMotion` 单独驱动外框轮廓的流动和交换、适配回弹，`rippleAmplitude / rippleSpeed` 可调整幅度与速度；它不移动棋盘或改变格子布局。暂停同时冻结这些动效，待机运动不会改变选中格、布局数据或计步。共用 shader 材质经顶点数据区分每只生物，不实例化每格材质。`BoardAudioFeedback.volume` 可调或设为 0。
 
 `Bio Adapt Station/Build Board Module` 根据导入的九关 JSON 重建资产和 prefab，适用于首次生成或明确需要重建时；美术在 prefab 上手工调整后不要再运行重建菜单。
 

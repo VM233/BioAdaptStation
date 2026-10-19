@@ -1,0 +1,174 @@
+{
+  "verifiedAtUtc": "2026-10-18T07:49:15.0611483Z",
+  "project": "D:\\UnityProjects\\BioAdaptStation",
+  "editMode": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "playMode": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "homePrompt": {
+    "periodSeconds": 1.35,
+    "minimumAlpha": 0.22,
+    "unscaledTime": true
+  },
+  "television": {
+    "previousFramesPerSecond": 8,
+    "framesPerSecond": 24,
+    "sequenceSlots": 12,
+    "uniqueImages": 10,
+    "freezesWithGameplayPause": true
+  },
+  "automaticGuides": {
+    "1": [
+      "Movement",
+      "Exchange",
+      "Adaptation"
+    ],
+    "2": [
+      "Squid"
+    ],
+    "3": [
+      "Family"
+    ],
+    "5": [
+      "Spore"
+    ],
+    "7": [
+      "Influx"
+    ]
+  },
+  "guideBehavior": {
+    "pausesBoard": true,
+    "sameRunRestartRepeats": false,
+    "newRunResets": true,
+    "manualPages": 7
+  },
+  "buttons": {
+    "covered": 13,
+    "visualScaleWhenPressed": [
+      0.94,
+      0.76
+    ],
+    "downwardOffset": 7,
+    "fixedHitRect": true,
+    "missingGraphicCanvasRenderers": 0,
+    "resultActionIncluded": true
+  },
+  "nativeInput": {
+    "success": true,
+    "editor_ready_retries": 0,
+    "keyboard_fixture": "Native Input System events on an isolated test keyboard",
+    "onboarding": {
+      "displayed": true,
+      "pages": 3,
+      "pausedAfter": false
+    },
+    "initial": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "rotated": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_enter": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_w": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 1,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "pointer_fixture": "Native Input System events on an isolated test mouse",
+    "after_native_drag": {
+      "level": 1,
+      "moves": 2,
+      "adapted": 3,
+      "row": 0,
+      "column": 0,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "native_button_press": {
+      "visualScaleY": 0.76,
+      "hitScaleY": 1
+    },
+    "native_settings_open": true,
+    "native_settings_closed": true
+  },
+  "windowsBuild": {
+    "jobId": "39b146b231c5",
+    "status": "succeeded",
+    "errors": 0,
+    "warnings": 1,
+    "compilation": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "warning": "Pipeline runtime automation is intentionally disabled in the release player.",
+    "outputPath": "D:/UnityProjects/BioAdaptStation/Builds/ArtIntegration/BioAdaptStation.exe",
+    "startupPassed": true,
+    "startupSampleSeconds": 15.0544686,
+    "terminatedByAcceptance": true,
+    "startupScreenshot": "Logs/UIRefinement/player-window.png",
+    "validationScope": "Player packaging and startup; interactive acceptance in Editor Play Mode and native Input System smoke."
+  },
+  "evidence": {
+    "editMode": "Logs/UIRefinement/editmode-results.json",
+    "playMode": "Logs/UIRefinement/playmode-results.json",
+    "nativeInput": "Logs/BioAdaptAcceptance/native-input-results.json",
+    "visualDirectory": "Logs/UIRefinement"
+  },
+  "sourceSha256": {
+    "Assets/Scripts/Animations/UI/HomePromptPulse.cs": "399600356954451ae76bbe95cbf5799d5fa2e43d41a896b485e15774328910b0",
+    "Assets/Scripts/Animations/UI/ElasticButtonFeedback.cs": "94579c3b0e426c86ce4dd5cbf2f1287ae9c929e9725abf4dab8a531c080a9f67",
+    "Assets/Scripts/Animations/Environment/SpriteSequencePlayer.cs": "a49687c423a781e4dbc562dd31012c20bb8fe73f00e71d31215de0cb45d3dc36",
+    "Assets/Scripts/GameCore/Configurations/TutorialGuideCatalog.cs": "cad1f1ad3984e760875767e7a865465c25e2426d029c92cd19bf2ccf77660ad0",
+    "Assets/Scripts/UI/Interface/StationOnboarding.cs": "373c950aba973e2b16ccc7006103c15ff926fa16a265a99c7e623acfba3a3f25",
+    "Assets/Scripts/UI/Interface/StationScreenFlow.cs": "d958259ab0fa943076e75a861c407ad9027e30adc76b7246bbf4e9c14a20245f",
+    "Assets/Scripts/UI/Interface/StationTutorial.cs": "bba6666999ef2b5756b73b9d41bcf628f5d5c7483b3291c0c9fd1f553c7ffddb",
+    "Assets/Scripts/UI/Interface/StationPauseGraphic.cs": "53318d589fca1dd8451ac6743ba7bfd884af2c4eacca24c3c47516e5222209d3",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "7eed9eb7afb16f33eeacbfebf0c4d0a3e046532548f269c976500ca5c26b9ca9",
+    "Assets/Scripts/Editor/Board/FigmaArtAuthoring.cs": "220e1a7dd08ec0f2a328dd8252cf121e4bbd2e09ed52003611c52434df88d326",
+    "Assets/Scripts/Tests/EditMode/TutorialGuideTests.cs": "cef051b3bebeb4375db81f89dd9227151602db8eabd9b9b0b6fecf54905ba4ca",
+    "Assets/Scripts/Tests/PlayMode/OnboardingFeedbackTests.cs": "73363c99b5f3b75d229ba4c5aac92b7ef0c5dd18c71a322ebcfbdc8c3ab1fddd",
+    "Assets/Scripts/Tests/PlayMode/ResultFlowTests.cs": "89ff3207c73e1495e169fd0f6bf0cfc02c3352d09bc7597a2753bd0d69752b67",
+    "Assets/GameResources/Configurations/UI/Tutorial Guides.asset": "4598d1c91792ac02bb86b06d43681bbf5d10285140f988c5a839a541ed7ce898",
+    "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab": "2c6386c9cbdcc7f2811c3e5b434e13296ccf52b98f560dc634d80c6e92f777fe",
+    "Tools/bioadapt_smoke.py": "2379c52d044a77755595c7ed99f89246f77e041549fa795e1f1668962f7b9ac4"
+  }
+}

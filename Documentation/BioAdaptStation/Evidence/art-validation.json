@@ -1,0 +1,166 @@
+{
+  "verifiedAtUtc": "2026-10-18T05:16:19.016904+00:00",
+  "project": "D:\\UnityProjects\\BioAdaptStation",
+  "editMode": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "playMode": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "finalInterface": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "nativeInputPassed": true,
+  "assets": {
+    "runtimeImages": 49,
+    "uniqueVisibleImages": 49,
+    "unifiedPassengerCanvases": 15,
+    "passengerCanvas": [
+      512,
+      512
+    ],
+    "prefabDependencies": 49,
+    "missingComponents": 0,
+    "televisionSlots": 12,
+    "televisionUniqueFrames": 10
+  },
+  "visualRun": {
+    "editor_ready_retries": 0,
+    "home": {
+      "visible": true,
+      "paused": true
+    },
+    "edge_layout": {
+      "gridWidth": 916,
+      "maskWidth": 916,
+      "maskHeight": 916,
+      "padding": -18,
+      "count": 64
+    },
+    "font": {
+      "name": "Microsoft YaHei",
+      "names": [
+        "Microsoft YaHei"
+      ]
+    },
+    "success": true
+  },
+  "subagentRounds": [
+    {
+      "round": 1,
+      "findings": [
+        "ART-05",
+        "ART-06",
+        "ART-07"
+      ],
+      "resolved": true
+    },
+    {
+      "round": 2,
+      "findings": [
+        "ART-08"
+      ],
+      "resolved": true
+    },
+    {
+      "round": 3,
+      "findings": [],
+      "passed": true
+    }
+  ],
+  "player": {
+    "jobId": "a1c4ad59caa1",
+    "status": "succeeded",
+    "build": {
+      "success": true,
+      "result": "Succeeded",
+      "totalErrors": 0,
+      "totalWarnings": 1,
+      "totalTime": 28.1991993,
+      "outputPath": "D:/UnityProjects/BioAdaptStation/Builds/ArtIntegration/BioAdaptStation.exe",
+      "totalSize": 249649170,
+      "platform": "StandaloneWindows64",
+      "compilationDiagnostics": {
+        "isCompiling": false,
+        "counts": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "deprecatedWarnings": [],
+        "captureComplete": true
+      }
+    },
+    "startupCapture": {
+      "success": true,
+      "path": "D:\\UnityProjects\\BioAdaptStation\\Logs\\ArtIntegration\\player-window.png",
+      "width": 1302,
+      "height": 776,
+      "sizeBytes": 1482407
+    },
+    "startupSeconds": 15,
+    "warning": "Pipeline runtime automation is disabled because no RuntimePipelineConfig is configured.",
+    "interactionScope": "Input and all menus tested in Editor Play Mode; standalone Player startup and packaging tested."
+  },
+  "sourceSha256": {
+    "Assets/GameResources/Materials/Board/Chalk Surface.shader": "4668bc69a69a5ef6947f6562488264404b9a39fddb730bb1053ac6d12d0a0b36",
+    "Assets/GameResources/Materials/Board/Sprite Art.shader": "59a2f52d93c35c44e09b3b6285c1b52fbb968a89dc331d31547c2fae2b0a8f74",
+    "Assets/Scripts/Animations/Board/BoardAmbientMotion.cs": "16131fa13622847837080dbc1813ca38d62787973dd7cc4bde6e82261ee96c9d",
+    "Assets/Scripts/Animations/Board/BoardFrameMotion.cs": "58d5f8c41af6c540b6a89868530e862342d3519cb24c37b9f80fec94033447f3",
+    "Assets/Scripts/Animations/Environment/SpriteSequencePlayer.cs": "805722dbf75d65c74d627d391e5522fa7d159c7cbf66657ed242b1f7dace11ad",
+    "Assets/Scripts/Animations/UI/ElasticButtonFeedback.cs": "f3b2645be5b73bd9e63981e497ed2f24717441102e5920ef93a49d183f908b61",
+    "Assets/Scripts/Animations/UI/ModalEntrance.cs": "14c9acb161ab4c1eb0f761e326d42614f79af3de72e4c2dddb683a0bc3314eae",
+    "Assets/Scripts/Editor/Board/BoardAuthoring.cs": "3fc6bac9331c67467fcb57d1cf59113c546bcc07d31b7a1f024f572e8e3e6085",
+    "Assets/Scripts/Editor/Board/FigmaArtAuthoring.cs": "591bc703f04989c0bc9c7c1e1e9d9eca3f2da49aa7e6332ce153f27731f5e863",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "c74d65071412d045a54396fedb496d6a0aeb1da7caa573242f335a367d25782c",
+    "Assets/Scripts/Effects/Board/BoardAudioFeedback.cs": "c37dae97757e950f93a3c9ddfcf5db38d70fb4b190a76d53eb6b56b149cf3018",
+    "Assets/Scripts/Effects/Board/BoardEffects.cs": "307964965f73d3d85ae58e142aa0e60cb45a7059cf224bc42e238ab305486f4d",
+    "Assets/Scripts/GameCore/Adaptation/AdaptationRules.cs": "ae2f89e4729c99b660e9f21aa543d523b3619aed15b3d5fdebbfb6c34d6977bc",
+    "Assets/Scripts/GameCore/Adaptation/AdaptationSession.cs": "2bfffaf69a5e0471427318535ac3050046f0d99e47ce86731c53436e4eab9c35",
+    "Assets/Scripts/GameCore/Adaptation/BoardState.cs": "5c2e4cf64889d4da2eaffff0c4c16622106442f716316e8e832660f71080ff6d",
+    "Assets/Scripts/GameCore/Adaptation/FamilyRules.cs": "e5474ca4ede68161822ef4a785b5c08df5ec59d24ed32dff3d1f60994a9a5001",
+    "Assets/Scripts/GameCore/Adaptation/GameTypes.cs": "7b53d7bbd3f5e893dc3d81958d1204b8b80e465a5e935fcd06b93de4009fdfb7",
+    "Assets/Scripts/GameCore/Adaptation/InfluxRules.cs": "f686fce0b32c5fb3c03b9286b13605ff6ba217f9af7cf8abddd14c57326d3198",
+    "Assets/Scripts/GameCore/Adaptation/LevelDefinition.cs": "aaf4af8383320e47b291c3a7765f51457750924e9b06acaa1b19999ed13371a6",
+    "Assets/Scripts/GameCore/Adaptation/SessionSnapshot.cs": "b754f4ac6dc7fa7c4c90a6fdc862f7fd3be61377c5dd6779072b90456a259b21",
+    "Assets/Scripts/GameCore/Adaptation/SpecialPassengerRules.cs": "fc60466a6cc936c9adf0030b65ba6d795b7251cf13343a1160a33e26139d34ab",
+    "Assets/Scripts/GameCore/Configurations/LevelAsset.cs": "c0ead15df1fa6c303c1d01ba2f47a2d88aa3e23c9a838f32b95966345810eebf",
+    "Assets/Scripts/GameCore/Configurations/LevelCatalog.cs": "b78a18993992a5fbd775c03c909ca6e032e2c1242671e160a8254a90ce5947f7",
+    "Assets/Scripts/GameCore/Configurations/PassengerArtCatalog.cs": "c4205b9d3a050915fd9f58e59c42e30f9331560f05957d1c70ecbfac9d3634d3",
+    "Assets/Scripts/GameCore/Session/GameController.cs": "76b3a1f7ee8a7700dcae6b2f25101f9acf87fb529c60a0b2861d098154b997d4",
+    "Assets/Scripts/GameCore/Session/IBioAdaptGame.cs": "01e08678da9d4efdcdb401e8e1b31ac7352e5bffb003118d0d9dc3f7dc01d64e",
+    "Assets/Scripts/Tests/EditMode/AdaptationRulesTests.cs": "bc3700ca60aa819e6de2baf383efed47f6bb18d981c8cf03ab352034bc1e5db2",
+    "Assets/Scripts/Tests/EditMode/ArtworkCatalogTests.cs": "c716dc79ace6c060315a7a6d99fc927f95b24d53013709c3d85163b0254671b1",
+    "Assets/Scripts/Tests/PlayMode/BoardFrameMotionTests.cs": "c69107709372365fba547eaa591accb5b5a526dfd42a131510bc028f6139dd48",
+    "Assets/Scripts/Tests/PlayMode/BoardIntegrationTests.cs": "90fdc7084693b995355657dff234414b6b56dd9d10fc73a8c94ee2db04ca399a",
+    "Assets/Scripts/Tests/PlayMode/ResultFlowTests.cs": "63a5b48fabaa166d0edaac9fda1aafa1985d0c0e98baf6f78664924b74289aca",
+    "Assets/Scripts/Tests/PlayMode/StationInterfaceTests.cs": "ac9776feb3813aba4977c6889fb2e0f8ecaccb7952d09dc6e0b97b3f15c34c2e",
+    "Assets/Scripts/Tests/PlayMode/VisualFeedbackTests.cs": "9528aa3e222046b1a21d51da7efc7b8662e39513e82548aaec286bd945f0814d",
+    "Assets/Scripts/UI/Board/BoardInput.cs": "56aab526bee22c11a674d1dfce76d15667955d82038ad4cb2cc538d3ecb4b63a",
+    "Assets/Scripts/UI/Board/BoardView.cs": "246c35b50e8ca1ab1109942064804fe6cee186f7cf979f27374652b9c9c0268e",
+    "Assets/Scripts/UI/Board/OrganicGraphic.cs": "1cd4f740ac7e8b21c403ad589d019a93cb11c841111edf40fa91239d2c6e4a32",
+    "Assets/Scripts/UI/Board/PassengerArtView.cs": "00d5bef50b2805deca662b9a468a9dc8bfed34d950b73534e2d060cdad145b5e",
+    "Assets/Scripts/UI/Board/PieceView.cs": "3f9a54ec25b34ddb2a0c094203e643536139f9e14180942a07222fb9d08b797e",
+    "Assets/Scripts/UI/Board/SpriteGraphic.cs": "f6f21cbfd2e56650c71a8d87fd9f93caf63cf8c48d6a7000d3603610a22bad08",
+    "Assets/Scripts/UI/Interface/StationHud.cs": "fb7628cf8b19eb0eb62728cec75f22e304e468b65a3d622a8ca3ac317f405c0d",
+    "Assets/Scripts/UI/Interface/StationInfluxPreview.cs": "f743e2bc3ff7cba134cd3277bbb910dd836a181c082bc93f7ee0c071b1b4ef4b",
+    "Assets/Scripts/UI/Interface/StationPauseGraphic.cs": "df2330de91db5b9b6502307c0f1bf10f5110fc747f1b3b06b6e35fbaad92ff05",
+    "Assets/Scripts/UI/Interface/StationScreenFlow.cs": "625cbd7c9a6e07f5d4b7b7f1479c7b2c5a9bb5db1c5a5b45bf258b70eb7fa7fb",
+    "Assets/Scripts/UI/Interface/StationSettings.cs": "84033300134a1316b30db776b0e7ed18f271a073acc02e1cd4e2492bf148d6dc",
+    "Assets/Scripts/UI/Interface/StationTutorial.cs": "58d5b373d0599650f30c21574af88552cdee9768ea9bbe387b3f66b30b127e6a",
+    "Assets/Scripts/UI/Interface/StationTypography.cs": "ba6338eced71a294ab34bb237bba4aba2c80611b9efa15d0109c4639685d83a5",
+    "Assets/Scripts/UI/Results/ResultArtwork.cs": "9dd8c580c8519bac0aca9df06a5e4e08f7b38bb09120522c8b2b5c9b831c0052",
+    "Assets/Scripts/UI/Results/TemporaryResultPanel.cs": "1dfb22c1c65220044ee8eaa41c8d41b594cb51ea03f71258f9cd48ee0d013211"
+  }
+}

@@ -7,6 +7,7 @@ namespace BioAdaptStation.Presentation
     public sealed class BoardAudioFeedback : MonoBehaviour
     {
         [SerializeField, Range(0, 1)] float volume = .12f;
+        public float Volume { get => volume; set => volume = Mathf.Clamp01(value); }
         AudioSource source;
         AudioClip select;
         AudioClip swap;

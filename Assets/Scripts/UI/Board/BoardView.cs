@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using BioAdaptStation.Content;
 using BioAdaptStation.Domain;
 using UnityEngine;
 
@@ -13,11 +14,14 @@ namespace BioAdaptStation.Presentation
         [SerializeField] PieceView piecePrefab;
         [SerializeField] OrganicGraphic selectionGraphic;
         [SerializeField] BoardEffects effects;
-        [SerializeField] Material plateMaterial;
+        [SerializeField] PassengerArtCatalog artwork;
+        [SerializeField] Material spriteMaterial;
         [SerializeField, Range(.1f, 2)] float animationSpeed = 1;
+        [SerializeField] Vector2 selectionSpans = new Vector2(1.98f, .94f);
+        [SerializeField] Vector2 selectionVisualOffset = new Vector2(0, -.035f);
         readonly Dictionary<int, PieceView> pieces = new Dictionary<int, PieceView>();
         readonly List<PieceView> retiringPieces = new List<PieceView>();
-        readonly List<OrganicGraphic> tiles = new List<OrganicGraphic>();
+        readonly List<SpriteGraphic> tiles = new List<SpriteGraphic>();
         SessionSnapshot snapshot;
         CellPosition selected;
         Direction direction;
@@ -32,10 +36,11 @@ namespace BioAdaptStation.Presentation
         float CellSize => grid.rect.width / Mathf.Max(snapshot == null ? 6 : snapshot.Size, 1);
         public int VisiblePieceCount => pieces.Count;
         public RectTransform Grid => grid;
-        public void Configure(RectTransform gridRect, RectTransform tilesRect, RectTransform organismsRect, PieceView prefab, OrganicGraphic cursor, BoardEffects reactionEffects, Material plate)
+        public void ConfigureArtwork(PassengerArtCatalog catalog, Material material) { artwork = catalog; spriteMaterial = material; }
+        public void Configure(RectTransform gridRect, RectTransform tilesRect, RectTransform organismsRect, PieceView prefab, OrganicGraphic cursor, BoardEffects reactionEffects)
         {
             grid = gridRect; cellsRoot = tilesRect; piecesRoot = organismsRect; piecePrefab = prefab;
-            selectionGraphic = cursor; effects = reactionEffects; plateMaterial = plate;
+            selectionGraphic = cursor; effects = reactionEffects;
         }
         public void SetPaused(bool value)
         {
@@ -49,13 +54,20 @@ namespace BioAdaptStation.Presentation
             snapshot = next;
             if (rebuild) Rebuild();
             var present = new HashSet<int>(); float step = CellSize;
+            var separatedFamilies = new HashSet<int>();
+            for (int row = 0; row < next.Size; row++) for (int col = 0; col < next.Size; col++)
+            {
+                var cell = new CellPosition(row, col); if (!next.IsActive(cell)) continue;
+                var child = next.GetPiece(cell);
+                if (child.Kind == PieceKind.Child && child.IsCrying) separatedFamilies.Add(child.FamilyId);
+            }
             for (int row = 0; row < next.Size; row++) for (int col = 0; col < next.Size; col++)
             {
                 var cell = new CellPosition(row, col); if (!next.IsActive(cell)) continue;
                 var piece = next.GetPiece(cell); present.Add(piece.Id);
                 var target = Position(cell); bool created = !pieces.TryGetValue(piece.Id, out var view);
                 if (created) { view = Instantiate(piecePrefab, piecesRoot); view.name = "Organism " + piece.Id; pieces.Add(piece.Id, view); }
-                view.Bind(piece, target, step, instant, next.ChildGraceSteps); view.SetPaused(paused);
+                view.Bind(piece, target, step, instant, next.ChildGraceSteps, separatedFamilies.Contains(piece.FamilyId)); view.SetPaused(paused);
                 if (created && !instant) view.Enter(target + Vector2.up * step * 1.1f);
             }
             var retired = new List<int>();
@@ -66,7 +78,7 @@ namespace BioAdaptStation.Presentation
                 retired.Add(entry.Key);
             }
             foreach (int id in retired) pieces.Remove(id);
-            SetSelection(selected, direction, resolving);
+            SetSelection(selected, direction, resolving, instant);
         }
         void Rebuild()
         {
@@ -79,11 +91,11 @@ namespace BioAdaptStation.Presentation
             for (int row = 0; row < snapshot.Size; row++) for (int col = 0; col < snapshot.Size; col++)
             {
                 var position = new CellPosition(row, col); if (!snapshot.IsActive(position)) continue;
-                var go = new GameObject("Cell " + position, typeof(RectTransform), typeof(CanvasRenderer), typeof(OrganicGraphic)); go.transform.SetParent(cellsRoot, false);
+                var go = new GameObject("Cell " + position, typeof(RectTransform), typeof(CanvasRenderer), typeof(SpriteGraphic)); go.transform.SetParent(cellsRoot, false);
                 var rect = (RectTransform)go.transform; rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Position(position); rect.sizeDelta = Vector2.one * step * .965f;
                 rect.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(row * 37.2f + col * 19.4f) * .45f);
-                var graphic = go.GetComponent<OrganicGraphic>(); graphic.material = plateMaterial; graphic.raycastTarget = false;
-                graphic.SetData(new Vector4(1, row * 7.1f + col * 2.3f, 1, 0), Vector4.zero); tiles.Add(graphic);
+                var graphic = go.GetComponent<SpriteGraphic>(); graphic.material = spriteMaterial; graphic.raycastTarget = false;
+                graphic.SetSprite(artwork.Cell); tiles.Add(graphic);
             }
         }
         public Vector2 Position(CellPosition position)
@@ -99,15 +111,20 @@ namespace BioAdaptStation.Presentation
             int row = Mathf.FloorToInt((half - local.y) / step), col = Mathf.FloorToInt((local.x + half) / step);
             position = new CellPosition(row, col); return snapshot.IsActive(position);
         }
-        public void SetSelection(CellPosition position, Direction nextDirection, bool busy)
+        public void SetSelection(CellPosition position, Direction nextDirection, bool busy, bool instant = false)
         {
             selected = position; direction = nextDirection; resolving = busy;
             if (snapshot == null) return;
             var neighbor = position.Neighbor(direction);
             selectionGraphic.gameObject.SetActive(snapshot.IsActive(position) && snapshot.IsActive(neighbor));
-            selectionTarget = (Position(position) + Position(neighbor)) * .5f;
-            selectionSize = direction == Direction.Right || direction == Direction.Left ? new Vector2(CellSize * 1.98f, CellSize * 1.03f) : new Vector2(CellSize * 1.03f, CellSize * 1.98f);
-            if (((RectTransform)selectionGraphic.transform).sizeDelta.x < 1) { ((RectTransform)selectionGraphic.transform).anchoredPosition = selectionTarget; ((RectTransform)selectionGraphic.transform).sizeDelta = selectionSize; }
+            selectionTarget = (Position(position) + Position(neighbor)) * .5f + selectionVisualOffset * CellSize;
+            selectionSize = (direction == Direction.Right || direction == Direction.Left ? selectionSpans : new Vector2(selectionSpans.y, selectionSpans.x)) * CellSize;
+            var rect = selectionGraphic.rectTransform;
+            if (instant || rect.sizeDelta.x < 1)
+            {
+                rect.anchoredPosition = selectionTarget; rect.sizeDelta = selectionSize;
+                selectionVelocity = sizeVelocity = Vector2.zero; PresentSelection();
+            }
         }
         public void RejectSelection() { rejectTime = .4f; }
         public IEnumerator Play(ResolutionFrame frame)
@@ -148,10 +165,14 @@ namespace BioAdaptStation.Presentation
             if (paused || snapshot == null || selectionGraphic == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, .05f); localTime += dt; rejectTime = Mathf.MoveTowards(rejectTime, 0, dt);
             retiringPieces.RemoveAll(view => view == null);
-            foreach (var tile in tiles) tile.SetTime(localTime);
             var rect = (RectTransform)selectionGraphic.transform;
             rect.anchoredPosition = Vector2.SmoothDamp(rect.anchoredPosition, selectionTarget, ref selectionVelocity, .075f, float.PositiveInfinity, dt);
             rect.sizeDelta = Vector2.SmoothDamp(rect.sizeDelta, selectionSize, ref sizeVelocity, .07f, float.PositiveInfinity, dt);
+            PresentSelection();
+        }
+        void PresentSelection()
+        {
+            var rect = selectionGraphic.rectTransform;
             rect.localRotation = Quaternion.Euler(0, 0, rejectTime > 0 ? Mathf.Sin(rejectTime * 85) * rejectTime * 9 : 0);
             selectionGraphic.SetData(new Vector4(2, 1, rect.sizeDelta.x / Mathf.Max(rect.sizeDelta.y, 1), 0), new Vector4(resolving ? .2f : .65f + Mathf.Sin(localTime * 3) * .15f, rejectTime * 2, 0, localTime));
         }

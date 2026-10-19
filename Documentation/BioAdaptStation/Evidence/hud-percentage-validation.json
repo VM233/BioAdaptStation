@@ -1,0 +1,66 @@
+{
+  "verifiedAtUtc": "2026-10-18T08:43:15.2518196Z",
+  "formula": "round(clamp01(1 - Snapshot.AdaptationRate) * 100) + %",
+  "meaning": "Remaining unadapted passengers; same ratio as the existing bar.",
+  "runtime": {
+    "success": true,
+    "editor_ready_retries": 0,
+    "initial": {
+      "text": "100%",
+      "expected": "100%",
+      "adapted": 0,
+      "passengers": 30,
+      "fill": 1,
+      "moves": 0,
+      "visible": true,
+      "characters": 4,
+      "raycast": false
+    },
+    "afterAdaptation": {
+      "text": "90%",
+      "expected": "90%",
+      "adapted": 3,
+      "passengers": 30,
+      "fill": 0.9,
+      "moves": 1,
+      "visible": true,
+      "characters": 3,
+      "raycast": false
+    },
+    "restart": {
+      "text": "100%",
+      "expected": "100%",
+      "adapted": 0,
+      "passengers": 30,
+      "fill": 1,
+      "moves": 0,
+      "visible": true,
+      "characters": 4,
+      "raycast": false
+    }
+  },
+  "screenshot": [
+    "Logs/UIRefinement/hud-percentage-100.png",
+    "Logs/UIRefinement/hud-percentage-progress.png"
+  ],
+  "windows": {
+    "jobId": "144813a089c4",
+    "buildSucceeded": true,
+    "errors": 0,
+    "warnings": 1,
+    "compilation": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "outputPath": "D:/UnityProjects/BioAdaptStation/Builds/ArtIntegration/BioAdaptStation.exe",
+    "startupPassed": true,
+    "sampledSeconds": 15.0325981,
+    "terminatedByAcceptance": true,
+    "scope": "Player build and startup; interactive HUD validation in Editor Play Mode."
+  },
+  "sourceSha256": {
+    "Assets/Scripts/UI/Interface/StationHud.cs": "d95c1e986806b36abe72002002ad1d2cd96df00067e85cf5a7b87534e952dda7",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "510e2b4667c346d8b25f4b226894f1055e5282f190ed53da1900798385387eef",
+    "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab": "f23c34df9bcd395d34e76c6d2c3766c86bb8ea3118f81960d66ccc7841fe097b"
+  }
+}

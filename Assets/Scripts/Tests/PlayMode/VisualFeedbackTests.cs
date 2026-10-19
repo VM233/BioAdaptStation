@@ -21,6 +21,8 @@ namespace BioAdaptStation.Tests
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
             game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
+            game.GetComponent<StationScreenFlow>().StartGame();
         }
         [UnityTearDown]
         public IEnumerator Cleanup()
@@ -29,24 +31,23 @@ namespace BioAdaptStation.Tests
             fixtures.Clear(); yield return null;
         }
         [UnityTest]
-        public IEnumerator AdaptedPiecesStayBrighterAndMarkedAfterTheReactionEnds()
+        public IEnumerator AdaptedPiecesKeepTheirGreenArtworkAfterTheReactionEnds()
         {
             var cell = new CellPosition(2, 0); var view = FindPiece(game.Snapshot.GetPiece(cell).Id);
             yield return new WaitForSecondsRealtime(.5f);
             var normal = Render("feedback-normal");
-            float normalBody = Luminance(normal, view, new Vector2(0, .18f));
-            float normalMarker = Luminance(normal, view, new Vector2(.63f, .57f));
+            float normalGreen = Coverage(normal, view, IsGreen);
             Object.Destroy(normal);
             Assert.That(game.TrySwap(new CellPosition(2, 2), new CellPosition(3, 2)), Is.True);
             yield return Settled(); yield return new WaitForSecondsRealtime(1);
             Assert.That(game.Snapshot.GetPiece(cell).IsAdapted, Is.True);
             var adapted = Render("feedback-adapted");
-            Assert.That(Luminance(adapted, view, new Vector2(0, .18f)) - normalBody, Is.GreaterThan(.2f));
-            Assert.That(Luminance(adapted, view, new Vector2(.63f, .57f)) - normalMarker, Is.GreaterThan(.2f));
+            Assert.That(view.GetComponentInChildren<PassengerArtView>().PresentedKind, Is.EqualTo(PieceKind.Adapted));
+            Assert.That(Coverage(adapted, view, IsGreen) - normalGreen, Is.GreaterThan(.05f));
             Object.Destroy(adapted);
         }
         [UnityTest]
-        public IEnumerator NewInfectionsFlashFreezeOnPauseAndKeepTheirDarkBodyAndRing()
+        public IEnumerator NewInfectionsFlashFreezeOnPauseAndKeepTheirMushroomArtwork()
         {
             var level = ScriptableObject.CreateInstance<LevelAsset>(); var catalog = ScriptableObject.CreateInstance<LevelCatalog>();
             fixtures.Add(level); fixtures.Add(catalog);
@@ -60,23 +61,19 @@ namespace BioAdaptStation.Tests
             Assert.That(game.Snapshot.GetPiece(target).Kind, Is.EqualTo(PieceKind.Spore));
             yield return new WaitForSecondsRealtime(.16f); game.SetPaused(true);
             var flash = Render("feedback-infection-flash");
-            float flashBody = Luminance(flash, view, new Vector2(0, .18f));
+            float flashBody = Coverage(flash, view, IsBright);
             var position = view.transform.localPosition; var scale = view.transform.localScale;
             yield return new WaitForSecondsRealtime(.3f);
             var frozen = Render("feedback-infection-paused");
-            Assert.That(Luminance(frozen, view, new Vector2(0, .18f)), Is.EqualTo(flashBody).Within(.002f));
+            Assert.That(Coverage(frozen, view, IsBright), Is.EqualTo(flashBody).Within(.002f));
             Assert.That(view.transform.localPosition, Is.EqualTo(position)); Assert.That(view.transform.localScale, Is.EqualTo(scale));
             Object.Destroy(flash); Object.Destroy(frozen);
             game.SetPaused(false); yield return Settled(); yield return new WaitForSecondsRealtime(1);
             var infected = Render("feedback-infected");
-            Assert.That(flashBody - Luminance(infected, view, new Vector2(0, .18f)), Is.GreaterThan(.25f));
-            float ring = 0;
-            for (int i = 0; i < 64; i++)
-            {
-                float angle = i * Mathf.PI * 2 / 64;
-                ring = Mathf.Max(ring, Luminance(infected, view, new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * .67f));
-            }
-            Assert.That(ring, Is.GreaterThan(.75f)); Object.Destroy(infected);
+            Assert.That(view.GetComponentInChildren<PassengerArtView>().PresentedKind, Is.EqualTo(PieceKind.Spore));
+            Assert.That(Coverage(infected, view, IsRed), Is.GreaterThan(.035f));
+            Assert.That(flashBody - Coverage(infected, view, IsBright), Is.GreaterThan(.025f));
+            Object.Destroy(infected);
         }
         PieceView FindPiece(int id)
         {
@@ -89,14 +86,23 @@ namespace BioAdaptStation.Tests
             while (game.IsBusy && Time.realtimeSinceStartup < limit) yield return null;
             Assert.That(game.IsBusy, Is.False); yield return null;
         }
-        static float Luminance(Texture2D image, PieceView view, Vector2 local)
+        static bool IsGreen(Color color) => color.g > .35f && color.g > color.r * 1.1f && color.g > color.b * 1.5f;
+        static bool IsRed(Color color) => color.r > .35f && color.r > color.g * 1.15f && color.r > color.b * 1.15f;
+        static bool IsBright(Color color) => color.grayscale > .7f;
+        static float Coverage(Texture2D image, PieceView view, System.Predicate<Color> match)
         {
             var rect = (RectTransform)view.transform;
-            var viewport = Camera.main.WorldToViewportPoint(rect.TransformPoint(local * rect.rect.width * .5f));
-            int x = Mathf.RoundToInt(viewport.x * image.width), y = Mathf.RoundToInt(viewport.y * image.height);
-            float result = 0;
-            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) result += image.GetPixel(x + dx, y + dy).grayscale;
-            return result / 9;
+            int matching = 0, samples = 0;
+            for (int x = -18; x <= 18; x++) for (int y = -18; y <= 18; y++)
+            {
+                var local = new Vector2(x, y) * rect.rect.width / 40;
+                var viewport = Camera.main.WorldToViewportPoint(rect.TransformPoint(local));
+                int px = Mathf.Clamp(Mathf.RoundToInt(viewport.x * image.width), 0, image.width - 1);
+                int py = Mathf.Clamp(Mathf.RoundToInt(viewport.y * image.height), 0, image.height - 1);
+                if (match(image.GetPixel(px, py))) matching++;
+                samples++;
+            }
+            return matching / (float)samples;
         }
         static Texture2D Render(string name)
         {

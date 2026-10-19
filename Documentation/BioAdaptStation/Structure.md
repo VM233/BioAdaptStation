@@ -8,10 +8,13 @@
 | --- | --- |
 | `GameCore/Adaptation` | 纯 C# 棋盘、规则解析、会话数据与只读快照，属于 `BioAdaptStation.Domain` |
 | `GameCore/Session` | `GameController` 与 `IBioAdaptGame`，负责会话、暂停、行动播放与对外事件 |
-| `GameCore/Configurations` | `LevelAsset`、`LevelCatalog` 的配置类型 |
+| `GameCore/Configurations` | 关卡与乘客美术目录的配置类型 |
 | `UI/Board` | 棋盘布局、乘客图形、渲染数据与指针和键盘输入 |
 | `UI/Results` | 可替换的临时结算面板 |
+| `UI/Interface` | 首页、页面导航、暂停、设置、教程、HUD 和字形选择 |
 | `Animations/Board` | 棋盘待机起伏与边缘弹性运动 |
+| `Animations/Environment` | 电视序列播放与暂停 |
+| `Animations/UI` | 按钮弹性反馈与窗口入场 |
 | `Effects/Board` | 适配波、反馈粒子与行动音效 |
 | `Editor/Board` | 棋盘资产构建和更新菜单，属于仅 Editor 的 `BioAdaptStation.Editor` |
 | `Tests/EditMode` | 规则和九关配置测试，属于 `BioAdaptStation.EditMode.Tests` |
@@ -24,8 +27,14 @@
 | 路径 | 内容 |
 | --- | --- |
 | `Assets/GameResources/Configurations/Levels` | `Levels.json`、`Level Catalog.asset` 与 `Level 01.asset` 至 `Level 09.asset` |
-| `Assets/GameResources/Prefabs/UI/Board` | `Board Module.prefab` 与 `Organism.prefab` |
-| `Assets/GameResources/Materials/Board` | `Chalk Surface.mat`、`Organism.mat` 及对应的两个 shader |
+| `Assets/GameResources/Prefabs/UI/Board` | 组合入口 `Board Module.prefab`、棋盘 `Board Surface.prefab` 与棋子 `Organism.prefab` |
+| `Assets/GameResources/Prefabs/Environment` | 全屏背景与屏幕边缘装饰，两个独立 prefab |
+| `Assets/GameResources/Prefabs/UI/HUD` | 独立工具栏、状态仪表和涌入预告 |
+| `Assets/GameResources/Prefabs/UI/Home、Settings、Pause、Tutorial、Results` | 各自独立的界面 prefab |
+| `Assets/GameResources/Materials/Board` | 外框与反馈图形材质、乘客图片材质及对应 shader |
+| `Assets/GameResources/Configurations/Art` | 物种、适配、家庭表情与感染特效映射 |
+| `Assets/GameResources/Images` | 按 Passengers、Environment、Animations、UI 分类的实际运行图片 |
+| `Assets/GameResources/Atlases` | 统一画布的乘客图集 |
 | `Assets/Scenes` | `Main.unity` 与场景的 `.meta` |
 | `Assets/GameResources/Configurations/URP` | `Universal RP.asset`、`Renderer 2D.asset` 与 `Universal RP Global Settings.asset` |
 | `Assets/Resources` | 需要按 Resources 路径加载的插件设置 |
@@ -38,6 +47,8 @@
 九关布局来源是 `Levels.json`；运行时读取 `Level Catalog.asset` 引用的九个 `LevelAsset` 和规则参数。`Tools/import_bioadapt_levels.py` 默认将新版试玩包解析到上述 JSON 路径。首次生成或明确重建时使用 `Bio Adapt Station/Build Board Module`；已有 prefab 的手工调参应使用编辑器正常保存，避免重新生成覆盖。
 
 移动或重命名 Unity 资源使用 Project 窗口或 `AssetDatabase`，同时保留 `.meta`。不要复制出第二套相同关卡、材质或 prefab。接入入口和可替换组件见 [Integration.md](Integration.md)。
+
+界面以 11 个独立 prefab 嵌套组合；各界面可直接打开编辑，主组合只保存会话、控制器、Canvas 和连接。边角锚点、依赖注入及具体路径见 [UIComposition.md](UIComposition.md)。
 
 ## 文档与临时产物
 

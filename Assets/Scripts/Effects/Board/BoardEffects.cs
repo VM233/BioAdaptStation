@@ -73,7 +73,9 @@ namespace BioAdaptStation.Presentation
                 float t = effect.Age / effect.Lifetime;
                 effect.Rect.anchoredPosition += effect.Velocity * dt; effect.Velocity *= Mathf.Exp(-dt * 2);
                 effect.Rect.sizeDelta += Vector2.one * effect.Growth * dt;
-                effect.Graphic.color = new Color(1, 1, 1, Mathf.Pow(1 - t, 1.5f));
+                var tint = effect.Style == 6 || effect.Style == 7 ? new Color(1, .36f, .48f) : new Color(.68f, 1, .3f);
+                tint.a = Mathf.Pow(1 - t, 1.5f);
+                effect.Graphic.color = tint;
                 effect.Graphic.SetData(new Vector4(effect.Style, effect.Seed, effect.Rect.sizeDelta.x / Mathf.Max(effect.Rect.sizeDelta.y, 1), 0), new Vector4(t, 0, 0, 0));
             }
         }

@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Passengers
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 8842ac60c2de74a4f8190a1be567642b, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 361c2981d9c5f4e48bb6f5d523bafd75: 21300000
+    - 3e1b73141b6c68d429ff88cc5919c247: 21300000
+    - b39c671437ac7124992bfa97c7eb0275: 21300000
+    - f36a3d44e7bcc684fa1345c1d9c2cb27: 21300000
+    - d033b317bf0ee3d42ac43b8421e3dabb: 21300000
+    - 177a9137a3435cd4c86e635aaa1c7c81: 21300000
+    - a45c26f7d74201849a454cb6705a1e48: 21300000
+    - 986e183872fc73a41a3e3278ae828147: 21300000
+    - a27ea3688c805b04ea2c11a2c27d5333: 21300000
+    - 037830493bf1d164fb92ed08b01965a9: 21300000
+    - bd73eb0ea4b0ab54e9a315957fd6f30c: 21300000
+    - e4c49b3e628da494eab3b7ba18ca2ca5: 21300000
+    - fe20650f17745c046bc627c1b5a964f7: 21300000
+    - 7fbc00bfc093491479cdc1b33b80b5d3: 21300000
+    - 8ff7cfdfec721cf4c8b2afbcaca8e38a: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 361c2981d9c5f4e48bb6f5d523bafd75, type: 3}
+  - {fileID: 21300000, guid: 3e1b73141b6c68d429ff88cc5919c247, type: 3}
+  - {fileID: 21300000, guid: b39c671437ac7124992bfa97c7eb0275, type: 3}
+  - {fileID: 21300000, guid: f36a3d44e7bcc684fa1345c1d9c2cb27, type: 3}
+  - {fileID: 21300000, guid: d033b317bf0ee3d42ac43b8421e3dabb, type: 3}
+  - {fileID: 21300000, guid: 177a9137a3435cd4c86e635aaa1c7c81, type: 3}
+  - {fileID: 21300000, guid: a45c26f7d74201849a454cb6705a1e48, type: 3}
+  - {fileID: 21300000, guid: 986e183872fc73a41a3e3278ae828147, type: 3}
+  - {fileID: 21300000, guid: a27ea3688c805b04ea2c11a2c27d5333, type: 3}
+  - {fileID: 21300000, guid: 037830493bf1d164fb92ed08b01965a9, type: 3}
+  - {fileID: 21300000, guid: bd73eb0ea4b0ab54e9a315957fd6f30c, type: 3}
+  - {fileID: 21300000, guid: e4c49b3e628da494eab3b7ba18ca2ca5, type: 3}
+  - {fileID: 21300000, guid: fe20650f17745c046bc627c1b5a964f7, type: 3}
+  - {fileID: 21300000, guid: 7fbc00bfc093491479cdc1b33b80b5d3, type: 3}
+  - {fileID: 21300000, guid: 8ff7cfdfec721cf4c8b2afbcaca8e38a, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Parent Together
+  - Penguin Head
+  - Child Separated
+  - Squid Body
+  - Spore Head
+  - Spore Body
+  - Squid Head
+  - Penguin Body
+  - Spore Infection
+  - Parent Separated
+  - Adaptation Factor
+  - Cow Head
+  - Child Together
+  - Adapted Passenger
+  - Cow Body
+  m_RenderDataMap: {}
+  m_Tag: Passengers
+  m_IsVariant: 0

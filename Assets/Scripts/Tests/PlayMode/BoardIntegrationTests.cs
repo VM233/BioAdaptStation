@@ -25,6 +25,8 @@ namespace BioAdaptStation.Tests
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
             game = Object.FindObjectOfType<GameController>(); Assert.That(game, Is.Not.Null); Assert.That(game.Snapshot, Is.Not.Null);
+            game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
+            game.GetComponent<StationScreenFlow>().StartGame();
         }
         [UnityTest]
         public IEnumerator AllNineBoardsRenderTheCorrectActivePieces()
@@ -35,7 +37,7 @@ namespace BioAdaptStation.Tests
                 int count = 0;
                 for (int row = 0; row < game.Snapshot.Size; row++) for (int col = 0; col < game.Snapshot.Size; col++) if (game.Snapshot.IsActive(new CellPosition(row, col))) count++;
                 Assert.That(game.BoardView.VisiblePieceCount, Is.EqualTo(count)); Assert.That(game.Snapshot.Moves, Is.Zero);
-                Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty);
+                Assert.That(game.BoardView.GetComponentsInChildren<Text>(true), Is.Empty);
                 if (level == 1 || level == 3 || level == 5 || level == 7 || level == 9) Capture("board-level" + level.ToString("00"));
             }
         }
@@ -233,7 +235,7 @@ namespace BioAdaptStation.Tests
             session.Swap(new CellPosition(0, 0), new CellPosition(0, 1)); var snapshot = session.Snapshot;
             game.BoardView.Show(snapshot, true); yield return null;
             Assert.That(snapshot.LevelTitle, Is.EqualTo("Family")); Assert.That(snapshot.LevelIntro, Is.EqualTo("Keep this family together"));
-            Assert.That(snapshot.ChildGraceSteps, Is.EqualTo(5)); Assert.That(game.GetComponentsInChildren<Text>(true), Is.Empty);
+            Assert.That(snapshot.ChildGraceSteps, Is.EqualTo(5)); Assert.That(game.BoardView.GetComponentsInChildren<Text>(true), Is.Empty);
             Canvas.ForceUpdateCanvases(); PieceView child = null, parent = null;
             foreach (var view in game.BoardView.GetComponentsInChildren<PieceView>())
             {

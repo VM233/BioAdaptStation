@@ -5,7 +5,7 @@ namespace BioAdaptStation.Presentation
 {
     public sealed class PieceView : MonoBehaviour
     {
-        [SerializeField] OrganicGraphic body;
+        [SerializeField] PassengerArtView artwork;
         [SerializeField] OrganicGraphic actionPips;
         [SerializeField] OrganicGraphic familyMark;
         [SerializeField] OrganicGraphic horizontalMark;
@@ -29,12 +29,12 @@ namespace BioAdaptStation.Presentation
         public int PieceId => piece.Id;
         public bool IsRetiring => retiring;
         public bool IsSettled => Vector2.Distance(motionPosition, target) < .4f && Mathf.Abs(wobble) < .006f;
-        public void Configure(OrganicGraphic graphic, OrganicGraphic timer, OrganicGraphic family, OrganicGraphic horizontal, OrganicGraphic vertical)
+        public void Configure(PassengerArtView art, OrganicGraphic timer, OrganicGraphic family, OrganicGraphic horizontal, OrganicGraphic vertical)
         {
-            body = graphic; actionPips = timer; familyMark = family; horizontalMark = horizontal; verticalMark = vertical;
+            artwork = art; actionPips = timer; familyMark = family; horizontalMark = horizontal; verticalMark = vertical;
         }
         void Awake() { rect = (RectTransform)transform; }
-        public void Bind(PieceSnapshot snapshot, Vector2 position, float cellSize, bool instant, int childGraceSteps)
+        public void Bind(PieceSnapshot snapshot, Vector2 position, float cellSize, bool instant, int childGraceSteps, bool familySeparated = false)
         {
             if (rect == null) rect = (RectTransform)transform;
             bool changed = piece.Id != snapshot.Id || piece.IsAdapted != snapshot.IsAdapted || piece.Kind != snapshot.Kind;
@@ -42,6 +42,7 @@ namespace BioAdaptStation.Presentation
             if (instant || snapshot.Kind != PieceKind.Spore) infectionFlash = 0;
             else if (infected) infectionFlash = 1;
             piece = snapshot; target = position; rect.sizeDelta = Vector2.one * cellSize * .92f;
+            artwork.Bind(snapshot, familySeparated);
             if (instant) { motionPosition = position; rect.anchoredPosition = position; velocity = Vector2.zero; }
             else if (changed) Punch(.24f);
             bool timed = snapshot.Kind == PieceKind.Squid || snapshot.Kind == PieceKind.Spore;
@@ -85,7 +86,7 @@ namespace BioAdaptStation.Presentation
         }
         void UpdateGraphic()
         {
-            body.SetData(new Vector4((int)piece.Appearance, piece.Id * .37f, piece.FamilyId, infectionFlash), new Vector4(piece.IsAdapted ? 1 : 0, piece.IsCrying ? 1 : 0, pulse, elapsed));
+            artwork.Present(elapsed, pulse, infectionFlash);
         }
         static void Spring(ref float value, ref float speed, float targetValue, float stiffness, float damping, float dt)
         {

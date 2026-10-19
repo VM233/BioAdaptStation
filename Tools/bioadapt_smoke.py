@@ -106,7 +106,9 @@ def main():
         wait_for_play(evidence)
         keyboard_fixture = evaluate('var currentId = UnityEngine.InputSystem.Keyboard.current == null ? -1 : UnityEngine.InputSystem.Keyboard.current.deviceId; var enabled = UnityEngine.InputSystem.InputSystem.devices.OfType<UnityEngine.InputSystem.Keyboard>().Where(d => d.enabled).ToArray(); var ids = enabled.Select(d => d.deviceId).ToArray(); var runInBackground = UnityEngine.Application.runInBackground; UnityEngine.Application.runInBackground = true; foreach (var device in enabled) UnityEngine.InputSystem.InputSystem.DisableDevice(device); var synthetic = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("BioAdaptCliSmokeKeyboard"); synthetic.MakeCurrent(); return new { originalIds = ids, originalCurrentId = currentId, syntheticId = synthetic.deviceId, originalRunInBackground = runInBackground };')
         evidence["keyboard_fixture"] = "Native Input System events on an isolated test keyboard"
-        evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>().StartLevel(1); return true;')
+        evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Presentation.StationScreenFlow>().StartGame(); return true;')
+        evidence["onboarding"] = evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); var s=g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>(); var t=g.GetComponentInChildren<BioAdaptStation.Presentation.StationTutorial>(true); var count=t.PageCount; var visible=s.IsTutorialVisible; while(s.IsTutorialVisible) t.NextPage(); return new { displayed=visible, pages=count, pausedAfter=g.IsPaused };')
+        assert evidence["onboarding"]["displayed"] and evidence["onboarding"]["pages"] == 3
         evidence["initial"] = game_state()
         call("simulate_key", key="Space", action="press")
         evidence["rotated"] = game_state()
@@ -131,6 +133,24 @@ def main():
         evidence["after_native_drag"] = settle()
         assert evidence["after_native_drag"]["moves"] == 2
         call("screenshot", view="game", output=str(output / "cli-gameview.png"), width=1920, height=1080)
+        ui_output = ROOT / "Logs/UIRefinement"
+        ui_output.mkdir(parents=True, exist_ok=True)
+        button = evaluate('var c=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>().GetComponentInChildren<UnityEngine.Canvas>(); var t=c.transform.Find("Station Interface/Toolbar/Settings"); var p=UnityEngine.RectTransformUtility.WorldToScreenPoint(UnityEngine.Camera.main,t.position); return new { x=p.x,y=p.y };')
+        call("simulate_pointer", x=button["x"], y=button["y"], action="down")
+        time.sleep(.15)
+        evidence["native_button_press"] = evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); var b=g.GetComponentInChildren<UnityEngine.Canvas>().transform.Find("Station Interface/Toolbar/Settings"); var v=b.GetComponent<BioAdaptStation.Presentation.ElasticButtonFeedback>().Visual; return new { visualScaleY=v.localScale.y, hitScaleY=b.localScale.y };')
+        assert evidence["native_button_press"]["visualScaleY"] < .82
+        assert evidence["native_button_press"]["hitScaleY"] == 1
+        call("screenshot", view="game", output=str(ui_output / "native-settings-pressed.png"), width=1920, height=1080)
+        call("simulate_pointer", x=button["x"], y=button["y"], action="up")
+        evidence["native_settings_open"] = evaluate('var s=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Presentation.StationScreenFlow>(); return s.IsSettingsVisible && s.GetComponent<BioAdaptStation.Runtime.GameController>().IsPaused;')
+        assert evidence["native_settings_open"]
+        close = evaluate('var c=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>().GetComponentInChildren<UnityEngine.Canvas>(); var t=c.transform.Find("Station Interface/Settings Screen/Panel/Close Settings"); var p=UnityEngine.RectTransformUtility.WorldToScreenPoint(UnityEngine.Camera.main,t.position); return new { x=p.x,y=p.y };')
+        call("simulate_pointer", x=close["x"], y=close["y"], action="down")
+        call("simulate_pointer", x=close["x"], y=close["y"], action="up")
+        evidence["native_settings_closed"] = evaluate('var s=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Presentation.StationScreenFlow>(); return !s.IsSettingsVisible && !s.GetComponent<BioAdaptStation.Runtime.GameController>().IsPaused;')
+        assert evidence["native_settings_closed"]
+        assert game_state()["moves"] == 2
         evidence["success"] = True
     finally:
         try:

@@ -1,0 +1,217 @@
+{
+  "verifiedAtUtc": "2026-10-18T09:40:26.7487493Z",
+  "editMode": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "playMode": {
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "prefabs": {
+    "nested": [
+      {
+        "name": "Station Backdrop",
+        "path": "Assets/GameResources/Prefabs/Environment/Station Backdrop.prefab"
+      },
+      {
+        "name": "Station Scenery",
+        "path": "Assets/GameResources/Prefabs/Environment/Station Scenery.prefab"
+      },
+      {
+        "name": "Board Panel",
+        "path": "Assets/GameResources/Prefabs/UI/Board/Board Surface.prefab"
+      },
+      {
+        "name": "Temporary Results",
+        "path": "Assets/GameResources/Prefabs/UI/Results/Result Screen.prefab"
+      },
+      {
+        "name": "Status HUD",
+        "path": "Assets/GameResources/Prefabs/UI/HUD/Station HUD.prefab"
+      },
+      {
+        "name": "Toolbar",
+        "path": "Assets/GameResources/Prefabs/UI/HUD/Station Toolbar.prefab"
+      },
+      {
+        "name": "Influx Preview",
+        "path": "Assets/GameResources/Prefabs/UI/HUD/Influx Preview.prefab"
+      },
+      {
+        "name": "Home Screen",
+        "path": "Assets/GameResources/Prefabs/UI/Home/Home Screen.prefab"
+      },
+      {
+        "name": "Settings Screen",
+        "path": "Assets/GameResources/Prefabs/UI/Settings/Settings Screen.prefab"
+      },
+      {
+        "name": "Pause Screen",
+        "path": "Assets/GameResources/Prefabs/UI/Pause/Pause Screen.prefab"
+      },
+      {
+        "name": "Tutorial Screen",
+        "path": "Assets/GameResources/Prefabs/UI/Tutorial/Tutorial Screen.prefab"
+      }
+    ],
+    "missingScripts": 0,
+    "missingRenderers": 0
+  },
+  "independentPrefabHostReferences": 0,
+  "persistentWindowButtonCallbacks": 0,
+  "moduleGuid": "e1e91f01060291c4b9487264a656f334",
+  "moduleGuidPreserved": true,
+  "authoringRepeatChecked": true,
+  "realGameViewLayout": {
+    "success": true,
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 720,
+        "planetRight": 1280,
+        "planetBottom": 0,
+        "promptRight": 1248,
+        "promptBottom": 15.999999,
+        "scale": 0.6666667
+      },
+      {
+        "width": 1440,
+        "height": 1080,
+        "planetRight": 1440,
+        "planetBottom": 0,
+        "promptRight": 1404,
+        "promptBottom": 17.9999828,
+        "scale": 0.75
+      },
+      {
+        "width": 2560,
+        "height": 1080,
+        "planetRight": 2560,
+        "planetBottom": 0,
+        "promptRight": 2512,
+        "promptBottom": 23.9999981,
+        "scale": 1
+      }
+    ],
+    "editor_ready_retries": 0,
+    "gameViewRestored": true
+  },
+  "screenCaptures": "Logs/UIComposition",
+  "nativeInput": {
+    "success": true,
+    "editor_ready_retries": 1,
+    "keyboard_fixture": "Native Input System events on an isolated test keyboard",
+    "onboarding": {
+      "displayed": true,
+      "pages": 3,
+      "pausedAfter": false
+    },
+    "initial": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "rotated": {
+      "level": 1,
+      "moves": 0,
+      "adapted": 0,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_enter": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 2,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "after_w": {
+      "level": 1,
+      "moves": 1,
+      "adapted": 3,
+      "row": 1,
+      "column": 2,
+      "direction": 1,
+      "busy": false,
+      "status": "Playing"
+    },
+    "pointer_fixture": "Native Input System events on an isolated test mouse",
+    "after_native_drag": {
+      "level": 1,
+      "moves": 2,
+      "adapted": 3,
+      "row": 0,
+      "column": 0,
+      "direction": 0,
+      "busy": false,
+      "status": "Playing"
+    },
+    "native_button_press": {
+      "visualScaleY": 0.76,
+      "hitScaleY": 1
+    },
+    "native_settings_open": true,
+    "native_settings_closed": true
+  },
+  "screenshotExportOutsideAssetsChecked": true,
+  "temporaryAssetCapturesRemoved": true,
+  "windows": {
+    "jobId": "2ffc98790a32",
+    "succeeded": true,
+    "errors": 0,
+    "warnings": 1,
+    "compilation": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "outputPath": "D:/UnityProjects/BioAdaptStation/Builds/ArtIntegration/BioAdaptStation.exe",
+    "startupPassed": true,
+    "sampledSeconds": 15.053828099999999,
+    "terminatedByAcceptance": true,
+    "validationScope": "Player packaging and startup; full UI and gameplay interaction checked in Editor Play Mode and native Input System smoke."
+  },
+  "sourceSha256": {
+    "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab": "1714c0ac8033aea8cbc355a497bcfd6f4b7ae580b033cb0aaf9f4b11ff60e537",
+    "Assets/Scripts/UI/Interface/StationPresentationBinding.cs": "54f6446bf455be3cb981c231ffaf1539dbbadf7b4f255ba105d528c4c4b36087",
+    "Assets/Scripts/UI/Interface/StationWindowActions.cs": "e2278a0723e1136d3543c27a70c103a6f7699fa2a330864798b220a66f271b04",
+    "Assets/Scripts/UI/Interface/StationScreenFlow.cs": "99fb40882e800fad0f0e55b63c28b36615e9b8e8e86591cc5cad38d0033391a8",
+    "Assets/Scripts/UI/Interface/StationTutorial.cs": "282c0845cb6258f6ae42b5e37d873b44ced1121bfde0bbc99319c7ade9d10f86",
+    "Assets/Scripts/Animations/Environment/SpriteSequencePlayer.cs": "d4b96ce19e4477879b3500af3b0c24a921d8fdae3bbe68ab60438028a88b22fd",
+    "Assets/Scripts/Editor/Board/StationPrefabAuthoring.cs": "7ddf00dc2a836e4f0fe15152e1ff0c59bafa9651098ca16db5224ded994d7904",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "e13ff155110bb3319a6a8a0a13fbcc7c2aa112f55e60a587b3ebe48948633de6",
+    "Assets/Scripts/Editor/Board/FigmaArtAuthoring.cs": "13da80a779bafbcf9bc5e60ba5225a49252f1741c1ef41fa2025218cdc4a9473",
+    "Assets/Scripts/Editor/Board/BoardAuthoring.cs": "4f2dbcac374749d6e4ff8861d15f79a883dade508bc3f119879dffca9c652ec2",
+    "Assets/Scripts/Tests/EditMode/StationPrefabTests.cs": "e38bcb97166e162fcef7a8f266c54ecdfe010b96660c36624d09ba2606926a06",
+    "Assets/Scripts/Tests/PlayMode/OnboardingFeedbackTests.cs": "9b579c5911426a72614a5925ba8e69cd62c1c41f15c059abeed8c0e970f90644",
+    "Tools/bioadapt_layout_acceptance.py": "0688dba80e846fe71e03724e6a17af65711e3e7b499b0123e5896247d4e02ead",
+    "Assets/GameResources/Prefabs/Environment/Station Backdrop.prefab": "d932b76894676c549ec4f541041b82bcd4ce56533816f209ee67d02656d45a5c",
+    "Assets/GameResources/Prefabs/Environment/Station Scenery.prefab": "6e236874728d1c03dba1aadf41cb6e55f669af50563cc0576b1a8aee26be5736",
+    "Assets/GameResources/Prefabs/UI/Board/Board Surface.prefab": "75c3791e70b479cc18774bbc36adc374fad92815e62e60b8420a29e0230a5ee5",
+    "Assets/GameResources/Prefabs/UI/Results/Result Screen.prefab": "d497a599a35d2519886e9e241b7cb813db742c5e5aa78e66e5b0c966a52847be",
+    "Assets/GameResources/Prefabs/UI/HUD/Station HUD.prefab": "98313fed4e217e495e46e7d9a715fa3fba94710efd9e6099f36b3eb4d00b1e08",
+    "Assets/GameResources/Prefabs/UI/HUD/Station Toolbar.prefab": "eb8c2cbc046988acfea981f265c6cbc2cb4fb8c04343422f8665ceb2a0c851cc",
+    "Assets/GameResources/Prefabs/UI/HUD/Influx Preview.prefab": "1ec2d3522d1cef77c06befad417145130bfc87d81048a5f9e06a98b4bb3b13cb",
+    "Assets/GameResources/Prefabs/UI/Home/Home Screen.prefab": "a9fd270ad5e5b99eccf5088091044dd36e0dec2bd9323aa3a898e0f596cf8ade",
+    "Assets/GameResources/Prefabs/UI/Settings/Settings Screen.prefab": "aaaca1e516a3bf2ef3e6aaeea9a5e2c188e41143c25a9db31c3d3320bcd963e4",
+    "Assets/GameResources/Prefabs/UI/Pause/Pause Screen.prefab": "746538594cefc0dae2a62479c466b13319270002ba5924bbaee545223781ffd8",
+    "Assets/GameResources/Prefabs/UI/Tutorial/Tutorial Screen.prefab": "f102fcd613b9103e03338d1cfd035b4a1baf43e69b62628fe365eb1f29cd5065"
+  }
+}

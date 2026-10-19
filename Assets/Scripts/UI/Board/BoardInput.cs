@@ -18,6 +18,7 @@ namespace BioAdaptStation.Runtime
         bool dragged;
         int pointerId;
         int pressedRevision;
+        int pressedMoves;
         InputActionMap keyboard;
         public bool KeyboardInputEnabled { get => keyboardInputEnabled; set => keyboardInputEnabled = value; }
         public void Configure(GameController controller) { game = controller; }
@@ -57,27 +58,27 @@ namespace BioAdaptStation.Runtime
         void OnDestroy() { keyboard?.Dispose(); }
         public void OnPointerDown(PointerEventData data)
         {
-            if (hasPress && game != null && pressedRevision != game.SessionRevision) hasPress = false;
-            if (game == null || game.IsBusy || game.IsPaused || hasPress) return;
+            if (hasPress && game != null && (pressedRevision != game.SessionRevision || game.IsBusy)) hasPress = false;
+            if (game == null || game.IsPaused || hasPress) return;
             if (data.button == PointerEventData.InputButton.Right) { game.RotateSelection(); return; }
             if (data.button != PointerEventData.InputButton.Left || !game.BoardView.TryGetCell(data.position, data.pressEventCamera, out pressed)) return;
             int version = game.SessionRevision; game.InspectPiece(pressed);
             if (version != game.SessionRevision) return;
             game.SetSelection(pressed);
-            if (version != game.SessionRevision) return;
-            pointerId = data.pointerId; pressedRevision = version; hasPress = true; dragged = false;
+            if (version != game.SessionRevision || game.IsBusy) return;
+            pointerId = data.pointerId; pressedRevision = version; pressedMoves = game.Snapshot.Moves; hasPress = true; dragged = false;
         }
         public void OnDrag(PointerEventData data)
         {
             if (!hasPress || data.pointerId != pointerId) return;
-            if (pressedRevision != game.SessionRevision) { hasPress = false; return; }
+            if (pressedRevision != game.SessionRevision || game.IsBusy || game.IsPaused || pressedMoves != game.Snapshot.Moves) { hasPress = false; return; }
             if (game.BoardView.TryGetCell(data.position, data.pressEventCamera, out var cell) && cell != pressed) dragged = true;
         }
         public void OnPointerUp(PointerEventData data)
         {
             if (!hasPress || data.pointerId != pointerId) return;
             hasPress = false;
-            if (pressedRevision != game.SessionRevision) return;
+            if (pressedRevision != game.SessionRevision || game.IsBusy || game.IsPaused || pressedMoves != game.Snapshot.Moves) return;
             if (!game.BoardView.TryGetCell(data.position, data.pressEventCamera, out var cell)) return;
             if (dragged && pressed.Distance(cell) == 1) game.TrySwap(pressed, cell);
             else if (!dragged && data.clickCount >= 2) game.ConfirmSwap();

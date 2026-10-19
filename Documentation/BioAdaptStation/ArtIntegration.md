@@ -46,3 +46,5 @@
 本次迭代缺陷及验收记录见 [ArtDefects.md](ArtDefects.md)。编译、Editor 运行验证与独立 Windows Player 验证分别记录，不以静态导入代替实际画面验收。
 
 初次美术接入结果：34 项 Edit Mode 和 42 项 Play Mode 全通过；第七页补丁后的 8 项界面专项再次通过。原生键鼠烟测、49 张图片校验、三轮子 agent 迭代验收完成。该阶段 Windows Release 构建并启动成功。后续提示、播放速度、自动引导及按压反馈的验证另见 [UIFeedbackAcceptance.md](UIFeedbackAcceptance.md)。
+
+10 月 19 日后续已获用户授权完成编辑器内验收并修复翻页箭头、字幕遮挡问题；当前 67 张运行图片、13 个独立嵌套 prefab。具体运行证据、用例复测和边界见 [OctoberEditorAcceptance.md](OctoberEditorAcceptance.md)。本次未打包。

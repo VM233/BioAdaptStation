@@ -14,15 +14,18 @@ namespace BioAdaptStation.Presentation
         [SerializeField] CanvasGroup opacity;
         [SerializeField] ResultArtwork artwork;
         [SerializeField] Button actionButton;
+        [SerializeField] StationScreenFlow screens;
         int displayedRevision = -1;
         float elapsed;
         public bool IsVisible => surface != null && surface.activeSelf;
         public Button ActionButton => actionButton;
+        public void BindFlow(StationScreenFlow flow) { screens = flow; }
 
-        public void Configure(GameController controller, GameObject panel, RectTransform resultCard, CanvasGroup fade, ResultArtwork art, Button button)
+        public void Configure(GameController controller, GameObject panel, RectTransform resultCard, CanvasGroup fade, ResultArtwork art, Button button, StationScreenFlow flow = null)
         {
             Unsubscribe(); Hide(); game = controller; surface = panel; card = resultCard; opacity = fade;
             artwork = art; actionButton = button;
+            screens = flow;
             Hide();
             if (Application.isPlaying && isActiveAndEnabled) { Subscribe(); Refresh(); }
         }
@@ -54,10 +57,10 @@ namespace BioAdaptStation.Presentation
             if (game == null || !game.isActiveAndEnabled || surface == null || game.Snapshot == null || game.IsBusy || game.Snapshot.Status == SessionStatus.Playing) { Hide(); return; }
             if (IsVisible && displayedRevision == game.SessionRevision) return;
             bool won = game.Snapshot.Status == SessionStatus.Won;
-            bool next = won && game.Snapshot.LevelNumber < game.LevelCount;
+            bool next = won && (game.Snapshot.LevelNumber < game.LevelCount || screens != null);
             displayedRevision = game.SessionRevision; elapsed = 0;
             opacity.alpha = 0; card.localScale = Vector3.one * .65f; actionButton.interactable = false;
-            artwork.Show(won, next);
+            artwork.Show(won, next, game.Snapshot.Failure);
             surface.SetActive(true);
         }
 
@@ -74,6 +77,7 @@ namespace BioAdaptStation.Presentation
         {
             if (!IsVisible || game == null || game.IsBusy || game.IsPaused || !actionButton.interactable) return;
             if (game.Snapshot.Status == SessionStatus.Won && game.Snapshot.LevelNumber < game.LevelCount) game.NextLevel();
+            else if (game.Snapshot.Status == SessionStatus.Won && screens != null) screens.ShowEnding();
             else if (game.Snapshot.Status != SessionStatus.Playing) game.RestartLevel();
         }
 

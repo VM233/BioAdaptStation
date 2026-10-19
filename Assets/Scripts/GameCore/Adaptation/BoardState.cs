@@ -14,6 +14,7 @@ namespace BioAdaptStation.Domain
         public int ShiftCount;
         public SessionStatus Status;
         public string FailureReason = "";
+        public SessionFailure Failure;
         readonly PieceState[] cells;
         int nextId = 1;
         int nextFamily = 1;

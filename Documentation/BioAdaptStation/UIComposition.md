@@ -12,17 +12,19 @@
 | `UI/HUD/Station HUD.prefab` | 左侧仪表、百分比、行动次数、电视序列 |
 | `UI/HUD/Station Toolbar.prefab` | 设置、暂停、问号和重开按钮 |
 | `UI/HUD/Influx Preview.prefab` | 五行预告与剩余步数；嵌套在工具栏中 |
-| `UI/Home/Home Screen.prefab` | 首页背景、标题、闪烁提示及开始区域 |
+| `UI/Home/Home Screen.prefab` | 首页背景、新标题、闪烁提示和新工作/继续/退出菜单 |
 | `UI/Settings/Settings Screen.prefab` | 设置窗口 |
 | `UI/Pause/Pause Screen.prefab` | 暂停窗口 |
-| `UI/Tutorial/Tutorial Screen.prefab` | 教学窗口、分页与示例 |
-| `UI/Results/Result Screen.prefab` | 结算图形及下一关或重开按钮 |
+| `UI/Tutorial/Tutorial Screen.prefab` | 八张完整教程图及翻页、关闭 |
+| `UI/Results/Result Screen.prefab` | 结算图形及下一关、CG 或重开按钮 |
+| `UI/Story/Opening Story.prefab` | 三张开场剧情与翻页 |
+| `UI/Story/Ending Screen.prefab` | 通关 CG 与回首页 |
 
 `Organism.prefab` 继续独立复用。以上为实际连接的嵌套 prefab；主入口没有另存一份内联 UI 图形。
 
 ## 连接
 
-`StationPresentationBinding` 在会话组件启用前注入 `GameController` 和 `StationScreenFlow`，负责棋盘输入、外框动效、待机动效、电视与教学的上下文连接。独立页面资产不保存指向主入口的控制器引用，避免循环依赖。单独接入教学页面时，先调用 `StationTutorial.Bind(game, flow)`，再激活页面。
+`StationPresentationBinding` 在会话组件启用前注入 `GameController`，负责棋盘输入、外框动效、待机动效与电视的上下文连接。独立教学和剧情页面只发出完成事件，由 `StationScreenFlow` 订阅，不保存指向主入口的控制器引用。
 
 窗口的 `StationWindowActions` 只保存内部按钮和操作类型，并发出 `Requested` 事件；`StationScreenFlow` 负责订阅、响应与取消订阅。页面没有指向外部流程控制器的持久化 Button 回调。教程下一页、上一页、结算与首页按钮沿用各自负责组件的运行时监听。
 
@@ -38,7 +40,7 @@ Canvas 使用 `Scale With Screen Size / Expand`，参考 1920×1080。背景与�
 - 首页开始提示直接锚定完整首页的右下角，右距 48、下距 24 个参考单位。
 - 模态遮罩拉伸到全屏，纸张与内容居中。
 
-界面层内部按 HUD、工具栏、胜败结算、首页及设置/暂停/教学窗口排列。结算作为 `Station Interface/Temporary Results` 的独立嵌套实例覆盖玩法与仪表；首页和主动打开的模态窗口保留更高层级。此层级修改同时写入组合 prefab 和 authoring，后续生成保持同样顺序。
+界面层内部按 HUD、工具栏、胜败结算、首页、设置/暂停/教学窗口、开场与通关剧情排列。结算作为 `Station Interface/Temporary Results` 的独立嵌套实例覆盖玩法与仪表；首页和主动打开的模态窗口保留更高层级。此层级修改同时写入组合 prefab 和 authoring，后续生成保持同样顺序。
 
 `Bio Adapt Station/Update UI Composition` 在 Edit Mode 更新布局与嵌套资产。此菜单会按照 authoring 配置重新布置界面；日常手工微调直接保存对应 prefab。重复执行时重用同一路径与 GUID，并保留嵌套连接。`Build Board Module` 是完整重建入口，已有手工布局时不要随意执行。
 
@@ -53,3 +55,7 @@ Canvas 使用 `Scale With Screen Size / Expand`，参考 1920×1080。背景与�
 Windows Release 构建任务 `2ffc98790a32` 成功，0 错误、C# 编译 0 警告，1 条既有 Pipeline 发行版自动化未启用提示。更新后的试玩包已启动检查 15 秒并由验收任务关闭；独立 Player 验证范围是打包与启动，完整交互来自 Editor Play Mode 和键鼠烟测。主模块 GUID 保留，11 个独立资源无缺失脚本或 Graphic 渲染组件。汇总和当前源码哈希见 [ui-composition-validation.json](Evidence/ui-composition-validation.json)。
 
 上述结果为此前拆分验收记录。之后的胜败结算层级与动画期间选框输入修改，依用户要求不运行验证、不重新打包；当前源文件交由用户验收与构建。
+
+10 月 19 日增加两个独立剧情页面，总数为 13 个。本轮仅执行素材导入和 prefab 写入，未运行验收、测试或构建；最新流程、资源规范和步数接口见 [OctoberArtworkUpdate.md](OctoberArtworkUpdate.md)。
+
+10 月 19 日后续已获用户授权完成编辑器内验收并修复翻页箭头、字幕遮挡问题；当前 67 张运行图片、13 个独立嵌套 prefab。具体运行证据、用例复测和边界见 [OctoberEditorAcceptance.md](OctoberEditorAcceptance.md)。本次未打包。

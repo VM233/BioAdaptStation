@@ -1,0 +1,92 @@
+{
+  "jobId": "d0ef30f75aac",
+  "mode": "PlayMode",
+  "status": "succeeded",
+  "startedAt": "2026-10-19T11:12:14.7867100Z",
+  "completedAt": "2026-10-19T11:12:54.2986702Z",
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "duration": 35.4639945
+  },
+  "tests": [
+    {
+      "name": "EarlyAndHeldKeysAreIgnoredAndFreshKeysAdvanceEachPage",
+      "fullName": "BioAdaptStation.Tests.OpeningStoryTimingTests.EarlyAndHeldKeysAreIgnoredAndFreshKeysAdvanceEachPage",
+      "status": "Passed",
+      "duration": 5.5520186
+    },
+    {
+      "name": "EndingRemainsManualAfterThreeSeconds",
+      "fullName": "BioAdaptStation.Tests.OpeningStoryTimingTests.EndingRemainsManualAfterThreeSeconds",
+      "status": "Passed",
+      "duration": 3.6497115
+    },
+    {
+      "name": "EveryPageAutomaticallyAdvancesAtThreeUnscaledSeconds",
+      "fullName": "BioAdaptStation.Tests.OpeningStoryTimingTests.EveryPageAutomaticallyAdvancesAtThreeUnscaledSeconds",
+      "status": "Passed",
+      "duration": 9.8484559
+    },
+    {
+      "name": "LastPageSkipDoesNotAlsoOpenThePauseMenu",
+      "fullName": "BioAdaptStation.Tests.OpeningStoryTimingTests.LastPageSkipDoesNotAlsoOpenThePauseMenu",
+      "status": "Passed",
+      "duration": 5.2637672
+    },
+    {
+      "name": "NewGameRestartsTheComicAndItsSkipLock",
+      "fullName": "BioAdaptStation.Tests.OpeningStoryTimingTests.NewGameRestartsTheComicAndItsSkipLock",
+      "status": "Passed",
+      "duration": 3.7222725
+    },
+    {
+      "name": "FinalVictoryOpensTheEndingThenReturnsHome",
+      "fullName": "BioAdaptStation.Tests.ResultFlowTests.FinalVictoryOpensTheEndingThenReturnsHome",
+      "status": "Passed",
+      "duration": 2.2232296
+    },
+    {
+      "name": "HomeBlocksTheBoardAndTheVisibleStartSurfaceEntersLevelOne",
+      "fullName": "BioAdaptStation.Tests.StationInterfaceTests.HomeBlocksTheBoardAndTheVisibleStartSurfaceEntersLevelOne",
+      "status": "Passed",
+      "duration": 5.1303806
+    }
+  ],
+  "project": "D:\\UnityProjects\\BioAdaptStation",
+  "scope": "Opening comic per-page timing, real Main scene and Input System; no Player build",
+  "timing": {
+    "skipUnlockedSeconds": 1.5,
+    "automaticAdvanceSeconds": 3,
+    "clock": "unscaled",
+    "heldKeysBuffered": false
+  },
+  "files": {
+    "Assets/Scripts/UI/Interface/StationIllustrationSequence.cs": "20f0b00e71e6c6d0cb6bcbbfae1c6e39673db31f2f7e3e37dd2d9b1182599b2f",
+    "Assets/Scripts/UI/Interface/StationScreenFlow.cs": "a1be68271c6382333696a7342bbb87a238456de890b25c9fde3f21e74fa77b21",
+    "Assets/Scripts/Editor/Board/StationArtworkScreensAuthoring.cs": "9f5d3c28f84db3db8c892e5c14aa2cc5208a8d295699b0b084a5f1d7c00a5076",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "510b825e9f547442947e427bfc7c9eb3989163f0bb8d76385b3a92758c3176b4",
+    "Assets/GameResources/Prefabs/UI/Story/Opening Story.prefab": "e4e467970abf2fa83ce39f5ef98fad50135c19a594734949e4a805264f6c0e2b",
+    "Assets/GameResources/Prefabs/UI/Story/Ending Screen.prefab": "b597f4fb57fcacb12034d8654c3c34609b58d0be393822b0a1213d8a5c2cddee",
+    "Assets/Scripts/Tests/PlayMode/OpeningStoryTimingTests.cs": "659782d9f9f5733cf985c3a30cd756eaa5563d6754f0e6b0142cbb5307bcfc15",
+    "Assets/Scripts/Tests/PlayMode/StationInterfaceTests.cs": "ac18abfb688a453f66b8a872f3b12c36ddc9f62d4671a8ecfa3d66e2f417d029"
+  },
+  "editorAfter": {
+    "isIdle": true,
+    "isPlaying": false,
+    "isPaused": false,
+    "isCompiling": false,
+    "isUpdating": false,
+    "isChangingPlayMode": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "activeScene": "Main",
+    "activeScenePath": "Assets/Scenes/Main.unity",
+    "sceneDirty": false,
+    "unityVersion": "2022.3.62f3",
+    "platform": "StandaloneWindows64",
+    "projectPath": "D:\\UnityProjects\\BioAdaptStation",
+    "ok": true
+  }
+}

@@ -9,13 +9,15 @@ namespace BioAdaptStation.Domain
         public string Title { get; }
         public string Intro { get; }
         public bool HasInflux { get; }
+        public int MoveLimit { get; }
         readonly bool[] active;
         readonly PieceKind[] pieces;
 
-        public LevelDefinition(int number, string title, string intro, string[] mask, string[] board, bool influx)
+        public LevelDefinition(int number, string title, string intro, string[] mask, string[] board, bool influx, int moveLimit = 0)
         {
             if (mask == null || board == null || mask.Length < 3 || mask.Length != board.Length) throw new ArgumentException("Invalid board dimensions.");
-            Number = number; Size = mask.Length; Title = title; Intro = intro; HasInflux = influx;
+            if (moveLimit < 0) throw new ArgumentOutOfRangeException(nameof(moveLimit));
+            Number = number; Size = mask.Length; Title = title; Intro = intro; HasInflux = influx; MoveLimit = moveLimit;
             active = new bool[Size * Size]; pieces = new PieceKind[active.Length];
             int count = 0;
             for (int row = 0; row < Size; row++)

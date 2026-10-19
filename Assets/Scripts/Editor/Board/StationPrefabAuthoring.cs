@@ -41,18 +41,15 @@ namespace BioAdaptStation.Editor
         public static void Compose(GameObject module)
         {
             var game = module.GetComponent<GameController>();
-            var flow = module.GetComponent<StationScreenFlow>();
-            var tutorial = module.GetComponentInChildren<StationTutorial>(true);
             var broadcasts = module.GetComponentsInChildren<SpriteSequencePlayer>(true);
             var input = module.GetComponentInChildren<BoardInput>(true);
             var ambient = module.GetComponentInChildren<BoardAmbientMotion>(true);
             var frame = module.GetComponentInChildren<BoardFrameMotion>(true);
-            tutorial.Bind(null, null);
             foreach (var broadcast in broadcasts) broadcast.Bind(null);
             input.Configure(null); ambient.Configure(null); frame.Configure(null, frame.GetComponent<OrganicGraphic>());
             var binding = module.GetComponent<StationPresentationBinding>();
             if (binding == null) binding = module.AddComponent<StationPresentationBinding>();
-            binding.Configure(game, flow, tutorial, broadcasts, input, ambient, frame);
+            binding.Configure(game, broadcasts, input, ambient, frame);
 
             var canvas = module.GetComponentInChildren<Canvas>(true).transform;
             Save(canvas.Find("Station Backdrop"), "Environment/Station Backdrop");
@@ -66,6 +63,8 @@ namespace BioAdaptStation.Editor
             Save(ui.Find("Settings Screen"), "UI/Settings/Settings Screen");
             Save(ui.Find("Pause Screen"), "UI/Pause/Pause Screen");
             Save(ui.Find("Tutorial Screen"), "UI/Tutorial/Tutorial Screen");
+            Save(ui.Find("Opening Story"), "UI/Story/Opening Story");
+            Save(ui.Find("Ending Screen"), "UI/Story/Ending Screen");
             Save(ui.Find("Temporary Results"), "UI/Results/Result Screen");
         }
 

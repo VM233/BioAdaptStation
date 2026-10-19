@@ -20,7 +20,7 @@ namespace BioAdaptStation.Editor
 
         const string PrefabsRoot = "Assets/GameResources/Prefabs/UI/Board";
         [Serializable] sealed class Source { public SourceLevel[] levels; }
-        [Serializable] sealed class SourceLevel { public int number; public int size; public string title; public string intro; public bool influx; public string[] mask; public string[] board; }
+        [Serializable] sealed class SourceLevel { public int number; public int size; public int moveLimit; public string title; public string intro; public bool influx; public string[] mask; public string[] board; }
 
         [MenuItem("Bio Adapt Station/Build Board Module")]
         public static void Build()
@@ -32,7 +32,7 @@ namespace BioAdaptStation.Editor
             for (int index = 0; index < levels.Length; index++)
             {
                 var data = source.levels[index]; var level = Asset<LevelAsset>(LevelsRoot + "/Level " + data.number.ToString("00") + ".asset");
-                level.Configure(data.number, data.title, data.intro, data.mask, data.board, data.influx); EditorUtility.SetDirty(level); levels[index] = level;
+                level.Configure(data.number, data.title, data.intro, data.mask, data.board, data.influx, data.moveLimit); EditorUtility.SetDirty(level); levels[index] = level;
             }
             var catalog = Asset<LevelCatalog>(LevelsRoot + "/Level Catalog.asset"); catalog.Configure(levels); EditorUtility.SetDirty(catalog);
             var surface = Material(MaterialsRoot + "/Chalk Surface.mat", "BioAdaptStation/Chalk Surface");

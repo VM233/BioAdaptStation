@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using BioAdaptStation.Content;
 using BioAdaptStation.Domain;
 using BioAdaptStation.Presentation;
@@ -22,6 +23,13 @@ namespace BioAdaptStation.Runtime
         bool turnCompletionReported;
         bool levelResultReported;
         int generation;
+        readonly List<SwapCommand> acceptedSwaps = new List<SwapCommand>();
+        public IReadOnlyList<SwapCommand> AcceptedSwaps => acceptedSwaps.AsReadOnly();
+        public int SessionSeed { get; private set; }
+        public SessionSnapshot CommittedSnapshot => session?.Snapshot;
+        int inputSuppressedFrame = -1;
+        public bool IsInputSuppressed => Time.frameCount == inputSuppressedFrame;
+        public void SuppressInputForCurrentFrame() { inputSuppressedFrame = Time.frameCount; }
         public SessionSnapshot Snapshot { get; private set; }
         public int LevelCount => catalog == null ? 0 : catalog.Count;
         public RuleSettings Rules => catalog.CreateRules();
@@ -69,16 +77,33 @@ namespace BioAdaptStation.Runtime
         {
             if (!isActiveAndEnabled) return;
             var definition = catalog.GetLevel(number).CreateDefinition(); var rules = catalog.CreateRules();
+            int seed = randomSeed + number * 1009;
+            InstallSession(new AdaptationSession(definition, rules, seed), seed, null);
+        }
+        public void RestoreLevel(int number, int seed, IReadOnlyList<SwapCommand> commands)
+        {
+            if (!isActiveAndEnabled) throw new InvalidOperationException("The game is inactive.");
+            var history = commands == null ? new List<SwapCommand>() : new List<SwapCommand>(commands);
+            var restored = new AdaptationSession(catalog.GetLevel(number).CreateDefinition(), catalog.CreateRules(), seed);
+            foreach (var command in history)
+                if (!restored.Swap(command.From, command.To).Accepted) throw new ArgumentException("The saved run contains an invalid exchange.", nameof(commands));
+            InstallSession(restored, seed, history);
+        }
+        void InstallSession(AdaptationSession next, int seed, IReadOnlyList<SwapCommand> commands)
+        {
             generation++; if (playback != null) StopCoroutine(playback); playback = null; interruptedTurn = null; activeTurn = null;
             turnCompletionReported = false; levelResultReported = false;
             int version = generation;
-            session = new AdaptationSession(definition, rules, randomSeed + number * 1009); IsBusy = false;
+            session = next; SessionSeed = seed; IsBusy = false;
+            acceptedSwaps.Clear(); if (commands != null) acceptedSwaps.AddRange(commands);
             if (IsPaused) { IsPaused = false; PauseChanged?.Invoke(false); }
             if (version != generation || !isActiveAndEnabled) return;
             Snapshot = session.Snapshot; Selection = FindSelection(); SelectionDirection = Direction.Right; EnsureDirection();
             boardView.SetPaused(false); boardView.ClearEffects(); boardView.Show(Snapshot, true); UpdateSelection(true);
             if (version != generation || !isActiveAndEnabled) return;
             SnapshotChanged?.Invoke(Snapshot);
+            if (version != generation || !isActiveAndEnabled || Snapshot.Status == SessionStatus.Playing) return;
+            boardView.ShowResult(Snapshot.Status); levelResultReported = true; LevelEnded?.Invoke(Snapshot);
         }
         public void RestartLevel() { if (Snapshot != null) StartLevel(Snapshot.LevelNumber); }
         public bool NextLevel()
@@ -128,6 +153,7 @@ namespace BioAdaptStation.Runtime
             if (IsPaused) return Reject(SwapRejection.Paused);
             var resolution = session.Swap(from, to);
             if (!resolution.Accepted) return Reject(resolution.Rejection);
+            acceptedSwaps.Add(new SwapCommand(from, to));
             Selection = from;
             for (int direction = 0; direction < 4; direction++) if (from.Neighbor((Direction)direction) == to) SelectionDirection = (Direction)direction;
             int version = generation;

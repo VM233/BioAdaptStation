@@ -23,7 +23,8 @@ namespace BioAdaptStation.Tests
         public IEnumerator Setup()
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
-            game = Object.FindObjectOfType<GameController>(); screens = game.GetComponent<StationScreenFlow>();
+            game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign"); screens = game.GetComponent<StationScreenFlow>();
             game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
         }
 
@@ -41,6 +42,13 @@ namespace BioAdaptStation.Tests
             Assert.That(screens.IsHomeVisible, Is.True); Assert.That(game.IsPaused, Is.True);
             Assert.That(game.TrySwap(new CellPosition(0, 0), new CellPosition(0, 1)), Is.False);
             Click("Home Screen/Start Game"); yield return null;
+            Assert.That(screens.IsHomeVisible, Is.True);
+            Assert.That(game.GetComponentInChildren<StationHomeMenu>().IsMenuVisible, Is.True);
+            Click("Home Screen/Home Composition/Work Menu/New Work");
+            Assert.That(screens.IsCinematicVisible, Is.True);
+            var opening = game.GetComponentInChildren<StationIllustrationSequence>();
+            for (int i = 0; i < 3; i++) { yield return new WaitForSecondsRealtime(1.55f); opening.Advance(); }
+            yield return null;
             Assert.That(screens.IsHomeVisible, Is.False); Assert.That(game.IsPaused, Is.False);
             Assert.That(game.Snapshot.LevelNumber, Is.EqualTo(1)); Assert.That(game.Snapshot.Moves, Is.Zero);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.Null);
@@ -49,7 +57,7 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator SettingsAndTutorialRestoreThePauseStateTheyTemporarilyOwn()
         {
-            screens.StartGame(); Click("Toolbar/Settings"); yield return null;
+            screens.StartGame(false); Click("Toolbar/Settings"); yield return null;
             Assert.That(screens.IsSettingsVisible, Is.True); Assert.That(game.IsPaused, Is.True);
             Click("Settings Screen/Panel/Close Settings"); yield return null;
             Assert.That(game.IsPaused, Is.False);
@@ -68,13 +76,15 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator AllTutorialPagesAreReachableAndTheLastActionReturnsToTheBoard()
         {
-            screens.StartGame(); Click("Toolbar/Tutorial"); yield return new WaitForSecondsRealtime(.3f);
+            screens.StartGame(false); Click("Toolbar/Tutorial"); yield return new WaitForSecondsRealtime(.3f);
             var tutorial = game.GetComponentInChildren<StationTutorial>(true);
             Assert.That(tutorial.PageIndex, Is.Zero);
+            var order = new[] { TutorialTopic.Movement, TutorialTopic.Exchange, TutorialTopic.Adaptation, TutorialTopic.Mission,
+                TutorialTopic.Squid, TutorialTopic.Family, TutorialTopic.Spore, TutorialTopic.Influx };
             for (int i = 0; i < tutorial.PageCount - 1; i++)
             {
                 Click("Tutorial Screen/Panel/Next Page"); yield return null;
-                Assert.That(tutorial.PageIndex, Is.EqualTo(i + 1)); Assert.That(game.IsPaused, Is.True);
+                Assert.That(tutorial.CurrentTopic, Is.EqualTo(order[i + 1])); Assert.That(game.IsPaused, Is.True);
             }
             Click("Tutorial Screen/Panel/Next Page"); yield return null;
             Assert.That(screens.IsTutorialVisible, Is.False); Assert.That(game.IsPaused, Is.False);
@@ -84,7 +94,7 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator DisablingTheScreenFlowHidesItsScreensAndRestoresThemWithPause()
         {
-            screens.StartGame(); screens.TogglePause(); yield return null;
+            screens.StartGame(false); screens.TogglePause(); yield return null;
             var root = game.GetComponentInChildren<Canvas>().transform.Find("Station Interface").gameObject;
             Assert.That(root.activeInHierarchy, Is.True); Assert.That(game.IsPaused, Is.True);
             screens.enabled = false; yield return null;
@@ -97,7 +107,7 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator InfluxPreviewShowsFiveRowsAndRefreshesAfterAColumnShift()
         {
-            screens.StartGame(); game.StartLevel(7); yield return null;
+            screens.StartGame(false); game.StartLevel(7); yield return null;
             var preview = game.GetComponent<StationInfluxPreview>();
             Assert.That(preview.VisiblePassengerCount, Is.EqualTo(40));
             for (int i = 0; i < 4; i++) { Assert.That(game.TrySwap(new CellPosition(0, 2), new CellPosition(0, 3)), Is.True); yield return Settled(); }
@@ -115,7 +125,7 @@ namespace BioAdaptStation.Tests
             var audio = game.GetComponent<BoardAudioFeedback>(); float original = audio.Volume;
             try
             {
-                screens.StartGame(); screens.OpenSettings(); yield return null;
+                screens.StartGame(false); screens.OpenSettings(); yield return null;
                 game.GetComponent<StationSettings>().VolumeSlider.value = .37f;
                 Assert.That(audio.Volume, Is.EqualTo(.37f).Within(.001f));
                 Assert.That(PlayerPrefs.GetFloat(StationSettings.VolumeKey), Is.EqualTo(.37f).Within(.001f));
@@ -133,20 +143,20 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator RestartAndHomeButtonsCancelAnActiveTurnAndResetTheNextSession()
         {
-            screens.StartGame(); game.TrySwap(new CellPosition(0, 0), new CellPosition(0, 1));
+            screens.StartGame(false); game.TrySwap(new CellPosition(0, 0), new CellPosition(0, 1));
             screens.TogglePause(); yield return new WaitForSecondsRealtime(.2f);
             Click("Pause Screen/Panel/Restart Level"); yield return null;
             Assert.That(game.IsBusy, Is.False); Assert.That(game.IsPaused, Is.False); Assert.That(game.Snapshot.Moves, Is.Zero);
             screens.TogglePause(); yield return new WaitForSecondsRealtime(.3f); Click("Pause Screen/Panel/Return Home"); yield return null;
             Assert.That(screens.IsHomeVisible, Is.True); Assert.That(game.IsPaused, Is.True);
-            Click("Home Screen/Start Game"); yield return null;
+            Click("Home Screen/Home Composition/Work Menu/Resume Work"); yield return null;
             Assert.That(game.Snapshot.LevelNumber, Is.EqualTo(1)); Assert.That(game.IsPaused, Is.False);
         }
 
         [UnityTest]
         public IEnumerator FamilyExpressionsFollowSeparationAndReunionAndBroadcastFreezesWithPause()
         {
-            screens.StartGame();
+            screens.StartGame(false);
             var level = ScriptableObject.CreateInstance<LevelAsset>(); var catalog = ScriptableObject.CreateInstance<LevelCatalog>();
             fixtures.Add(level); fixtures.Add(catalog);
             level.Configure(1, "", "", new[] { "111", "111", "111" }, new[] { "P C S", "S T S", "T S T" }, false);

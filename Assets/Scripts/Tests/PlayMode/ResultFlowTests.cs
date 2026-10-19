@@ -26,9 +26,10 @@ namespace BioAdaptStation.Tests
         public IEnumerator Setup()
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
-            game = Object.FindObjectOfType<GameController>(); panel = game.GetComponent<TemporaryResultPanel>();
+            game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign"); panel = game.GetComponent<TemporaryResultPanel>();
             game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
-            game.GetComponent<StationScreenFlow>().StartGame();
+            game.GetComponent<StationScreenFlow>().StartGame(false);
             Assert.That(panel, Is.Not.Null); Assert.That(panel.IsVisible, Is.False);
         }
 
@@ -65,11 +66,15 @@ namespace BioAdaptStation.Tests
         }
 
         [UnityTest]
-        public IEnumerator FinalVictoryOffersRestart()
+        public IEnumerator FinalVictoryOpensTheEndingThenReturnsHome()
         {
             ConfigureWinningLevels(); game.StartLevel(2); yield return Win(); yield return new WaitForSecondsRealtime(.4f);
             Assert.That(game.NextLevel(), Is.False); Assert.That(panel.IsVisible, Is.True); ClickResult(); yield return null;
-            Assert.That(game.Snapshot.LevelNumber, Is.EqualTo(2)); Assert.That(game.Snapshot.Moves, Is.Zero); Assert.That(game.Snapshot.Status, Is.EqualTo(SessionStatus.Playing));
+            Assert.That(game.GetComponent<StationScreenFlow>().IsCinematicVisible, Is.True);
+            Assert.That(game.IsPaused, Is.True);
+            yield return new WaitForSecondsRealtime(.36f);
+            game.GetComponentInChildren<StationIllustrationSequence>().Advance();
+            Assert.That(game.GetComponent<StationScreenFlow>().IsHomeVisible, Is.True);
         }
 
         [UnityTest]

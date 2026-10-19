@@ -12,6 +12,9 @@ namespace BioAdaptStation.Domain
         public int Size { get; }
         public int ChildGraceSteps { get; }
         public int Moves { get; }
+        public int MoveLimit => level.MoveLimit;
+        public bool HasMoveLimit => MoveLimit > 0;
+        public int MovesRemaining => HasMoveLimit ? Math.Max(0, MoveLimit - Moves) : int.MaxValue;
         public int ShiftCount { get; }
         public int StepsToInflux { get; }
         public int PassengerCount { get; }
@@ -20,6 +23,7 @@ namespace BioAdaptStation.Domain
         public bool HasInflux { get; }
         public SessionStatus Status { get; }
         public string FailureReason { get; }
+        public SessionFailure Failure { get; }
         public IReadOnlyList<IReadOnlyList<PieceSnapshot>> WaitingRows { get; }
         readonly PieceSnapshot[] cells;
         readonly LevelDefinition level;
@@ -29,7 +33,7 @@ namespace BioAdaptStation.Domain
             level = state.Level; Size = level.Size; LevelNumber = level.Number; Moves = state.Moves; ShiftCount = state.ShiftCount;
             LevelTitle = level.Title; LevelIntro = level.Intro; ChildGraceSteps = state.Rules.ChildGraceSteps;
             HasInflux = level.HasInflux; StepsToInflux = HasInflux ? state.Rules.InfluxInterval - Moves % state.Rules.InfluxInterval : 0;
-            Status = state.Status; FailureReason = state.FailureReason;
+            Status = state.Status; FailureReason = state.FailureReason; Failure = state.Failure;
             cells = new PieceSnapshot[Size * Size];
             int passengers = 0, adapted = 0;
             foreach (var position in state.Positions)

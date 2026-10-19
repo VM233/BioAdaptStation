@@ -837,31 +837,31 @@
     "visiblePixelsSha256": "5c36198d4dbde53c598caa73f966f841670517abdc82efae8619d1422af4e9cf"
   },
   {
-    "figmaNode": "1:256",
-    "name": "主人公",
+    "figmaNode": "23:351",
+    "name": "Defeat Characters",
     "path": "Assets/GameResources/Images/UI/Results/Defeat Characters.png",
     "canvas": [
-      1288,
-      1205
+      1350,
+      1165
     ],
     "sourceCanvas": [
-      3840,
-      2160
+      1350,
+      1165
     ],
     "sourceCropTopLeft": [
-      1298,
-      377,
-      1288,
-      1205
+      0,
+      0,
+      1350,
+      1165
     ],
     "alphaBounds": [
       0,
       0,
-      1288,
-      1205
+      1350,
+      1165
     ],
-    "sha256": "390b56d77c0c29139a452d47badaee448d93c7d08909801316ee51f6362dc0af",
-    "visiblePixelsSha256": "507aa6e81af40d35b2b4b3d4f49dab0487d249c76ba409b921e238132fbf3d38"
+    "sha256": "de6cb5fbd0104123e20e29be2905b62dd536b6cee5df59bde24008ca462c333e",
+    "visiblePixelsSha256": "f384e32213b1907b12bc6b3a0f52ff1bd700990f6001302a7fed30725bba45e7"
   },
   {
     "figmaNode": "1:187",
@@ -1269,57 +1269,587 @@
     "visiblePixelsSha256": "4b06dec2b95842cb67e651d156147259c09cd24a94e14582c8c7d19125d64470"
   },
   {
-    "figmaNode": "1:261",
-    "name": "主界面标题",
+    "figmaNode": "23:307",
+    "name": "Home Title",
     "path": "Assets/GameResources/Images/UI/Home/Home Title.png",
     "sourceCanvas": [
-      1600,
-      1600
+      1453,
+      540
     ],
     "sourceCropTopLeft": [
-      165,
-      570,
-      1270,
-      460
+      0,
+      0,
+      1453,
+      540
     ],
     "canvas": [
-      1270,
-      460
+      1453,
+      540
     ],
     "alphaBounds": [
       0,
       0,
-      1270,
-      460
+      1453,
+      540
     ],
-    "sha256": "466135c45f8dd7c6d318d913f1f765ce92cd19f2f15a729b65e48ff582de3066",
-    "visiblePixelsSha256": "5ef814814f4d743f96a2203985baae7f92f09c0377e26c955d08b477ba5a9373"
+    "sha256": "3b2e455d5b128afbfbd3be6a33fbf18437e052c765d85296db2ea2cf90b66430",
+    "visiblePixelsSha256": "c61a7d05c9841c1c2f151485ec46d9d8562df61d0ab9dd9e10521c30bf242aaa"
   },
   {
-    "figmaNode": "1:263",
-    "name": "新手教程UI",
-    "path": "Assets/GameResources/Images/UI/Tutorial/Tutorial Panel.png",
+    "figmaNode": "23:318",
+    "name": "Movement",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Movement.png",
+    "canvas": [
+      3840,
+      2160
+    ],
     "sourceCanvas": [
       3840,
       2130
     ],
     "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
       475,
       265,
-      2880,
-      1566
+      3355,
+      1831
     ],
+    "sha256": "da1fb241de762c71d14f75e958e972d446313469e4c5f8df1fe2911618866f74",
+    "visiblePixelsSha256": "f8a7408ac9b898b9281d04d3c769e0b21e5c8c052519c57435bed278ab265214",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:319",
+    "name": "Exchange",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Exchange.png",
     "canvas": [
-      2880,
-      1566
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2153
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "051c09905dc10e85587e7bef04a9dd6a1d0dbeb1ad72a306fdaa947b864a29c0",
+    "visiblePixelsSha256": "c248f4479028d879d2691a3d42e86a710e867707374e4c3bcbc9b5da1b694a53",
+    "placementTopLeft": [
+      0,
+      -23
+    ]
+  },
+  {
+    "figmaNode": "23:320",
+    "name": "Adaptation",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Adaptation.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "55b821776e0dab139c771f19b55e3e2d1158686c5d5322925970573b3d0d5336",
+    "visiblePixelsSha256": "43d74dea00b662ffb03b7c3bfedaeb7d1c10c8a2fa8e785b0246f32263b4e871",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:321",
+    "name": "Mission",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Mission.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "132706c1ed26661428d4ead76697420e2e297dabf4127de569b33f7c6514f2cf",
+    "visiblePixelsSha256": "4121a98cf6ded3ff3b74535e0eeab8f24e923ab75e4a70c78dc32c3c2ff889b5",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:322",
+    "name": "Squid",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Squid.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "84d2a223cd8fac4c9d90b242a19f47a4b3452bef68d292e3d639d4731eab102e",
+    "visiblePixelsSha256": "204c3dd5027f1268ec0ebd9de43f836b6cadfebd27509e51246316ff2440e925",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:323",
+    "name": "Family",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Family.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "b85f772b5200ccab619fc577faed1bd0f3cb9a87d6d80670dc2ed63f7c1dce23",
+    "visiblePixelsSha256": "0afab2a5acf63bc8563706be5583aedb11caae2d8edfba019d7e252c6a6ba3e8",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:324",
+    "name": "Spore",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Spore.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "fc512cd2f61d428fb289adf1c026cd5f36165730dd40325774028d6fbcaa4f96",
+    "visiblePixelsSha256": "5c1921e043796247d4f4fdd9364be596043606c17616dea32eeed43dd0c5d165",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:325",
+    "name": "Influx",
+    "path": "Assets/GameResources/Images/UI/Tutorial/Influx.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2130
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      475,
+      265,
+      3355,
+      1831
+    ],
+    "sha256": "ddf4ce8a6415b9a553486b1330c565eb50df8b39fa08e5543fbd15684a9d7a72",
+    "visiblePixelsSha256": "191f57fca8bb1fc784d8b344fb9404608fa1a8507b4520f611b95e580e271b33",
+    "placementTopLeft": [
+      0,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:327",
+    "name": "Arrival",
+    "path": "Assets/GameResources/Images/UI/Story/Arrival.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
     ],
     "alphaBounds": [
       0,
       0,
-      2880,
-      1566
+      3840,
+      2160
     ],
-    "sha256": "4325e5c425152294c7ded0c35ef652d91df091bbb95827b28ec04d22ca6827ae",
-    "visiblePixelsSha256": "f76d528662e7b7de8bb83d4c4f9e67af6015069af8ec7a9002803df83e307390"
+    "sha256": "3e4c81932f640945f1ff2600ef842028c35d06e2e1f058061334181b22df54b0",
+    "visiblePixelsSha256": "68d19b1cc67cb79fd3a85c76f0baf5bf5b6ed08aba1fd53408abe49dea111fe8"
+  },
+  {
+    "figmaNode": "23:328",
+    "name": "Factor",
+    "path": "Assets/GameResources/Images/UI/Story/Factor.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "sha256": "54f13e9e94b48987ce366e8a476459c5d2cbef5fca9d8ca0c9b1877330327472",
+    "visiblePixelsSha256": "bf16682f62ed2924a3b27c40b9087de4cbbd4b52d53bd3df50c1a6f6ce44c937"
+  },
+  {
+    "figmaNode": "23:329",
+    "name": "Operators",
+    "path": "Assets/GameResources/Images/UI/Story/Operators.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "sha256": "524cf2dd48ee1b4c7d875ce4823f7b91f04cede19233246382108a9b17dda17e",
+    "visiblePixelsSha256": "88d96f9832c6b8e00825fe937fe9c3eb4d5f64feb6ee09033710d7c3674140d4"
+  },
+  {
+    "figmaNode": "23:330",
+    "name": "Ending",
+    "path": "Assets/GameResources/Images/UI/Story/Ending.png",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "sourceCanvas": [
+      3840,
+      2160
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "sha256": "eaddf1d50066cc2ca77dce2d87612a97a247e249172f683d7098b3e8fb357ac2",
+    "visiblePixelsSha256": "479972091255048c696860d9ce12d9d0aee32a6611623b98b76278ffe9378603"
+  },
+  {
+    "figmaNode": "23:340",
+    "name": "New Game",
+    "path": "Assets/GameResources/Images/UI/Home/New Game.png",
+    "canvas": [
+      940,
+      400
+    ],
+    "sourceCanvas": [
+      940,
+      300
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      940,
+      400
+    ],
+    "alphaBounds": [
+      0,
+      50,
+      937,
+      348
+    ],
+    "sha256": "61977fbf286be74fd9c3d3289e7ae0cf24319bed3b19170545b963a32b3454f5",
+    "visiblePixelsSha256": "52916d8eb65738e4a3607f36d4573612fee71fbb0cc18c1cc195eaea215459e0",
+    "placementTopLeft": [
+      0,
+      50
+    ]
+  },
+  {
+    "figmaNode": "23:343",
+    "name": "Exit",
+    "path": "Assets/GameResources/Images/UI/Home/Exit.png",
+    "canvas": [
+      940,
+      400
+    ],
+    "sourceCanvas": [
+      937,
+      400
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      940,
+      400
+    ],
+    "alphaBounds": [
+      1,
+      0,
+      938,
+      400
+    ],
+    "sha256": "1d9ec83b2b41d798a929c2a1b7e66e0bb53167594f897814fd5be51f6fd7bc44",
+    "visiblePixelsSha256": "c0446c04ba9f2e1f5571f6a4950d9e9ed3bede0c6cabafa7d6da9abd3b66d706",
+    "placementTopLeft": [
+      1,
+      0
+    ]
+  },
+  {
+    "figmaNode": "23:346",
+    "name": "Resume",
+    "path": "Assets/GameResources/Images/UI/Home/Resume.png",
+    "canvas": [
+      940,
+      400
+    ],
+    "sourceCanvas": [
+      938,
+      359
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      940,
+      400
+    ],
+    "alphaBounds": [
+      1,
+      20,
+      936,
+      376
+    ],
+    "sha256": "0a5a244daff435eebcbf3bdbaf2d0d32122a3f68595d14d9eeee9f25afad3330",
+    "visiblePixelsSha256": "82e9f9c0290089b7a7e61b5c555c56f6b8ac168d75cc43a2540fb498147b485a",
+    "placementTopLeft": [
+      1,
+      20
+    ]
+  },
+  {
+    "figmaNode": "23:352",
+    "name": "Move Limit Failure",
+    "path": "Assets/GameResources/Images/UI/Results/Move Limit Failure.png",
+    "canvas": [
+      792,
+      429
+    ],
+    "sourceCanvas": [
+      792,
+      429
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      792,
+      429
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      792,
+      429
+    ],
+    "sha256": "80e73d8cdd49fd5bbef92edefe1b8fab33cc07dcaa92df2e165e8be3a4426947",
+    "visiblePixelsSha256": "701130f2648f26940e6f2ae5ac29fb724bf3dc6f2a97a85ae29ab9bef3051760"
+  },
+  {
+    "figmaNode": "23:363",
+    "name": "Child Lost Failure",
+    "path": "Assets/GameResources/Images/UI/Results/Child Lost Failure.png",
+    "canvas": [
+      792,
+      429
+    ],
+    "sourceCanvas": [
+      792,
+      429
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      792,
+      429
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      792,
+      429
+    ],
+    "sha256": "18a8d0dc2a2e28cb6bb095d451a028d20208738858cb9e29829f3b28a980cf62",
+    "visiblePixelsSha256": "ddce5adfba1bb8d71309bf60734dc32280cebfa14445fd05c2ec55ed1333f002"
+  },
+  {
+    "figmaNode": "23:331",
+    "name": "Previous Page",
+    "path": "Assets/GameResources/Images/UI/Icons/Previous Page.png",
+    "canvas": [
+      154,
+      148
+    ],
+    "sourceCanvas": [
+      154,
+      148
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      154,
+      148
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      154,
+      148
+    ],
+    "sha256": "cc503ea8cf0dac6d658a5dac7cbbed2ed10a17e71f804c08c72cea093cde77d6",
+    "visiblePixelsSha256": "c4d1b0499809c547908322957dd654b99d6915e6bd32ae015184d6c9ead96d6b"
+  },
+  {
+    "figmaNode": "23:305",
+    "name": "Application Icon",
+    "path": "Assets/GameResources/Images/UI/Home/Application Icon.png",
+    "canvas": [
+      1000,
+      1000
+    ],
+    "sourceCanvas": [
+      1000,
+      1000
+    ],
+    "sourceCropTopLeft": [
+      0,
+      0,
+      1000,
+      1000
+    ],
+    "alphaBounds": [
+      0,
+      0,
+      1000,
+      1000
+    ],
+    "sha256": "7d715c189076b9c5e6f77f35c572cbb21e837b0fd5b01520640321f5c0a2f524",
+    "visiblePixelsSha256": "38e2a623be8c7692ff725ee05066b36ce5f3755263e0d6470d88a0a0f00dc56d"
   }
 ]

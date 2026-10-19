@@ -35,7 +35,7 @@ def main():
             assert actual["canvas"] == [512, 512], entry["path"]
     files = {path.relative_to(ROOT).as_posix() for path in (ROOT / "Assets/GameResources/Images").rglob("*.png")}
     assert files == {entry["path"] for entry in entries}, "Untracked or missing runtime artwork"
-    assert len(entries) == 49
+    assert len(entries) == 67
     print(json.dumps({"success": True, "runtimeImages": len(entries), "uniqueVisibleImages": len(seen), "unifiedPassengerCanvases": 15}, indent=2))
 
 

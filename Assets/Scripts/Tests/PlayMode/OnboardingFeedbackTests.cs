@@ -22,7 +22,8 @@ namespace BioAdaptStation.Tests
         public IEnumerator Setup()
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
-            game = Object.FindObjectOfType<GameController>(); screens = game.GetComponent<StationScreenFlow>();
+            game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign"); screens = game.GetComponent<StationScreenFlow>();
             guide = game.GetComponentInChildren<StationTutorial>(true);
         }
         [UnityTearDown]
@@ -32,12 +33,13 @@ namespace BioAdaptStation.Tests
         public IEnumerator CampaignEntryShowsOnlyItsOwnGuideAndBlocksTheBoardUntilDismissed()
         {
             Assert.That(screens.IsHomeVisible, Is.True); Assert.That(screens.IsTutorialVisible, Is.False);
-            screens.StartGame();
+            screens.StartGame(false);
             Assert.That(screens.IsTutorialVisible, Is.True); Assert.That(game.IsPaused, Is.True);
-            Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Movement)); Assert.That(guide.PageCount, Is.EqualTo(3));
+            Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Movement)); Assert.That(guide.PageCount, Is.EqualTo(4));
             yield return new WaitForSecondsRealtime(.4f); AcceptanceCapture.Save("intro-basics");
             guide.NextPage(); Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Exchange));
             guide.NextPage(); Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Adaptation)); guide.NextPage();
+            Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Mission)); guide.NextPage();
             Assert.That(game.IsPaused, Is.False); Assert.That(game.Snapshot.Moves, Is.Zero);
             var levels = new[] { 2, 3, 5, 7 };
             var topics = new[] { TutorialTopic.Squid, TutorialTopic.Family, TutorialTopic.Spore, TutorialTopic.Influx };
@@ -52,15 +54,15 @@ namespace BioAdaptStation.Tests
                 game.RestartLevel(); yield return null; Assert.That(screens.IsTutorialVisible, Is.False);
             }
             foreach (int level in new[] { 4, 6, 8, 9 }) { game.StartLevel(level); yield return null; Assert.That(screens.IsTutorialVisible, Is.False); }
-            screens.OpenTutorial(); Assert.That(guide.PageCount, Is.EqualTo(7)); Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Movement));
-            screens.CloseModal(); screens.ShowHome(); screens.StartGame();
+            screens.OpenTutorial(); Assert.That(guide.PageCount, Is.EqualTo(8)); Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Movement));
+            screens.CloseModal(); screens.ShowHome(); screens.StartGame(false);
             Assert.That(screens.IsTutorialVisible, Is.True); Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Movement));
         }
 
         [UnityTest]
         public IEnumerator DeferredGuideWaitsForSettingsAndSurvivesModuleDisable()
         {
-            screens.StartGame(); Dismiss(); screens.OpenSettings(); game.StartLevel(2); yield return null;
+            screens.StartGame(false); Dismiss(); screens.OpenSettings(); game.StartLevel(2); yield return null;
             Assert.That(screens.IsSettingsVisible, Is.True); Assert.That(screens.IsTutorialVisible, Is.False);
             screens.CloseModal(); yield return null;
             Assert.That(guide.CurrentTopic, Is.EqualTo(TutorialTopic.Squid)); Assert.That(game.IsPaused, Is.True);
@@ -72,7 +74,7 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator ReentrantLevelSwitchCannotShowThePreviousLevelsGuide()
         {
-            screens.StartGame(); Dismiss(); var onboarding = game.GetComponent<StationOnboarding>(); onboarding.enabled = false;
+            screens.StartGame(false); Dismiss(); var onboarding = game.GetComponent<StationOnboarding>(); onboarding.enabled = false;
             System.Action<SessionSnapshot> switchLevel = snapshot => { if (snapshot.LevelNumber == 2) game.StartLevel(3); };
             game.SnapshotChanged += switchLevel;
             try
@@ -98,7 +100,7 @@ namespace BioAdaptStation.Tests
                 yield return null;
             }
             Assert.That(game.IsPaused, Is.True); Assert.That(maximum - minimum, Is.GreaterThan(.65f));
-            screens.StartGame(); Dismiss(); var player = game.GetComponentInChildren<SpriteSequencePlayer>();
+            screens.StartGame(false); Dismiss(); var player = game.GetComponentInChildren<SpriteSequencePlayer>();
             Assert.That(player.FramesPerSecond, Is.EqualTo(24));
             int changes = 0, frame = player.FrameIndex; end = Time.realtimeSinceStartup + .55f;
             while (Time.realtimeSinceStartup < end) { yield return null; if (player.FrameIndex != frame) changes++; frame = player.FrameIndex; }
@@ -109,7 +111,7 @@ namespace BioAdaptStation.Tests
         [UnityTest]
         public IEnumerator ButtonsCompressImmediatelyAndReboundIncludingTextAndResultButtons()
         {
-            screens.StartGame(); Dismiss();
+            screens.StartGame(false); Dismiss();
             foreach (var button in game.GetComponentsInChildren<Button>(true))
             {
                 Assert.That(button.GetComponent<ElasticButtonFeedback>(), Is.Not.Null, button.name);

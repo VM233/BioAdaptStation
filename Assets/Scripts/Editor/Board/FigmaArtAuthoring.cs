@@ -54,9 +54,19 @@ namespace BioAdaptStation.Editor
             Debug.Log("BIOADAPT_FIGMA_ART_APPLIED");
         }
 
-        static void ImportTextures()
+        [MenuItem("Bio Adapt Station/Apply Updated Screen Artwork")]
+        public static void ApplyScreenArtwork()
         {
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Images }))
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Apply artwork in Edit Mode.");
+            ImportTextures(Images + "/UI");
+            var icon = Required<Texture2D>(Images + "/UI/Home/Application Icon.png");
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new[] { icon }, IconKind.Any);
+            StationPrefabAuthoring.UpdateComposition();
+        }
+
+        static void ImportTextures(string root = Images)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { root }))
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -241,8 +251,11 @@ namespace BioAdaptStation.Editor
             button.colors = colors;
             var artwork = card.GetComponent<ResultArtwork>();
             if (artwork == null) artwork = card.gameObject.AddComponent<ResultArtwork>();
+            var failure = Place("Failure Hint", card, "UI/Results/Move Limit Failure", new Rect(1040, 400, 792, 429));
+            failure.transform.SetAsLastSibling(); failure.gameObject.SetActive(false);
             artwork.Configure(backdrop, characters, celebration, icon, Sprite("UI/Results/Victory Paper"), Sprite("UI/Results/Defeat Backdrop"),
                 Sprite("UI/Results/Victory Characters"), Sprite("UI/Results/Defeat Characters"), Sprite("UI/Icons/Next Level"), Sprite("UI/Icons/Restart"));
+            artwork.ConfigureFailure(failure, Sprite("UI/Results/Move Limit Failure"), Sprite("UI/Results/Child Lost Failure"));
             var result = module.GetComponent<TemporaryResultPanel>();
             if (result == null) result = module.AddComponent<TemporaryResultPanel>();
             result.Configure(module.GetComponent<GameController>(), surface.gameObject, card, fade, artwork, button);

@@ -35,3 +35,4 @@ MonoBehaviour:
   - S T T S T F T T
   - S S T S T T T T
   influx: 0
+  moveLimit: 24

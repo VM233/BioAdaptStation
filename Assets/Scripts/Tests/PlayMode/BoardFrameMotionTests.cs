@@ -20,9 +20,10 @@ namespace BioAdaptStation.Tests
         public IEnumerator Setup()
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
-            game = Object.FindObjectOfType<GameController>(); motion = game.GetComponentInChildren<BoardFrameMotion>();
+            game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign"); motion = game.GetComponentInChildren<BoardFrameMotion>();
             game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
-            game.GetComponent<StationScreenFlow>().StartGame();
+            game.GetComponent<StationScreenFlow>().StartGame(false);
             Assert.That(motion, Is.Not.Null);
             game.GetComponentInChildren<BoardAmbientMotion>().enabled = false;
             board = (RectTransform)game.BoardView.transform; game.BoardView.Grid.gameObject.SetActive(false);

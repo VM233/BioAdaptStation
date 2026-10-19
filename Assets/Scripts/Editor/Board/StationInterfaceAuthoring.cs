@@ -12,8 +12,8 @@ namespace BioAdaptStation.Editor
 {
     public static class StationInterfaceAuthoring
     {
-        static readonly Color Ink = new Color(.04f, .07f, .09f);
-        static readonly Color Lime = new Color(.72f, 1, .3f);
+        internal static readonly Color Ink = new Color(.04f, .07f, .09f);
+        internal static readonly Color Lime = new Color(.72f, 1, .3f);
         const string Images = "Assets/GameResources/Images/";
 
         public static void Configure(GameObject module)
@@ -46,28 +46,16 @@ namespace BioAdaptStation.Editor
             StationPrefabAuthoring.Relocate(layout, "Remaining Percentage", hudRoot);
             var battery = hudRoot.Find("Battery Artwork").GetComponent<Image>();
             battery.type = Image.Type.Filled; battery.fillMethod = Image.FillMethod.Horizontal; battery.fillOrigin = 0; battery.fillAmount = 1;
-            var counter = Label("Move Counter", hudRoot, "00", 50, Lime, new Vector2(340, 80)); Position(counter.transform, new Vector2(370, 470));
+            var counter = Label("Move Counter", hudRoot, "行动步数：0/8", 35, Lime, new Vector2(340, 80)); Position(counter.transform, new Vector2(370, 470));
+            counter.resizeTextForBestFit = true; counter.resizeTextMinSize = 24; counter.resizeTextMaxSize = 35;
             var percentage = Label("Remaining Percentage", hudRoot, "100%", 30, Lime, new Vector2(104, 64));
             Position(percentage.transform, new Vector2(493, 251)); percentage.horizontalOverflow = HorizontalWrapMode.Overflow;
             hud.Configure(game, battery, counter, percentage);
 
             var flow = module.GetComponent<StationScreenFlow>(); if (flow == null) flow = module.AddComponent<StationScreenFlow>();
-            var home = Rect("Home Screen", root, Vector2.zero); Stretch(home);
-            var homeBackground = Picture("Home Background", home, "UI/Home/Home Background"); Stretch(homeBackground.rectTransform);
-            var cover = homeBackground.GetComponent<AspectRatioFitter>(); if (cover == null) cover = homeBackground.gameObject.AddComponent<AspectRatioFitter>();
-            cover.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; cover.aspectRatio = 16f / 9;
-            var start = Button("Start Game", home, Vector2.zero); Stretch((RectTransform)start.transform); start.GetComponent<Image>().color = Color.clear;
-            var homeLayout = Rect("Home Composition", home, new Vector2(1920, 1080));
-            var logo = Picture("Home Title", homeLayout, "UI/Home/Home Title");
-            logo.rectTransform.sizeDelta = new Vector2(1270, 460) * (2218.41577f / 1600 / 2);
-            var sourceCenter = new Vector2(4250 + (.977856755f + .20927523f) * 1109.207885f - 2792,
-                2605.26001f + (-.20927523f + .977856755f) * 1109.207885f - 2296.008545f) * .5f;
-            Position(logo.transform, sourceCenter); logo.transform.localRotation = Quaternion.Euler(0, 0, 12.079883f);
-            StationPrefabAuthoring.Relocate(homeLayout, "Start Prompt", home);
-            var prompt = Label("Start Prompt", home, "按任意键开始", 48, Color.white, new Vector2(470, 80));
-            prompt.rectTransform.anchorMin = prompt.rectTransform.anchorMax = prompt.rectTransform.pivot = new Vector2(1, 0);
-            prompt.rectTransform.anchoredPosition = new Vector2(-48, 24);
-            var pulse = prompt.GetComponent<HomePromptPulse>(); if (pulse == null) pulse = prompt.gameObject.AddComponent<HomePromptPulse>(); pulse.Configure(prompt);
+            var home = StationArtworkScreensAuthoring.Home(root, out var start, out var prompt, out var homeView, out var homeActions);
+            var progress = module.GetComponent<CampaignProgress>(); if (progress == null) progress = module.AddComponent<CampaignProgress>();
+            progress.Configure(game);
 
             var settings = Modal("Settings Screen", root, out var settingsPanel, new Vector2(920, 540));
             Paper(settingsPanel); LabelAt("Title", settingsPanel, "设置", 48, Ink, new Vector2(0, 185), new Vector2(600, 75));
@@ -87,44 +75,26 @@ namespace BioAdaptStation.Editor
                 TextButton("Return Home", pausePanel, "返回首页", new Vector2(0, -115), new Vector2(360, 68)) },
                 new[] { StationWindowCommand.Continue, StationWindowCommand.Restart, StationWindowCommand.Home });
 
-            var tutorial = Modal("Tutorial Screen", root, out var tutorialPanel, new Vector2(1920, 1080));
-            var tutorialPaper = Picture("Tutorial Paper", tutorialPanel, "UI/Tutorial/Tutorial Panel");
-            tutorialPaper.rectTransform.sizeDelta = new Vector2(1440, 783); Position(tutorialPaper.transform, new Vector2(1000, 524));
-            var description = Label("Instruction", tutorialPanel, "", 32, Ink, new Vector2(825, 180));
-            Position(description.transform, new Vector2(866, 378)); description.alignment = TextAnchor.MiddleLeft;
-            var keys = Label("Controls", tutorialPanel, "", 31, Ink, new Vector2(800, 100)); Position(keys.transform, new Vector2(864, 520));
-            var next = Button("Next Page", tutorialPanel, new Vector2(390, 90)); Position(next.transform, new Vector2(578, 646));
-            next.GetComponent<Image>().color = Color.clear;
-            var nextLabel = Label("Next Label", next.transform, "NEXT  →", 34, Lime, new Vector2(230, 65)); nextLabel.rectTransform.anchoredPosition = new Vector2(-60, 0);
-            var previous = TextButton("Previous Page", tutorialPanel, "←", new Vector2(-470, -35), new Vector2(60, 55));
-            var closeTutorial = TextButton("Close Tutorial", tutorialPanel, "×", new Vector2(570, 320), new Vector2(68, 68));
-            var tutorialActions = Actions(tutorial, new[] { closeTutorial }, new[] { StationWindowCommand.Close });
-            var pages = Label("Page Count", tutorialPanel, "", 22, Ink, new Vector2(130, 45)); Position(pages.transform, new Vector2(1140, 310));
-            var bodies = new Image[3]; var heads = new Image[3];
-            for (int i = 0; i < 3; i++)
-            {
-                var pawn = Rect("Example " + i, tutorialPanel, new Vector2(250, 250)); Position(pawn, new Vector2(740 + i * 170, 550));
-                bodies[i] = Picture("Body", pawn, null); Stretch(bodies[i].rectTransform);
-                heads[i] = Picture("Head", pawn, null); Stretch(heads[i].rectTransform);
-            }
-            var guide = tutorial.gameObject.GetComponent<StationTutorial>(); if (guide == null) guide = tutorial.gameObject.AddComponent<StationTutorial>();
-            guide.Configure(game, AssetDatabase.LoadAssetAtPath<PassengerArtCatalog>(FigmaArtAuthoring.CatalogPath), flow,
-                description, keys, nextLabel, pages, next, previous, bodies, heads);
+            var tutorial = StationArtworkScreensAuthoring.Tutorial(root, out var guide, out var tutorialNext, out var tutorialPicture, out var tutorialActions);
+            var opening = StationArtworkScreensAuthoring.Sequence("Opening Story", root, new[] { "Arrival", "Factor", "Operators" }, timed: true);
+            var ending = StationArtworkScreensAuthoring.Sequence("Ending Screen", root, new[] { "Ending" });
             ConfigurePreview(module, layout);
             flow.Configure(game, home.gameObject, settings.gameObject, tutorial.gameObject, paused.gameObject, guide, pauseGraphic, start, options, help, pause, restart,
-                new[] { settingsActions, pauseActions, tutorialActions });
+                new[] { homeActions, settingsActions, pauseActions, tutorialActions }, homeView, opening, ending, progress);
+            module.GetComponent<TemporaryResultPanel>().BindFlow(flow);
             var onboarding = module.GetComponent<StationOnboarding>(); if (onboarding == null) onboarding = module.AddComponent<StationOnboarding>();
             onboarding.Configure(game, flow, CreateGuides((LevelCatalog)new SerializedObject(game).FindProperty("catalog").objectReferenceValue));
             foreach (var button in module.GetComponentsInChildren<Button>(true))
             {
                 var feedback = button.GetComponent<ElasticButtonFeedback>();
                 if (feedback == null) feedback = button.gameObject.AddComponent<ElasticButtonFeedback>();
-                feedback.Configure(button == start ? prompt.rectTransform : ButtonVisual(button));
+                feedback.Configure(button == start ? prompt.rectTransform : button == tutorialNext ? tutorialPicture.rectTransform : ButtonVisual(button));
                 button.navigation = new Navigation { mode = Navigation.Mode.None };
             }
             var typography = canvas.GetComponent<StationTypography>(); if (typography == null) canvas.gameObject.AddComponent<StationTypography>();
             var results = root.Find("Temporary Results"); if (results != null) results.SetSiblingIndex(2);
             home.gameObject.SetActive(true); settings.gameObject.SetActive(false); tutorial.gameObject.SetActive(false); paused.gameObject.SetActive(false);
+            opening.gameObject.SetActive(false); ending.gameObject.SetActive(false);
         }
 
         static Slider VolumeSlider(Transform parent)
@@ -158,7 +128,7 @@ namespace BioAdaptStation.Editor
             var border = Picture("Paper Border", parent, "UI/Results/Result Border"); Stretch(border.rectTransform); border.transform.SetSiblingIndex(1);
         }
 
-        static RectTransform Modal(string name, Transform parent, out RectTransform panel, Vector2 size)
+        internal static RectTransform Modal(string name, Transform parent, out RectTransform panel, Vector2 size)
         {
             var root = Rect(name, parent, Vector2.zero); Stretch(root);
             var dimmer = Picture("Dimmer", root, null); Stretch(dimmer.rectTransform); dimmer.color = new Color(.005f, .012f, .025f, .82f); dimmer.raycastTarget = true;
@@ -168,7 +138,7 @@ namespace BioAdaptStation.Editor
             return root;
         }
 
-        static Button Icon(string name, Transform parent, string path, Vector2 position)
+        internal static Button Icon(string name, Transform parent, string path, Vector2 position)
         {
             var button = Button(name, parent, new Vector2(96, 100)); Position(button.transform, position); button.GetComponent<Image>().color = Color.clear;
             var icon = Picture("Icon", button.transform, path); icon.preserveAspect = true; icon.rectTransform.sizeDelta = new Vector2(76, 82);
@@ -176,14 +146,14 @@ namespace BioAdaptStation.Editor
             return button;
         }
 
-        static Button TextButton(string name, Transform parent, string title, Vector2 position, Vector2 size)
+        internal static Button TextButton(string name, Transform parent, string title, Vector2 position, Vector2 size)
         {
             var button = Button(name, parent, size); ((RectTransform)button.transform).anchoredPosition = position; button.GetComponent<Image>().color = Ink;
             var label = Label("Label", button.transform, title, 29, Lime, size - new Vector2(12, 6)); label.raycastTarget = false;
             return button;
         }
 
-        static Button Button(string name, Transform parent, Vector2 size)
+        internal static Button Button(string name, Transform parent, Vector2 size)
         {
             var rect = Rect(name, parent, size); var background = rect.GetComponent<Image>(); if (background == null) background = rect.gameObject.AddComponent<Image>();
             background.raycastTarget = true;
@@ -194,7 +164,7 @@ namespace BioAdaptStation.Editor
             return button;
         }
 
-        static StationWindowActions Actions(Transform root, Button[] buttons, StationWindowCommand[] commands)
+        internal static StationWindowActions Actions(Transform root, Button[] buttons, StationWindowCommand[] commands)
         {
             foreach (var button in buttons)
                 for (int i = button.onClick.GetPersistentEventCount() - 1; i >= 0; i--) UnityEventTools.RemovePersistentListener(button.onClick, i);
@@ -203,12 +173,12 @@ namespace BioAdaptStation.Editor
             actions.Configure(buttons, commands); return actions;
         }
 
-        static Text LabelAt(string name, Transform parent, string value, int size, Color color, Vector2 position, Vector2 dimensions)
+        internal static Text LabelAt(string name, Transform parent, string value, int size, Color color, Vector2 position, Vector2 dimensions)
         {
             var label = Label(name, parent, value, size, color, dimensions); label.rectTransform.anchoredPosition = position; return label;
         }
 
-        static Text Label(string name, Transform parent, string value, int size, Color color, Vector2 dimensions)
+        internal static Text Label(string name, Transform parent, string value, int size, Color color, Vector2 dimensions)
         {
             var rect = Rect(name, parent, dimensions); var text = rect.GetComponent<Text>(); if (text == null) text = rect.gameObject.AddComponent<Text>();
             text.text = value; text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.fontSize = size; text.fontStyle = FontStyle.Bold; text.color = color;
@@ -216,13 +186,13 @@ namespace BioAdaptStation.Editor
             text.raycastTarget = false; text.supportRichText = false; return text;
         }
 
-        static Image Picture(string name, Transform parent, string path)
+        internal static Image Picture(string name, Transform parent, string path)
         {
             var rect = Rect(name, parent, Vector2.zero); var image = rect.GetComponent<Image>(); if (image == null) image = rect.gameObject.AddComponent<Image>();
             image.sprite = path == null ? null : AssetDatabase.LoadAssetAtPath<Sprite>(Images + path + ".png"); image.color = Color.white; image.raycastTarget = false; return image;
         }
 
-        static RectTransform Rect(string name, Transform parent, Vector2 size)
+        internal static RectTransform Rect(string name, Transform parent, Vector2 size)
         {
             if (name != "Press Visual" && parent.GetComponent<Button>() != null && parent.Find("Press Visual") != null) parent = parent.Find("Press Visual");
             var child = parent.Find(name); var rect = child == null ? (RectTransform)new GameObject(name, typeof(RectTransform)).transform : (RectTransform)child;
@@ -230,12 +200,12 @@ namespace BioAdaptStation.Editor
             rect.anchoredPosition = Vector2.zero; rect.sizeDelta = size; rect.localScale = Vector3.one; rect.localRotation = Quaternion.identity; return rect;
         }
 
-        static void Position(Transform transform, Vector2 pixels)
+        internal static void Position(Transform transform, Vector2 pixels)
         {
             var rect = (RectTransform)transform; rect.anchorMin = rect.anchorMax = new Vector2(0, 1); rect.anchoredPosition = new Vector2(pixels.x, -pixels.y);
         }
 
-        static void Stretch(RectTransform rect) { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
+        internal static void Stretch(RectTransform rect) { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
 
         static RectTransform ButtonVisual(Button button)
         {
@@ -286,7 +256,7 @@ namespace BioAdaptStation.Editor
             for (int index = 0; index < levels.Count; index++)
             {
                 var definition = levels.Levels[index].CreateDefinition(); var topics = new List<TutorialTopic>();
-                if (index == 0) { topics.Add(TutorialTopic.Movement); topics.Add(TutorialTopic.Exchange); topics.Add(TutorialTopic.Adaptation); }
+                if (index == 0) { topics.Add(TutorialTopic.Movement); topics.Add(TutorialTopic.Exchange); topics.Add(TutorialTopic.Adaptation); topics.Add(TutorialTopic.Mission); }
                 bool squid = false, family = false, spore = false;
                 for (int row = 0; row < definition.Size; row++) for (int col = 0; col < definition.Size; col++)
                 {

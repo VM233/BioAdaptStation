@@ -36,6 +36,12 @@ namespace BioAdaptStation.Domain
                     if (piece.IsPassenger && !piece.IsAdapted) { complete = false; break; }
                 }
                 if (complete) state.Status = SessionStatus.Won;
+                else if (state.Level.MoveLimit > 0 && state.Moves >= state.Level.MoveLimit)
+                {
+                    state.Status = SessionStatus.Lost;
+                    state.Failure = SessionFailure.MoveLimit;
+                    state.FailureReason = $"已用完本关的 {state.Level.MoveLimit} 次行动。";
+                }
             }
             var snapshot = state.Capture(); frames.Add(new ResolutionFrame(FrameKind.Settled, snapshot));
             return new TurnResolution(SwapRejection.None, frames, snapshot);

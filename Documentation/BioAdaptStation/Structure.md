@@ -48,7 +48,7 @@
 
 移动或重命名 Unity 资源使用 Project 窗口或 `AssetDatabase`，同时保留 `.meta`。不要复制出第二套相同关卡、材质或 prefab。接入入口和可替换组件见 [Integration.md](Integration.md)。
 
-界面以 11 个独立 prefab 嵌套组合；各界面可直接打开编辑，主组合只保存会话、控制器、Canvas 和连接。边角锚点、依赖注入及具体路径见 [UIComposition.md](UIComposition.md)。
+界面以 13 个独立 prefab 嵌套组合；各界面可直接打开编辑，主组合只保存会话、控制器、Canvas 和连接。边角锚点、依赖注入及具体路径见 [UIComposition.md](UIComposition.md)。
 
 ## 文档与临时产物
 
@@ -57,3 +57,7 @@
 `Library`、Unity 正在使用的 `Temp`、工程生成文件和 `Builds` 已由 `.gitignore` 管理。保留当前可玩构建与 Editor 缓存；已消费的输入解包副本、旧验收工作目录、逐帧截图和 Python 缓存可以清理。`TemporaryResultPanel` 是现有玩法接入组件，保留到正式结算 UI 替换。
 
 本次迁移的验证结果与临时文件清理限制见 [OrganizationAcceptance.md](OrganizationAcceptance.md)。
+
+新菜单、八页完整教程、三页开场、最终 CG、步数限制与存档接口见 [OctoberArtworkUpdate.md](OctoberArtworkUpdate.md)；该轮未运行游戏验收或更新试玩包。
+
+10 月 19 日后续已获用户授权完成编辑器内验收并修复翻页箭头、字幕遮挡问题；当前 67 张运行图片、13 个独立嵌套 prefab。具体运行证据、用例复测和边界见 [OctoberEditorAcceptance.md](OctoberEditorAcceptance.md)。本次未打包。

@@ -21,8 +21,9 @@ namespace BioAdaptStation.Tests
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
             game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign");
             game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
-            game.GetComponent<StationScreenFlow>().StartGame();
+            game.GetComponent<StationScreenFlow>().StartGame(false);
         }
         [UnityTearDown]
         public IEnumerator Cleanup()

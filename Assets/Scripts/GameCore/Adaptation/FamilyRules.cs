@@ -30,7 +30,8 @@ namespace BioAdaptStation.Domain
                 child.AwaySteps++; if (!changed.Contains(position)) changed.Add(position);
                 if (child.AwaySteps > state.Rules.ChildGraceSteps)
                 {
-                    state.Status = SessionStatus.Lost; state.FailureReason = $"家庭 {child.FamilyId} 的孩子离开家长超过 {state.Rules.ChildGraceSteps} 步。";
+                    state.Status = SessionStatus.Lost; state.Failure = SessionFailure.ChildLost;
+                    state.FailureReason = $"家庭 {child.FamilyId} 的孩子离开家长超过 {state.Rules.ChildGraceSteps} 步。";
                     break;
                 }
             }

@@ -20,7 +20,7 @@ def main():
         capture("home")
         capture("home-4x3", 1440, 1080)
         evidence["home"] = evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); var s=g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>(); return new { visible=s.IsHomeVisible, paused=g.IsPaused };')
-        evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Presentation.StationScreenFlow>().StartGame(); return true;')
+        evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); g.GetComponent<BioAdaptStation.Runtime.CampaignProgress>().Configure(g,"BioAdaptStation.Acceptance.Campaign"); g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>().StartGame(false); return true;')
         evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); var s=g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>(); var t=g.GetComponentInChildren<BioAdaptStation.Presentation.StationTutorial>(true); while(s.IsTutorialVisible) t.NextPage(); g.GetComponent<BioAdaptStation.Presentation.StationOnboarding>().AutomaticallyShow=false; return true;')
         for level in (1, 5, 7, 9):
             evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>().StartLevel(' + str(level) + '); return true;')

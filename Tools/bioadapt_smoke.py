@@ -106,9 +106,9 @@ def main():
         wait_for_play(evidence)
         keyboard_fixture = evaluate('var currentId = UnityEngine.InputSystem.Keyboard.current == null ? -1 : UnityEngine.InputSystem.Keyboard.current.deviceId; var enabled = UnityEngine.InputSystem.InputSystem.devices.OfType<UnityEngine.InputSystem.Keyboard>().Where(d => d.enabled).ToArray(); var ids = enabled.Select(d => d.deviceId).ToArray(); var runInBackground = UnityEngine.Application.runInBackground; UnityEngine.Application.runInBackground = true; foreach (var device in enabled) UnityEngine.InputSystem.InputSystem.DisableDevice(device); var synthetic = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("BioAdaptCliSmokeKeyboard"); synthetic.MakeCurrent(); return new { originalIds = ids, originalCurrentId = currentId, syntheticId = synthetic.deviceId, originalRunInBackground = runInBackground };')
         evidence["keyboard_fixture"] = "Native Input System events on an isolated test keyboard"
-        evaluate('UnityEngine.Object.FindObjectOfType<BioAdaptStation.Presentation.StationScreenFlow>().StartGame(); return true;')
+        evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); g.GetComponent<BioAdaptStation.Runtime.CampaignProgress>().Configure(g,"BioAdaptStation.Acceptance.Campaign"); g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>().StartGame(false); return true;')
         evidence["onboarding"] = evaluate('var g=UnityEngine.Object.FindObjectOfType<BioAdaptStation.Runtime.GameController>(); var s=g.GetComponent<BioAdaptStation.Presentation.StationScreenFlow>(); var t=g.GetComponentInChildren<BioAdaptStation.Presentation.StationTutorial>(true); var count=t.PageCount; var visible=s.IsTutorialVisible; while(s.IsTutorialVisible) t.NextPage(); return new { displayed=visible, pages=count, pausedAfter=g.IsPaused };')
-        assert evidence["onboarding"]["displayed"] and evidence["onboarding"]["pages"] == 3
+        assert evidence["onboarding"]["displayed"] and evidence["onboarding"]["pages"] == 4
         evidence["initial"] = game_state()
         call("simulate_key", key="Space", action="press")
         evidence["rotated"] = game_state()

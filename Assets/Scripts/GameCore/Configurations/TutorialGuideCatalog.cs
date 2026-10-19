@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BioAdaptStation.Content
 {
-    public enum TutorialTopic { Movement, Exchange, Squid, Family, Spore, Adaptation, Influx }
+    public enum TutorialTopic { Movement, Exchange, Squid, Family, Spore, Adaptation, Influx, Mission }
 
     [Serializable]
     public sealed class LevelTutorialGuide

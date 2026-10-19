@@ -1,0 +1,562 @@
+{
+  "validatedAt": "2026-10-19T10:53:27.154405+00:00",
+  "project": "D:\\UnityProjects\\BioAdaptStation",
+  "unityVersion": "2022.3.62f3",
+  "editorTests": {
+    "success": true,
+    "jobId": "fc86b26f58f3",
+    "jobType": "unity-test",
+    "status": "succeeded",
+    "mode": "EditMode",
+    "startedAt": "2026-10-19T10:21:02.8983967Z",
+    "progress": {
+      "completed": 55,
+      "total": 55,
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0
+    },
+    "completedAt": "2026-10-19T10:21:06.9554003Z",
+    "totalDuration": 0.8561726,
+    "summary": {
+      "total": 55,
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 0.8561726
+    }
+  },
+  "playModeInitial": {
+    "success": true,
+    "jobId": "c708eec44875",
+    "jobType": "unity-test",
+    "status": "failed",
+    "mode": "PlayMode",
+    "startedAt": "2026-10-19T10:23:50.2598833Z",
+    "progress": {
+      "completed": 52,
+      "total": 52,
+      "passed": 51,
+      "failed": 1,
+      "skipped": 0,
+      "failuresSoFar": [
+        {
+          "name": "CampaignEntryShowsOnlyItsOwnGuideAndBlocksTheBoardUntilDismissed",
+          "fullName": "BioAdaptStation.Tests.OnboardingFeedbackTests.CampaignEntryShowsOnlyItsOwnGuideAndBlocksTheBoardUntilDismissed",
+          "message": "  Expected: False\r\n  But was:  True\r\n"
+        }
+      ],
+      "totalFailuresSoFar": 1,
+      "failuresTruncated": false
+    },
+    "completedAt": "2026-10-19T10:25:28.6726283Z",
+    "totalDuration": 94.6555728,
+    "summary": {
+      "total": 52,
+      "passed": 51,
+      "failed": 1,
+      "skipped": 0,
+      "duration": 94.6555728
+    }
+  },
+  "playModeRecheck": {
+    "success": true,
+    "jobId": "ed8e69002d8c",
+    "jobType": "unity-test",
+    "status": "succeeded",
+    "mode": "PlayMode",
+    "startedAt": "2026-10-19T10:30:38.2236036Z",
+    "progress": {
+      "completed": 1,
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "completedAt": "2026-10-19T10:30:46.3324791Z",
+    "totalDuration": 4.0294204,
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "duration": 4.0294204
+    }
+  },
+  "playModeFinalCases": [
+    {
+      "name": "BioAdaptStation.Tests.BoardFrameMotionTests.AllFourEdgesDeformWhileTheBoardTransformStaysFixed",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardFrameMotionTests.PauseFreezesTheRenderedOutlineAndResumeRestartsIt",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardFrameMotionTests.SwappingBouncesTheOutlineAndRestartClearsTheOldImpulse",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardFrameMotionTests.SwitchingLevelsFromASnapshotCallbackDoesNotReviveAnOldImpulse",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.ACompletionCallbackCanStartAnotherTurnWithoutLosingItsRecovery",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.AllNineBoardsRenderTheCorrectActivePieces",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.AnExternalUiCanSwitchLevelDuringASnapshotEvent",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.ARealCascadeChangesTheModelAndItsRenderedOrganisms",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.BoardKeepsFamilyDataAndRendersGraphicalIndicatorsWithoutText",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.DisableAndReenableRestoreTheAuthoritativeBoard",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.HidingTheBoardInsideCompletionCallbacksDoesNotLoseOrRepeatTheResult",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.InfluxRetiringPiecesFreezeOnPauseAndDisappearOnRestart",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.InterruptedLosingTurnReportsItsResultExactlyOnceAfterReenable",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.MouseRaycastInspectionAndDragUseTheActualBoardSurface",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.NativeInputEventsRotateAndSwapTheBoard",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.PauseFreezesAnimationAndRejectsCommands",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.PointerGestureFromThePreviousSessionCannotActAfterRestart",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.RestartCancelsPreviousFramesAndCallbacks",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.SelectionCallbacksCanReplaceTheSessionAtEitherEndOfPlayback",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.SelectionRotationAndMovementAreFreeAndRespectMapHoles",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.SwapPlaysItsFramesAndRejectsConcurrentInput",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.BoardIntegrationTests.WinningReportsOnceAndNextLevelStopsAtTheFinalLevel",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.CampaignProgressTests.ANewSceneRestoresTheWholeBoardQueueTimersAndNextRandomOutcome",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.CampaignProgressTests.ExhaustedBudgetShowsTheCorrectArtworkAboveTheHudAndCanRestart",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.CampaignProgressTests.NativeMovementWorksDuringAnimationAndEnterDoesNotQueueAnotherTurn",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.OnboardingFeedbackTests.ButtonsCompressImmediatelyAndReboundIncludingTextAndResultButtons",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.OnboardingFeedbackTests.CampaignEntryShowsOnlyItsOwnGuideAndBlocksTheBoardUntilDismissed",
+      "status": "Passed",
+      "initialStatus": "Failed",
+      "recheckJob": "ed8e69002d8c"
+    },
+    {
+      "name": "BioAdaptStation.Tests.OnboardingFeedbackTests.DeferredGuideWaitsForSettingsAndSurvivesModuleDisable",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.OnboardingFeedbackTests.HomePromptPulsesWhileTheGameIsPausedAndTelevisionRunsAtTwentyFourFps",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.OnboardingFeedbackTests.ReentrantLevelSwitchCannotShowThePreviousLevelsGuide",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.BoardAndOrganismsKeepMovingAtIdleAndFreezeOnPause",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.FinalVictoryOpensTheEndingThenReturnsHome",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.LossOffersRetryWithoutSkippingTheLevel",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.PausedVictoryCannotAdvanceFromTheResultButton",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.ReenabledModuleRestoresResultsAndOneButtonAction",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.RestartAndManualSwitchRemoveStaleResults",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.ResultClickReleasesKeyboardFocusForTheNextBoard",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.ResultHidePreservesFocusMovedToAnotherUiDuringDisable",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.VictoryWaitsForTheResultButtonBeforeAdvancing",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.ResultFlowTests.WinningCallbackCanSwitchLevelWithoutAnOldPanel",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.SelectionFeedbackTests.RestartAndLevelChangesPositionTheFrameBeforeAnImmediatePause",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.SelectionFeedbackTests.TheSelectionShaderDrawsAHollowFrameInBothOrientations",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.AllTutorialPagesAreReachableAndTheLastActionReturnsToTheBoard",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.DisablingTheScreenFlowHidesItsScreensAndRestoresThemWithPause",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.FamilyExpressionsFollowSeparationAndReunionAndBroadcastFreezesWithPause",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.HomeBlocksTheBoardAndTheVisibleStartSurfaceEntersLevelOne",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.InfluxPreviewShowsFiveRowsAndRefreshesAfterAColumnShift",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.RestartAndHomeButtonsCancelAnActiveTurnAndResetTheNextSession",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.SettingsAndTutorialRestoreThePauseStateTheyTemporarilyOwn",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.StationInterfaceTests.VolumeSliderControlsTheRealAudioChannelAndSavesThePreference",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.VisualFeedbackTests.AdaptedPiecesKeepTheirGreenArtworkAfterTheReactionEnds",
+      "status": "Passed"
+    },
+    {
+      "name": "BioAdaptStation.Tests.VisualFeedbackTests.NewInfectionsFlashFreezeOnPauseAndKeepTheirMushroomArtwork",
+      "status": "Passed"
+    }
+  ],
+  "nativeAcceptance": {
+    "success": true,
+    "nativeInput": true,
+    "captures": [
+      "final-board-1280x720.png",
+      "final-board-1440x1080.png",
+      "final-board-2560x1080.png",
+      "final-child-lost-failure.png",
+      "final-ending-cg.png",
+      "final-guide-1280x720.png",
+      "final-guide-1440x1080.png",
+      "final-guide-2560x1080.png",
+      "final-home-menu.png",
+      "final-home-prompt.png",
+      "final-intro-guide-1.png",
+      "final-intro-guide-2.png",
+      "final-intro-guide-3.png",
+      "final-intro-guide-4.png",
+      "final-last-move-victory-fixture.png",
+      "final-level-9.png",
+      "final-menu-1280x720.png",
+      "final-menu-1440x1080.png",
+      "final-menu-2560x1080.png",
+      "final-move-limit-failure.png",
+      "final-opening-2.png",
+      "final-opening-3.png",
+      "final-tutorial-1.png",
+      "final-tutorial-2.png",
+      "final-tutorial-3.png",
+      "final-tutorial-4.png",
+      "final-tutorial-5.png",
+      "final-tutorial-6.png",
+      "final-tutorial-7.png",
+      "final-tutorial-8.png"
+    ],
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 720,
+        "right": 1280,
+        "bottom": 0
+      },
+      {
+        "width": 1440,
+        "height": 1080,
+        "right": 1440,
+        "bottom": 0
+      },
+      {
+        "width": 2560,
+        "height": 1080,
+        "right": 2560,
+        "bottom": 0
+      }
+    ],
+    "editor_ready_retries": 0,
+    "tutorialTopics": [
+      "Movement",
+      "Exchange",
+      "Adaptation",
+      "Mission",
+      "Squid",
+      "Family",
+      "Spore",
+      "Influx"
+    ],
+    "failureArtwork": [
+      "MoveLimit",
+      "ChildLost"
+    ],
+    "endingFlow": "Controlled winning fixture at level 9, last permitted action, real result button and CG",
+    "publishedCaptures": {
+      "final-opening-2.png": "Documentation/BioAdaptStation/Evidence/OctoberEditor/Story Navigation.png",
+      "final-move-limit-failure.png": "Documentation/BioAdaptStation/Evidence/OctoberEditor/Move Limit Failure.png"
+    }
+  },
+  "nativeContinue": {
+    "success": true,
+    "phases": [
+      "Native menu resumes same live board",
+      "Native menu restores complete board and queue after stopping and restarting Play Mode"
+    ],
+    "level": 7,
+    "moves": 4,
+    "shiftCount": 1,
+    "snapshotSha256": "ecb5b0cac3115a3afaa3baf88a281cb52096e2964a8194534c7283d6d62242b2"
+  },
+  "compilation": {
+    "isCompiling": false,
+    "snapshotRevision": "c330b43826f54c65ba403d62e2342b99",
+    "counts": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "count": 50,
+    "offset": 0,
+    "entryTotal": 0,
+    "entries": [],
+    "deprecatedOffset": 0,
+    "deprecatedWarningTotal": 0,
+    "deprecatedWarnings": [],
+    "truncated": false
+  },
+  "console": {
+    "count": 0,
+    "entries": [],
+    "offset": 0,
+    "limit": 200,
+    "totalMatches": 0,
+    "hasMore": false,
+    "nextOffset": null,
+    "truncated": false,
+    "lastPlayStartedAt": "2026-10-19T19:46:36.8165608+09:00",
+    "sinceLastPlay": true
+  },
+  "editorRestoration": {
+    "restored": true,
+    "count": 19
+  },
+  "editorFinal": {
+    "isIdle": true,
+    "isPlaying": false,
+    "isPaused": false,
+    "isCompiling": false,
+    "isUpdating": false,
+    "isChangingPlayMode": false,
+    "isPlayingOrWillChangePlaymode": false,
+    "activeScene": "Main",
+    "activeScenePath": "Assets/Scenes/Main.unity",
+    "sceneDirty": false,
+    "unityVersion": "2022.3.62f3",
+    "platform": "StandaloneWindows64",
+    "projectPath": "D:\\UnityProjects\\BioAdaptStation",
+    "ok": true
+  },
+  "buildExecuted": false,
+  "allNineLevelsNaturallyCompleted": false,
+  "sha256": {
+    "Assets/GameResources/Configurations/Levels/Level 01.asset": "ba68a97fdd0ce1c4d893890fcbbd231600c16b88e859771839575b52924b7d5c",
+    "Assets/GameResources/Configurations/Levels/Level 01.asset.meta": "9df032f04d49ddf64c405f355946ea01391c0cee310396054c809a3d94b662ae",
+    "Assets/GameResources/Configurations/Levels/Level 02.asset": "10eced349495bfb27f40d635cde96084cf0cdbe278794f0ce86bbbb683b589a9",
+    "Assets/GameResources/Configurations/Levels/Level 02.asset.meta": "b715f0d503dc0ff939885ea5dbfd4269add6e2d680ffa968d4a11ea91f80cd40",
+    "Assets/GameResources/Configurations/Levels/Level 03.asset": "0f2b6a29aec18d0ff7210dfb91473e6c761ff3687e37ee2b0bd5bf1ff70c8315",
+    "Assets/GameResources/Configurations/Levels/Level 03.asset.meta": "87e292c7f78b5fe53cec9172c1748037a8e33870143b190b31af6f0e061db938",
+    "Assets/GameResources/Configurations/Levels/Level 04.asset": "a51c2cc004f61e494e62e99c94bcf92a42241ca497c49525dde16075ac1976ed",
+    "Assets/GameResources/Configurations/Levels/Level 04.asset.meta": "72a8538d07158a14bcba0970edfbb3e9bf27fd8263ab66e7340050395eb8126a",
+    "Assets/GameResources/Configurations/Levels/Level 05.asset": "889b3a5c1ac37f76c05c2985673ac70ccd691ca313b2c61a48ce4c7f4248ddf2",
+    "Assets/GameResources/Configurations/Levels/Level 05.asset.meta": "7dd4afea3fb64a6046bec7b2bda2edb607d0f9111113e928361473ecf6a30358",
+    "Assets/GameResources/Configurations/Levels/Level 06.asset": "b2c57cee12d214a4b68503d4f179b231422e3ecb39439321a93a7f4a4beca8df",
+    "Assets/GameResources/Configurations/Levels/Level 06.asset.meta": "d5eb23b7670478c419d5e93310cac475bf122fa7d02f4d459ff855f8f7be0c02",
+    "Assets/GameResources/Configurations/Levels/Level 07.asset": "01171aa0349fac635c00af050168ca7dd2a7f04f92a532f0c05410ca10569f92",
+    "Assets/GameResources/Configurations/Levels/Level 07.asset.meta": "732a6bf83835021ae61a5b4a94d46767789ff41296acb8bc5577663775d8f014",
+    "Assets/GameResources/Configurations/Levels/Level 08.asset": "a8081bf2c9bee643e0f61dbc98a122fb42be8bc7b787cc434e96614f7c807995",
+    "Assets/GameResources/Configurations/Levels/Level 08.asset.meta": "1c3b406159caf83bb2bc9febe323835c07f28dbfeedcb3f6c763c09fa9dd4bbf",
+    "Assets/GameResources/Configurations/Levels/Level 09.asset": "8d1b75f53ef7bce6babc20ddb17c6710393b0ccb2d241f72edddcbdf532559ba",
+    "Assets/GameResources/Configurations/Levels/Level 09.asset.meta": "869c3e60d12c12f39b77c98fcd667d44547743a773ec1bb215e5a5c77c77ac94",
+    "Assets/GameResources/Configurations/Levels/Level Catalog.asset": "4794baa170b35851afe1f8e1be51cad9dc0e731eea68457135bc82bdfc6ac4ab",
+    "Assets/GameResources/Configurations/Levels/Level Catalog.asset.meta": "1f56d27a5f214abc5c8b25e495abc24a46d6472e388164452392cbb1b5a10657",
+    "Assets/GameResources/Configurations/Levels/Levels.json": "020e3a417ba9235a61fd9e55e1f8be5f22a900118759dac547d4e9946ca3dce9",
+    "Assets/GameResources/Configurations/Levels/Levels.json.meta": "d6c6e3b0f1a18156b01d47db9d9579bc5b068a178e371303c322b66c73710005",
+    "Assets/GameResources/Configurations/UI/Tutorial Guides.asset": "d3a8c455d16e442ba98a7f5596273b2e4d0be5f1e92c4b22be86a55b3627992f",
+    "Assets/GameResources/Configurations/UI/Tutorial Guides.asset.meta": "6c251a0d986816f66d8063314cd62571c9ebe1ba8a208b562884e86a243dba79",
+    "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab": "0c6033401ef9d60b8482ac5f2e8ade0c0f1f9dabece3f18f1a9856141eaaaf64",
+    "Assets/GameResources/Prefabs/UI/Board/Board Module.prefab.meta": "b08cb4ab32d173f42fb29406d098bca21db2af6ba9ceb2eecce1c1aae59dd0c2",
+    "Assets/GameResources/Prefabs/UI/Board/Board Surface.prefab": "bf618a969537b9f7eb489ca8cd50adeb9bd4ecc2856bdbf14de40ffb855821b4",
+    "Assets/GameResources/Prefabs/UI/Board/Board Surface.prefab.meta": "af3d73fd94e2e4de0c9b38cb487cdb2660943b05ab4eee3fbcd04a4d10a4bcbc",
+    "Assets/GameResources/Prefabs/UI/Board/Organism.prefab": "8f9fcb38fb6bd9ce3819c61711616125f476aebfc03e8e4471dad926da761f30",
+    "Assets/GameResources/Prefabs/UI/Board/Organism.prefab.meta": "0acf405ec2d390f02fa86f90ac8b89add665661c535441c7b51ed0967c615c22",
+    "Assets/GameResources/Prefabs/UI/Board.meta": "63279eb2ef9fab68b2df0680bc9845bfe9380899455751b53bcc7253b44d35f3",
+    "Assets/GameResources/Prefabs/UI/Home/Home Screen.prefab": "2d9c485b150671ca947b7ca95ed029ab946df84fd06a357aeaaea16f0849aa2a",
+    "Assets/GameResources/Prefabs/UI/Home/Home Screen.prefab.meta": "1cc919dce401d24e33452f7ae13229bd2f6371e77393a5acabdbec8a49e6bd77",
+    "Assets/GameResources/Prefabs/UI/Home.meta": "742ab4674015af2e2581f739677b4198235ad3939abe1d118e9833c3f9268ce9",
+    "Assets/GameResources/Prefabs/UI/HUD/Influx Preview.prefab": "43dbeff8405cebceaf9a67bec19d0d6649a00cab751bedaa0c39ad30235befb1",
+    "Assets/GameResources/Prefabs/UI/HUD/Influx Preview.prefab.meta": "262e062786dc03d8a299376386cfd7ffd40c66f4f7cfecc4c06256437873128d",
+    "Assets/GameResources/Prefabs/UI/HUD/Station HUD.prefab": "3c7f6bab37e79fe66c1072632918b213f9ac5f4d2faa241a5067900e25095a1c",
+    "Assets/GameResources/Prefabs/UI/HUD/Station HUD.prefab.meta": "f327616d615748f868e345f0f9844e1926b591ca49574c0793f8495c9cd6c19d",
+    "Assets/GameResources/Prefabs/UI/HUD/Station Toolbar.prefab": "a7450735de732f4fb83440697df40077737b5e0bf792ebf125dd0b6140e3a128",
+    "Assets/GameResources/Prefabs/UI/HUD/Station Toolbar.prefab.meta": "31ed166d8e0b12d32124ca9479a0329ee3eb6767adac42ee9b5bd0e65faf68c7",
+    "Assets/GameResources/Prefabs/UI/HUD.meta": "a752d2fe0fd7c74a9d62b87fd036783b6eecd9090dfccb044621d2667b6482ec",
+    "Assets/GameResources/Prefabs/UI/Pause/Pause Screen.prefab": "8fdbdfd3929335d32a0628e8c871a2e3e31943cbf8ff4da256260fce9048746b",
+    "Assets/GameResources/Prefabs/UI/Pause/Pause Screen.prefab.meta": "090a231dee1e8d5b1936affe4ee791388d6ffd43ff243c4073302448c544309b",
+    "Assets/GameResources/Prefabs/UI/Pause.meta": "7b6fefce1c8530c628442ef8b194dabce0affd79f3b13ab99cdbc1137a5b086d",
+    "Assets/GameResources/Prefabs/UI/Results/Result Screen.prefab": "a010b076789dca385ff1c85f04ac0a4f1241428208581f3b918943a94b22071d",
+    "Assets/GameResources/Prefabs/UI/Results/Result Screen.prefab.meta": "bdb76155597838e9d94f8085963955ee5b46ed0a78f1d5472a4e49b5404227f8",
+    "Assets/GameResources/Prefabs/UI/Results.meta": "1e9f7a37a5a145e600457488937d3eda15f5616eec442f326c6522ba47d28990",
+    "Assets/GameResources/Prefabs/UI/Settings/Settings Screen.prefab": "65ef70670a8ce66dfb94ca25a2785fe34487b18a39ed1a2514b9869292985e5f",
+    "Assets/GameResources/Prefabs/UI/Settings/Settings Screen.prefab.meta": "0e29869933217e5b01c9cfcd8eacb4f439b6e1fbc4e0b9d6c5b1fddb970e1c24",
+    "Assets/GameResources/Prefabs/UI/Settings.meta": "34f664b3fed922dcef0aaf327589c3872c293137c9257859ddb30cd2c7c658da",
+    "Assets/GameResources/Prefabs/UI/Story/Ending Screen.prefab": "7829e11b1b327ad38cf72e52efb910b9a55a244b42cea587c6f4154a8cbdae64",
+    "Assets/GameResources/Prefabs/UI/Story/Ending Screen.prefab.meta": "a9496fa3b9f6447b3eecdf9ac69cd9e5905945213a17dfaf0cd47134b0b2f23b",
+    "Assets/GameResources/Prefabs/UI/Story/Opening Story.prefab": "94f42e970fbf188e1fc73cbcf35341990c35bdef46b090cd4531d3938c42beac",
+    "Assets/GameResources/Prefabs/UI/Story/Opening Story.prefab.meta": "2a36b6d20cff945f942165bff5512670f0cb43adc88711d9c4a199d9998d0545",
+    "Assets/GameResources/Prefabs/UI/Story.meta": "bc0ec08397ef21ce464d776e00d36c78e11a140cdcf312ab455d128741702e3b",
+    "Assets/GameResources/Prefabs/UI/Tutorial/Tutorial Screen.prefab": "43cd34cb3df46f592425ba5fa10969f7e0be6b8d54419700bd8f0dac6a5cd118",
+    "Assets/GameResources/Prefabs/UI/Tutorial/Tutorial Screen.prefab.meta": "c30cdd2bb9e34fea45942ebad8c2a8f0787946bdb9632ef8336215145a78a3e0",
+    "Assets/GameResources/Prefabs/UI/Tutorial.meta": "a5f6a6391e970cf26ddb2d3ed10740aee9a500a3149895fa5775284da6689c41",
+    "Assets/Scripts/Animations/Board/BoardAmbientMotion.cs": "16131fa13622847837080dbc1813ca38d62787973dd7cc4bde6e82261ee96c9d",
+    "Assets/Scripts/Animations/Board/BoardFrameMotion.cs": "58d5f8c41af6c540b6a89868530e862342d3519cb24c37b9f80fec94033447f3",
+    "Assets/Scripts/Animations/Environment/SpriteSequencePlayer.cs": "d4b96ce19e4477879b3500af3b0c24a921d8fdae3bbe68ab60438028a88b22fd",
+    "Assets/Scripts/Animations/UI/ElasticButtonFeedback.cs": "94579c3b0e426c86ce4dd5cbf2f1287ae9c929e9725abf4dab8a531c080a9f67",
+    "Assets/Scripts/Animations/UI/HomePromptPulse.cs": "399600356954451ae76bbe95cbf5799d5fa2e43d41a896b485e15774328910b0",
+    "Assets/Scripts/Animations/UI/ModalEntrance.cs": "14c9acb161ab4c1eb0f761e326d42614f79af3de72e4c2dddb683a0bc3314eae",
+    "Assets/Scripts/Editor/Board/BoardAuthoring.cs": "fd2000aa7ee3d3a787daccbb071544780c0585e1621e1263a0b3689ae92afd06",
+    "Assets/Scripts/Editor/Board/FigmaArtAuthoring.cs": "4aedbcd1ae7ed20c5a6bfa95ecb2f3c7f51b415a697bf383c01dd95c1c11a6a8",
+    "Assets/Scripts/Editor/Board/StationArtworkScreensAuthoring.cs": "903e8836eb1840d66da8c49e8c44e644cc4f1f0c3e3a43f41be7db759c4e02c2",
+    "Assets/Scripts/Editor/Board/StationInterfaceAuthoring.cs": "d30fd37b1c18d45073b7fb140db29afd628675713c7778f720d7c5f86be8d26c",
+    "Assets/Scripts/Editor/Board/StationPrefabAuthoring.cs": "107bb8a93d1c73c38ee819f06fc7dcc1d9b7a54f2037c8cc81929fb3bfcb8fde",
+    "Assets/Scripts/Effects/Board/BoardAudioFeedback.cs": "c37dae97757e950f93a3c9ddfcf5db38d70fb4b190a76d53eb6b56b149cf3018",
+    "Assets/Scripts/Effects/Board/BoardEffects.cs": "307964965f73d3d85ae58e142aa0e60cb45a7059cf224bc42e238ab305486f4d",
+    "Assets/Scripts/GameCore/Adaptation/AdaptationRules.cs": "ae2f89e4729c99b660e9f21aa543d523b3619aed15b3d5fdebbfb6c34d6977bc",
+    "Assets/Scripts/GameCore/Adaptation/AdaptationSession.cs": "9c6708d15f41109c8e707298c16a3c5325676a5798a7eb814bd67caaf12d2579",
+    "Assets/Scripts/GameCore/Adaptation/BoardState.cs": "360bdb87e6db5ec1c00a000434171cf5a7ad80d4758ccebf3fdac7b226c013bf",
+    "Assets/Scripts/GameCore/Adaptation/FamilyRules.cs": "81bd57a0d6a0a4953659affd3b1855113957f55c98af32c4f75499d6929cc513",
+    "Assets/Scripts/GameCore/Adaptation/GameTypes.cs": "7b53d7bbd3f5e893dc3d81958d1204b8b80e465a5e935fcd06b93de4009fdfb7",
+    "Assets/Scripts/GameCore/Adaptation/InfluxRules.cs": "f686fce0b32c5fb3c03b9286b13605ff6ba217f9af7cf8abddd14c57326d3198",
+    "Assets/Scripts/GameCore/Adaptation/LevelDefinition.cs": "50d76ebf7561df6b7b5335f2cf56ea201e2a2bd5005064bbda3ff8baabba04fb",
+    "Assets/Scripts/GameCore/Adaptation/SessionFailure.cs": "92b406e0dac8e9f91b1af8486f2438209f437eeeb25d0312675b591e8e445de5",
+    "Assets/Scripts/GameCore/Adaptation/SessionSnapshot.cs": "4411cf8e5fcc0c865cf2a8dbc18d29d79d5712ac555778cc0e41d6d1722e7e5d",
+    "Assets/Scripts/GameCore/Adaptation/SpecialPassengerRules.cs": "fc60466a6cc936c9adf0030b65ba6d795b7251cf13343a1160a33e26139d34ab",
+    "Assets/Scripts/GameCore/Adaptation/SwapCommand.cs": "6e7525636fdc3f6ef1b7aa3bd99269a6b6a4fcdb15d90636273072d8f63c6e59",
+    "Assets/Scripts/GameCore/Configurations/LevelAsset.cs": "847356402fb7a3624282c5bd43a08a1d2d596eb6222fe1cbc3e5eac9f9953bcc",
+    "Assets/Scripts/GameCore/Configurations/LevelCatalog.cs": "b78a18993992a5fbd775c03c909ca6e032e2c1242671e160a8254a90ce5947f7",
+    "Assets/Scripts/GameCore/Configurations/PassengerArtCatalog.cs": "c4205b9d3a050915fd9f58e59c42e30f9331560f05957d1c70ecbfac9d3634d3",
+    "Assets/Scripts/GameCore/Configurations/TutorialGuideCatalog.cs": "7919110df05d813cf26f8b90459688d6b645efa5aea2ce181a4b7d8289f48682",
+    "Assets/Scripts/GameCore/Session/CampaignProgress.cs": "9d2d52e952a7ccad2f30776e106921ff127acd901560467886bde9019f809dc1",
+    "Assets/Scripts/GameCore/Session/GameController.cs": "7f7a0d66d0ef377d53a6b36bd17793fa0b2c19c3d73b5e110178f72576c48823",
+    "Assets/Scripts/GameCore/Session/IBioAdaptGame.cs": "01e08678da9d4efdcdb401e8e1b31ac7352e5bffb003118d0d9dc3f7dc01d64e",
+    "Assets/Scripts/Tests/EditMode/AdaptationRulesTests.cs": "bc3700ca60aa819e6de2baf383efed47f6bb18d981c8cf03ab352034bc1e5db2",
+    "Assets/Scripts/Tests/EditMode/ArtworkCatalogTests.cs": "c716dc79ace6c060315a7a6d99fc927f95b24d53013709c3d85163b0254671b1",
+    "Assets/Scripts/Tests/EditMode/MoveBudgetTests.cs": "ab45cc059ed52b0868b169cd684142463e9638f185020825243ffd8c6e2d9c95",
+    "Assets/Scripts/Tests/EditMode/StationPrefabTests.cs": "2436fa0999ac92e0bcd58bcbd68a2f5c6311505835db857856343bcdadebc821",
+    "Assets/Scripts/Tests/EditMode/TutorialGuideTests.cs": "48a885f0ee719eedde67fed49e4b4cd1aaa61377176856e161e56cdaa2ddd3c4",
+    "Assets/Scripts/Tests/PlayMode/AcceptanceCapture.cs": "27585074481314b84a863fbca52b7131b546308be89d15ee7893733ce64d965b",
+    "Assets/Scripts/Tests/PlayMode/BoardFrameMotionTests.cs": "0633c5b94751b33217071d5bf92526c9f2ff3e7d6da3955c97db6141e18ce649",
+    "Assets/Scripts/Tests/PlayMode/BoardIntegrationTests.cs": "88fb4699a95f72cb4670e690bfd1f7add1e99e67a35161af49830d811a9bdcce",
+    "Assets/Scripts/Tests/PlayMode/CampaignProgressTests.cs": "3c8b40ec21c56d4c9b5a48310b4f0c858d0e94c7789b0d649bd4a094cd92ce59",
+    "Assets/Scripts/Tests/PlayMode/OnboardingFeedbackTests.cs": "21fac72d12238013dae710d2d2fa3cd899ae029e8fbd3f1dac669175602da458",
+    "Assets/Scripts/Tests/PlayMode/ResultFlowTests.cs": "ce263bcfe22fed8285182c26e1945b1feae0f2ddc5b7604f0bf6f465061aaa79",
+    "Assets/Scripts/Tests/PlayMode/SelectionFeedbackTests.cs": "518ee7e3a103110620ed045894d06189a83506255e5e42eb19bf51f304eb95af",
+    "Assets/Scripts/Tests/PlayMode/StationInterfaceTests.cs": "a1437d2b344c650036268758425f71df02656c9314b87cc0a9eee11245be13c5",
+    "Assets/Scripts/Tests/PlayMode/VisualFeedbackTests.cs": "b5db16fc95abb26bd66f6d88deef27a9b047f6101617e338402a5299b19aa010",
+    "Assets/Scripts/UI/Board/BoardInput.cs": "c98b221e8c03cde7dfb044bf6212ea35feb68520c8dff8e31f2f404b90fd4f35",
+    "Assets/Scripts/UI/Board/BoardView.cs": "b1b3603b4462dcfcd0b5730b7d421491880e12eab0e0bfed72970853452a2d5d",
+    "Assets/Scripts/UI/Board/OrganicGraphic.cs": "1cd4f740ac7e8b21c403ad589d019a93cb11c841111edf40fa91239d2c6e4a32",
+    "Assets/Scripts/UI/Board/PassengerArtView.cs": "00d5bef50b2805deca662b9a468a9dc8bfed34d950b73534e2d060cdad145b5e",
+    "Assets/Scripts/UI/Board/PieceView.cs": "3f9a54ec25b34ddb2a0c094203e643536139f9e14180942a07222fb9d08b797e",
+    "Assets/Scripts/UI/Board/SpriteGraphic.cs": "f6f21cbfd2e56650c71a8d87fd9f93caf63cf8c48d6a7000d3603610a22bad08",
+    "Assets/Scripts/UI/Interface/StationHomeMenu.cs": "6507b380548c6b948d42fdb723f9d276c45d4e89b7ea4d26763c1d1ddaa2ab8a",
+    "Assets/Scripts/UI/Interface/StationHud.cs": "4ad88916542d41ca352d6c2767e4c1b471c3a3253c06e7ed7802fe933ce2312d",
+    "Assets/Scripts/UI/Interface/StationIllustrationSequence.cs": "966b13fb80211f3a94b27739b9971ef353aaba4545e1bfa6305492db90c14f7f",
+    "Assets/Scripts/UI/Interface/StationInfluxPreview.cs": "f743e2bc3ff7cba134cd3277bbb910dd836a181c082bc93f7ee0c071b1b4ef4b",
+    "Assets/Scripts/UI/Interface/StationOnboarding.cs": "dfcd9a8e671ee3d62339bda6a5e15debfebeea787bd045f2ee5b6bff9bea9c03",
+    "Assets/Scripts/UI/Interface/StationPauseGraphic.cs": "53318d589fca1dd8451ac6743ba7bfd884af2c4eacca24c3c47516e5222209d3",
+    "Assets/Scripts/UI/Interface/StationPresentationBinding.cs": "5e8b4ba1ec504430ab9f6947c4d4a93f8503306330761d2c107ef5acec155d80",
+    "Assets/Scripts/UI/Interface/StationScreenFlow.cs": "a5f7a0e117cac7d681c647ef88d79077161089cfb28ed71a2cc3a0a1d621fe9d",
+    "Assets/Scripts/UI/Interface/StationSettings.cs": "84033300134a1316b30db776b0e7ed18f271a073acc02e1cd4e2492bf148d6dc",
+    "Assets/Scripts/UI/Interface/StationTutorial.cs": "274eb5a28ba518cc0023ecdebeeba668be75f38ff0bf96764611edcd7afc2acd",
+    "Assets/Scripts/UI/Interface/StationTypography.cs": "ba6338eced71a294ab34bb237bba4aba2c80611b9efa15d0109c4639685d83a5",
+    "Assets/Scripts/UI/Interface/StationWindowActions.cs": "709d39603b790afd766415cfea08d91ada40e9edece96edbbaa563d3052c7102",
+    "Assets/Scripts/UI/Results/ResultArtwork.cs": "14f89021c61a05a43ffcbc6cc9631b877ea8764087801f704b6c13e48b447771",
+    "Assets/Scripts/UI/Results/TemporaryResultPanel.cs": "80e553374ab473da6c246bad70934a9335a8e1dd3bd30ffd088630bc891e604c",
+    "Documentation/BioAdaptStation/Evidence/OctoberEditor/Move Limit Failure.png": "c0406215bb15fa7e65b9df044ea6fe4076a8d22dee64832719b65b0dbe1d69e9",
+    "Documentation/BioAdaptStation/Evidence/OctoberEditor/Story Navigation.png": "8dd097a6032bb2255c06b37a89db761d139faa031467fd44efaeb98fe4dbfb0d"
+  }
+}

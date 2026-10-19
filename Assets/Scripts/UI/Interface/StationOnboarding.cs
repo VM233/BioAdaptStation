@@ -50,7 +50,7 @@ namespace BioAdaptStation.Presentation
             {
                 pendingLevel = pendingRevision = -1; return;
             }
-            if (screens.IsHomeVisible || screens.IsSettingsVisible || screens.IsTutorialVisible || screens.IsPauseVisible || game.IsPaused || game.IsBusy) return;
+            if (screens.IsHomeVisible || screens.IsSettingsVisible || screens.IsTutorialVisible || screens.IsPauseVisible || screens.IsCinematicVisible || game.IsPaused || game.IsBusy) return;
             int level = pendingLevel; pendingLevel = pendingRevision = -1; presentedLevels.Add(level);
             screens.OpenTutorial(guides.GetTopics(level));
         }

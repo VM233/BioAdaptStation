@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace BioAdaptStation.Presentation
 {
-    public enum StationWindowCommand { Close, Continue, Restart, Home }
+    public enum StationWindowCommand { Close, Continue, Restart, Home, NewGame, ResumeGame, Quit }
 
     public sealed class StationWindowActions : MonoBehaviour
     {

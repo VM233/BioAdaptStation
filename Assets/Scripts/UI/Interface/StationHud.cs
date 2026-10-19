@@ -22,7 +22,8 @@ namespace BioAdaptStation.Presentation
         {
             if (snapshot == null) return;
             target = Mathf.Clamp01(1 - snapshot.AdaptationRate);
-            moves.text = snapshot.Moves.ToString("00");
+            moves.text = snapshot.HasMoveLimit ? $"行动步数：{snapshot.Moves}/{snapshot.MoveLimit}" : $"行动步数：{snapshot.Moves}";
+            moves.color = snapshot.HasMoveLimit && snapshot.MovesRemaining <= 2 ? new Color(1, .38f, .24f) : new Color(.72f, 1, .3f);
             if (remainingPercentage != null) remainingPercentage.text = Mathf.RoundToInt(target * 100) + "%";
         }
         void Update() { if (!game.IsPaused) battery.fillAmount = Mathf.MoveTowards(battery.fillAmount, target, Time.unscaledDeltaTime * 1.5f); }

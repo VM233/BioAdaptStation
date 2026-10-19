@@ -23,6 +23,7 @@ def main():
         flags = re.search(r"mechanics:\{([^}]+)\}", block)[1]
         levels.append({
             "number": int(number),
+            "moveLimit": [8, 10, 12, 12, 24, 45, 30, 30, 10][int(number) - 1],
             "size": int(re.search(r"size:(\d+)", block)[1]),
             "title": re.search(r"goal:'([^']+)'", block)[1],
             "intro": re.search(r"intro:'([^']+)'", block)[1],

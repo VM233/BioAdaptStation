@@ -26,7 +26,7 @@ namespace BioAdaptStation.Tests
         {
             var catalog = AssetDatabase.LoadAssetAtPath<TutorialGuideCatalog>("Assets/GameResources/Configurations/UI/Tutorial Guides.asset");
             Assert.That(catalog, Is.Not.Null);
-            CollectionAssert.AreEqual(new[] { TutorialTopic.Movement, TutorialTopic.Exchange, TutorialTopic.Adaptation }, catalog.GetTopics(1));
+            CollectionAssert.AreEqual(new[] { TutorialTopic.Movement, TutorialTopic.Exchange, TutorialTopic.Adaptation, TutorialTopic.Mission }, catalog.GetTopics(1));
             CollectionAssert.AreEqual(new[] { TutorialTopic.Squid }, catalog.GetTopics(2));
             CollectionAssert.AreEqual(new[] { TutorialTopic.Family }, catalog.GetTopics(3));
             CollectionAssert.AreEqual(new[] { TutorialTopic.Spore }, catalog.GetTopics(5));

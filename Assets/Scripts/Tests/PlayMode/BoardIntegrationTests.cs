@@ -24,9 +24,10 @@ namespace BioAdaptStation.Tests
         public IEnumerator Setup()
         {
             yield return SceneManager.LoadSceneAsync("Main"); yield return null;
-            game = Object.FindObjectOfType<GameController>(); Assert.That(game, Is.Not.Null); Assert.That(game.Snapshot, Is.Not.Null);
+            game = Object.FindObjectOfType<GameController>();
+            game.GetComponent<CampaignProgress>().Configure(game, "BioAdaptStation.Tests.Campaign"); Assert.That(game, Is.Not.Null); Assert.That(game.Snapshot, Is.Not.Null);
             game.GetComponent<StationOnboarding>().AutomaticallyShow = false;
-            game.GetComponent<StationScreenFlow>().StartGame();
+            game.GetComponent<StationScreenFlow>().StartGame(false);
         }
         [UnityTest]
         public IEnumerator AllNineBoardsRenderTheCorrectActivePieces()

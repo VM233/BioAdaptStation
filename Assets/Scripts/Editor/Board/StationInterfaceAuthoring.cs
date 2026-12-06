@@ -59,13 +59,13 @@ namespace BioAdaptStation.Editor
 
             var settings = Modal("Settings Screen", root, out var settingsPanel, new Vector2(920, 540));
             Paper(settingsPanel); LabelAt("Title", settingsPanel, "设置", 48, Ink, new Vector2(0, 185), new Vector2(600, 75));
-            LabelAt("Volume Label", settingsPanel, "音效音量", 29, Ink, new Vector2(-240, 75), new Vector2(220, 60));
+            LabelAt("Volume Label", settingsPanel, "总音量", 29, Ink, new Vector2(-240, 75), new Vector2(220, 60));
             var volume = VolumeSlider(settingsPanel);
             var fullscreen = Fullscreen(settingsPanel);
             var closeSettings = TextButton("Close Settings", settingsPanel, "返回", new Vector2(0, -170), new Vector2(280, 70));
             var settingsActions = Actions(settings, new[] { closeSettings }, new[] { StationWindowCommand.Close });
             var preferences = module.GetComponent<StationSettings>(); if (preferences == null) preferences = module.AddComponent<StationSettings>();
-            preferences.Configure(module.GetComponent<BoardAudioFeedback>(), volume, fullscreen);
+            preferences.Configure(module.GetComponentInChildren<StationAudioSettings>(true), volume, fullscreen);
 
             var paused = Modal("Pause Screen", root, out var pausePanel, new Vector2(920, 540));
             Paper(pausePanel); LabelAt("Title", pausePanel, "已暂停", 48, Ink, new Vector2(0, 185), new Vector2(600, 75));
@@ -91,7 +91,8 @@ namespace BioAdaptStation.Editor
                 feedback.Configure(button == start ? prompt.rectTransform : button == tutorialNext ? tutorialPicture.rectTransform : ButtonVisual(button));
                 button.navigation = new Navigation { mode = Navigation.Mode.None };
             }
-            var typography = canvas.GetComponent<StationTypography>(); if (typography == null) canvas.gameObject.AddComponent<StationTypography>();
+            var typography = canvas.GetComponent<StationTypography>(); if (typography == null) typography = canvas.gameObject.AddComponent<StationTypography>();
+            typography.Configure(InterfaceFont());
             var results = root.Find("Temporary Results"); if (results != null) results.SetSiblingIndex(2);
             home.gameObject.SetActive(true); settings.gameObject.SetActive(false); tutorial.gameObject.SetActive(false); paused.gameObject.SetActive(false);
             opening.gameObject.SetActive(false); ending.gameObject.SetActive(false);
@@ -181,7 +182,7 @@ namespace BioAdaptStation.Editor
         internal static Text Label(string name, Transform parent, string value, int size, Color color, Vector2 dimensions)
         {
             var rect = Rect(name, parent, dimensions); var text = rect.GetComponent<Text>(); if (text == null) text = rect.gameObject.AddComponent<Text>();
-            text.text = value; text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.fontSize = size; text.fontStyle = FontStyle.Bold; text.color = color;
+            text.text = value; text.font = InterfaceFont(); text.fontSize = size; text.fontStyle = FontStyle.Normal; text.color = color;
             text.alignment = TextAnchor.MiddleCenter; text.horizontalOverflow = HorizontalWrapMode.Wrap; text.verticalOverflow = VerticalWrapMode.Overflow;
             text.raycastTarget = false; text.supportRichText = false; return text;
         }
@@ -190,6 +191,13 @@ namespace BioAdaptStation.Editor
         {
             var rect = Rect(name, parent, Vector2.zero); var image = rect.GetComponent<Image>(); if (image == null) image = rect.gameObject.AddComponent<Image>();
             image.sprite = path == null ? null : AssetDatabase.LoadAssetAtPath<Sprite>(Images + path + ".png"); image.color = Color.white; image.raycastTarget = false; return image;
+        }
+
+        static Font InterfaceFont()
+        {
+            var font = AssetDatabase.LoadAssetAtPath<Font>(StationAudioAuthoring.FontPath);
+            if (font == null) throw new System.InvalidOperationException("Missing station typeface.");
+            return font;
         }
 
         internal static RectTransform Rect(string name, Transform parent, Vector2 size)

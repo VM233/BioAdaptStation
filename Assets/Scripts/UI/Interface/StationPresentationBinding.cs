@@ -11,12 +11,14 @@ namespace BioAdaptStation.Presentation
         [SerializeField] BoardInput input;
         [SerializeField] BoardAmbientMotion ambientMotion;
         [SerializeField] BoardFrameMotion frameMotion;
+        [SerializeField] StationAudioDirector audioDirector;
 
         public void Configure(GameController controller, SpriteSequencePlayer[] players,
-            BoardInput boardInput, BoardAmbientMotion ambient, BoardFrameMotion frame)
+            BoardInput boardInput, BoardAmbientMotion ambient, BoardFrameMotion frame, StationAudioDirector audioDirector = null)
         {
             game = controller; broadcasts = players;
             input = boardInput; ambientMotion = ambient; frameMotion = frame;
+            this.audioDirector = audioDirector;
         }
 
         void Awake()
@@ -25,6 +27,7 @@ namespace BioAdaptStation.Presentation
             input.Configure(game);
             ambientMotion.Configure(game);
             frameMotion.Configure(game, frameMotion.GetComponent<OrganicGraphic>());
+            if (audioDirector != null) audioDirector.Bind(game, game.GetComponent<StationScreenFlow>());
         }
     }
 }

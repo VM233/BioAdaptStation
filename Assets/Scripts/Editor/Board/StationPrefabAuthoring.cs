@@ -45,11 +45,14 @@ namespace BioAdaptStation.Editor
             var input = module.GetComponentInChildren<BoardInput>(true);
             var ambient = module.GetComponentInChildren<BoardAmbientMotion>(true);
             var frame = module.GetComponentInChildren<BoardFrameMotion>(true);
+            var audio = module.GetComponentInChildren<StationAudioDirector>(true);
             foreach (var broadcast in broadcasts) broadcast.Bind(null);
             input.Configure(null); ambient.Configure(null); frame.Configure(null, frame.GetComponent<OrganicGraphic>());
             var binding = module.GetComponent<StationPresentationBinding>();
             if (binding == null) binding = module.AddComponent<StationPresentationBinding>();
-            binding.Configure(game, broadcasts, input, ambient, frame);
+            binding.Configure(game, broadcasts, input, ambient, frame, audio);
+
+            if (audio != null) Save(audio.transform, "Audio/Station Audio");
 
             var canvas = module.GetComponentInChildren<Canvas>(true).transform;
             Save(canvas.Find("Station Backdrop"), "Environment/Station Backdrop");

@@ -16,6 +16,7 @@
 | `Animations/Environment` | 电视序列播放与暂停 |
 | `Animations/UI` | 按钮弹性反馈与窗口入场 |
 | `Effects/Board` | 适配波、反馈粒子与行动音效 |
+| `Effects/Audio` | 总音量、音乐淡入淡出和页面音频选择 |
 | `Editor/Board` | 棋盘资产构建和更新菜单，属于仅 Editor 的 `BioAdaptStation.Editor` |
 | `Tests/EditMode` | 规则和九关配置测试，属于 `BioAdaptStation.EditMode.Tests` |
 | `Tests/PlayMode` | 真实组件、交互、结算、感染反馈及边缘动效测试，属于 `BioAdaptStation.PlayMode.Tests` |
@@ -33,6 +34,10 @@
 | `Assets/GameResources/Prefabs/UI/Home、Settings、Pause、Tutorial、Results` | 各自独立的界面 prefab |
 | `Assets/GameResources/Materials/Board` | 外框与反馈图形材质、乘客图片材质及对应 shader |
 | `Assets/GameResources/Configurations/Art` | 物种、适配、家庭表情与感染特效映射 |
+| `Assets/GameResources/Configurations/Audio` | 页面与关卡分组的音乐、教学音效映射 |
+| `Assets/GameResources/Audios/Music、UI` | 四首背景音乐和教学弹出音效 |
+| `Assets/GameResources/Fonts` | 随项目加载的蒙黑体字体文件 |
+| `Assets/GameResources/Prefabs/Audio` | 独立音频模块，运行时接入会话和页面 |
 | `Assets/GameResources/Images` | 按 Passengers、Environment、Animations、UI 分类的实际运行图片 |
 | `Assets/GameResources/Atlases` | 统一画布的乘客图集 |
 | `Assets/Scenes` | `Main.unity` 与场景的 `.meta` |
@@ -48,11 +53,11 @@
 
 移动或重命名 Unity 资源使用 Project 窗口或 `AssetDatabase`，同时保留 `.meta`。不要复制出第二套相同关卡、材质或 prefab。接入入口和可替换组件见 [Integration.md](Integration.md)。
 
-界面以 13 个独立 prefab 嵌套组合；各界面可直接打开编辑，主组合只保存会话、控制器、Canvas 和连接。边角锚点、依赖注入及具体路径见 [UIComposition.md](UIComposition.md)。
+界面与音频以 14 个独立 prefab 嵌套组合；各界面和音频模块可直接打开编辑，主组合只保存会话、控制器、Canvas 和连接。边角锚点、依赖注入及具体路径见 [UIComposition.md](UIComposition.md)。
 
 ## 文档与临时产物
 
-正式文档放在 `Documentation/BioAdaptStation`，验收结论及有意义的截图、GIF 放在其 `Evidence` 子目录。CLI 工具放在 `Tools`，验收的逐帧截图、测试输出、构建日志和一次性脚本写入 `Logs`，不进入 `Assets` 或 Git。
+正式文档及精简验收结论放在 `Documentation/BioAdaptStation`。CLI 工具放在 `Tools`；临时截图、录像、逐帧导出、测试输出、运行回执、构建日志和一次性脚本写入已忽略的 `Logs`，不进入 `Assets` 或提交。本轮产物在发布前清理，正式字体、音频和其他来源素材保留。
 
 `Library`、Unity 正在使用的 `Temp`、工程生成文件和 `Builds` 已由 `.gitignore` 管理。保留当前可玩构建与 Editor 缓存；已消费的输入解包副本、旧验收工作目录、逐帧截图和 Python 缓存可以清理。`TemporaryResultPanel` 是现有玩法接入组件，保留到正式结算 UI 替换。
 

@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,17 +5,17 @@ namespace BioAdaptStation.Presentation
 {
     public sealed class StationTypography : MonoBehaviour
     {
-        static Font font;
-        void Awake()
+        [SerializeField] Font font;
+        public Font Font => font;
+        public void Configure(Font typeface) { font = typeface; Apply(); }
+        void Awake() { if (Application.isPlaying) Apply(); }
+        void Apply()
         {
-            if (!Application.isPlaying) return;
-            if (font == null)
+            if (font == null) return;
+            foreach (var label in GetComponentsInChildren<Text>(true))
             {
-                var installed = Font.GetOSInstalledFontNames();
-                var names = new[] { "LeeFont蒙黑体", "Microsoft YaHei", "Microsoft YaHei UI", "Noto Sans CJK SC", "Arial" };
-                font = Font.CreateDynamicFontFromOSFont(names.FirstOrDefault(name => installed.Contains(name)) ?? "Arial", 48);
+                label.font = font; label.fontStyle = FontStyle.Normal;
             }
-            foreach (var label in GetComponentsInChildren<Text>(true)) label.font = font;
         }
     }
 }

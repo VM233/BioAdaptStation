@@ -169,6 +169,7 @@ namespace BioAdaptStation.Editor
             board.ConfigureArtwork(Required<PassengerArtCatalog>(CatalogPath), Required<Material>(Materials + "/Sprite Art.mat"));
             ConfigureScenery(canvas.transform, module.GetComponent<GameController>());
             ConfigureResults(module);
+            StationAudioAuthoring.Configure(module);
             StationInterfaceAuthoring.Configure(module);
             StationPrefabAuthoring.Compose(module);
         }

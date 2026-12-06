@@ -5,28 +5,22 @@ namespace BioAdaptStation.Presentation
 {
     public sealed class StationSettings : MonoBehaviour
     {
-        public const string VolumeKey = "BioAdaptStation.Settings.SfxVolume";
-        [SerializeField] BoardAudioFeedback audioFeedback;
+        public const string VolumeKey = StationAudioSettings.VolumeKey;
+        [SerializeField] StationAudioSettings audioSettings;
         [SerializeField] Slider volume;
         [SerializeField] Toggle fullscreen;
         public Slider VolumeSlider => volume;
         public Toggle FullscreenToggle => fullscreen;
 
-        public void Configure(BoardAudioFeedback audio, Slider volumeSlider, Toggle fullscreenToggle)
+        public void Configure(StationAudioSettings audio, Slider volumeSlider, Toggle fullscreenToggle)
         {
-            audioFeedback = audio; volume = volumeSlider; fullscreen = fullscreenToggle;
-        }
-
-        void Awake()
-        {
-            if (!Application.isPlaying) return;
-            audioFeedback.Volume = PlayerPrefs.GetFloat(VolumeKey, audioFeedback.Volume);
+            audioSettings = audio; volume = volumeSlider; fullscreen = fullscreenToggle;
         }
 
         void OnEnable()
         {
             if (!Application.isPlaying) return;
-            volume.SetValueWithoutNotify(audioFeedback.Volume);
+            volume.SetValueWithoutNotify(audioSettings.Volume);
             fullscreen.SetIsOnWithoutNotify(Screen.fullScreen);
             volume.onValueChanged.AddListener(SetVolume);
             fullscreen.onValueChanged.AddListener(SetFullscreen);
@@ -40,9 +34,7 @@ namespace BioAdaptStation.Presentation
 
         void SetVolume(float value)
         {
-            audioFeedback.Volume = value;
-            PlayerPrefs.SetFloat(VolumeKey, value);
-            PlayerPrefs.Save();
+            audioSettings.SaveVolume(value);
         }
 
         void SetFullscreen(bool value)

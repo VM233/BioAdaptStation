@@ -19,12 +19,13 @@
 | `UI/Results/Result Screen.prefab` | 结算图形及下一关、CG 或重开按钮 |
 | `UI/Story/Opening Story.prefab` | 三张开场剧情与翻页 |
 | `UI/Story/Ending Screen.prefab` | 通关 CG 与回首页 |
+| `Audio/Station Audio.prefab` | 总音量、双通道背景音乐与教学提示音 |
 
 `Organism.prefab` 继续独立复用。以上为实际连接的嵌套 prefab；主入口没有另存一份内联 UI 图形。
 
 ## 连接
 
-`StationPresentationBinding` 在会话组件启用前注入 `GameController`，负责棋盘输入、外框动效、待机动效与电视的上下文连接。独立教学和剧情页面只发出完成事件，由 `StationScreenFlow` 订阅，不保存指向主入口的控制器引用。
+`StationPresentationBinding` 在会话组件启用前注入 `GameController`，负责棋盘输入、外框动效、待机动效、电视及音频的上下文连接。独立教学和剧情页面只发出完成事件，由 `StationScreenFlow` 订阅；音频模块通过运行时 `Bind` 读取会话和页面，独立资源均不保存指向主入口的控制器引用。
 
 窗口的 `StationWindowActions` 只保存内部按钮和操作类型，并发出 `Requested` 事件；`StationScreenFlow` 负责订阅、响应与取消订阅。页面没有指向外部流程控制器的持久化 Button 回调。教程下一页、上一页、结算与首页按钮沿用各自负责组件的运行时监听。
 

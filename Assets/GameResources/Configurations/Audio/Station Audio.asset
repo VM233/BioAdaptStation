@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aec018759941b048ad087bb9cad5abb, type: 3}
+  m_Name: Station Audio
+  m_EditorClassIdentifier: 
+  home: {fileID: 8300000, guid: 74121326b0ac4524ca403b875cae1ee4, type: 3}
+  story: {fileID: 8300000, guid: 05d3e4444b903e64095d88e2939e73d7, type: 3}
+  earlyLevels: {fileID: 8300000, guid: 4b55b1b57a3bae3448a29de5d4e8c985, type: 3}
+  lateLevels: {fileID: 8300000, guid: 772a07e44827232448fcca9dca740e12, type: 3}
+  tutorialOpen: {fileID: 8300000, guid: e207f3ad8db5d014db783913fd61dbda, type: 3}

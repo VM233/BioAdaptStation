@@ -19,11 +19,11 @@ namespace BioAdaptStation.Tests
             var module = AssetDatabase.LoadAssetAtPath<GameObject>(Module);
             var instances = module.GetComponentsInChildren<Transform>(true)
                 .Where(t => PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject)).ToArray();
-            Assert.That(instances.Length, Is.EqualTo(13));
+            Assert.That(instances.Length, Is.EqualTo(14));
             foreach (var graphic in module.GetComponentsInChildren<Graphic>(true))
                 Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(graphic.gameObject), Is.Not.EqualTo(Module), graphic.name);
             var binding = new SerializedObject(module.GetComponent<StationPresentationBinding>());
-            foreach (string name in new[] { "game", "input", "ambientMotion", "frameMotion" })
+            foreach (string name in new[] { "game", "input", "ambientMotion", "frameMotion", "audioDirector" })
                 Assert.That(binding.FindProperty(name).objectReferenceValue, Is.Not.Null, name);
             var ui = module.GetComponentInChildren<Canvas>(true).transform.Find("Station Interface");
             Assert.That(ui.Find("Status HUD").GetSiblingIndex(), Is.LessThan(ui.Find("Home Screen").GetSiblingIndex()));

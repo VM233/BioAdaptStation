@@ -116,3 +116,7 @@ InitTestScene*.unity*
 # Python tool caches
 __pycache__/
 *.py[cod]
+
+# Transient media acceptance outputs
+/Documentation/BioAdaptStation/Evidence/Sound Typography/
+/Documentation/BioAdaptStation/Evidence/sound-typography-validation.json
